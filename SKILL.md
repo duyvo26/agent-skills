@@ -1,13 +1,13 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 35 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, impeccable, tasteskill, install_all_skills"
+description: "Bộ sưu tập 36 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, impeccable, tasteskill, install_all_skills"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 35 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 36 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
 
 ## Mô tả
 
@@ -26,6 +26,12 @@ Mỗi skill con được gọi bằng:
 skill: <name>
 ```
 (Ví dụ: `skill: ai-rag-workflow`, `skill: server-security-hardening`)
+
+### Quy tắc Toàn cục (áp dụng TRƯỚC mọi skill)
+
+| name | Quy tắc |
+|------|---------|
+| skill: screenshot-consent | **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép.** Áp dụng cho MỌI dự án (web, WordPress, app, mobile, desktop, slide, tài liệu), mọi công cụ (Playwright, Chrome, scrot, simctl, adb). Mặc định verify bằng HTTP header + DOM metrics. |
 
 ### Danh mục Skill
 
@@ -88,16 +94,16 @@ skill: <name>
 | 30 | skill: kiosk-system | Kiosk chuyên dụng, Wayland, Chromium Kiosk, Auto-login, Virtual Keyboard, Watchdog |
 | 31 | skill: wifi-management | Quản lý kết nối Wi-Fi qua NetworkManager (nmcli), scan, status, connect, disconnect, touch UI |
 
-#### Skill Nền tảng
-| Stt | name | Khi nào dùng |
-|-----|------|--------------|
-| 32 | skill: project-structure | Cấu trúc thư mục chuẩn, sơ đồ tổng thể, hướng dẫn khởi chạy. Luôn load skill này đầu tiên trên mọi dự án mới. |
-
 #### Nhóm WordPress & Nội dung (CMS & Content)
 | Stt | name | Khi nào dùng |
 |-----|------|--------------|
 | 33 | skill: wp-post-with-images | Viết/viết lại bài WordPress, chèn code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI |
 | 34 | skill: wp-test-verify | Kiểm tra site sau khi sửa bằng CLI (HTTP, cache header, DOM, nút Copy, thumbnail) — mặc định KHÔNG chụp ảnh, chỉ chụp khi được yêu cầu |
+
+#### Skill Nền tảng
+| Stt | name | Khi nào dùng |
+|-----|------|--------------|
+| 32 | skill: project-structure | Cấu trúc thư mục chuẩn, sơ đồ tổng thể, hướng dẫn khởi chạy. Luôn load skill này đầu tiên trên mọi dự án mới. |
 
 ## Hệ sinh thái Kỹ năng Toàn Diện (500+ Skills) & Cài đặt Máy Mới
 
@@ -118,6 +124,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 
 ## Quy tắc
 
-1. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
-2. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
-3. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.
+1. **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép** — xem `skill: screenshot-consent`. Quy tắc này áp dụng cho mọi dự án, không riêng WordPress.
+2. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
+3. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
+4. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.

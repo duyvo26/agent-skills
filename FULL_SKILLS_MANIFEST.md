@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 
 | STT | Phân Nhóm Kỹ Năng | Số lượng | Nguồn Gốc / Kho Mã Nguồn |
 |---|---|---|---|
-| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (35 Skills) | **35** | https://github.com/duyvo26/DOCS.git |
+| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (36 Skills) | **36** | https://github.com/duyvo26/DOCS.git |
 | 2 | 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills) | **8** | https://github.com/aaPanel/btpanel-skills (Việt hoá) |
 | 3 | 3. Thiết kế Giao diện & Anti-Slop Frontend (2 Skills) | **2** | pbakaus/impeccable + Leonxlnx/taste-skill |
 | 4 | 4. Tự động hoá Trình chiếu Slide (1 Skill) | **1** | https://github.com/hugohe3/ppt-master.git |
@@ -35,7 +35,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 
 ---
 
-### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (35 Skills)
+### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (36 Skills)
 
 | STT | Tên Kỹ Năng (`name`) | Mã Kích Hoạt (`alias`) | Mô Tả Tóm Tắt |
 |---|---|---|---|
@@ -74,6 +74,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 | 33 | `no-bot-attribution` | `skill_no_bot_attribution` | Cấm mọi dấu vết bot/AI trong commit, author, committer, PR description và lịch sử Git. Không Co-authored-by bot, không footer "Generated with", không attribution AI. |
 | 34 | `wp-post-with-images` | `skill_wp_post_with_images` | Viết/viết lại bài WordPress: chuẩn nội dung kỹ thuật (>=600 từ, >=5 h2), code block có nút Copy và syntax tinting, tìm ảnh minh hoạ bằng DuckDuckGo Images theo chủ đề, lọc watermark/bản quyền, chuẩn hoá 16:9, đặt tên file SEO, gán featured image qua media_handle_sideload và WP-CLI. |
 | 35 | `wp-test-verify` | `skill_wp_test_verify` | Kiểm tra site WordPress sau khi sửa bằng CLI: HTTP status hàng loạt, header cache (Cache-Control/Expires/X-Cache), nén gzip, page cache hit, DOM metrics qua Playwright (h2/code block/copy button/thumbnail/từ), test clipboard thật, mobile overflow, WP-CLI health check, test admin bằng user tạm. Mặc định KHÔNG chụp ảnh màn hình; chỉ chụp khi người dùng yêu cầu rõ ràng. |
+| 36 | `screenshot-consent` | `skill_screenshot_consent` | Quy tắc TOÀN CỤC cho mọi dự án: không chụp ảnh màn hình (screenshot, headless, Playwright, Chrome --screenshot, scrot, simctl, adb) khi chưa được người dùng cho phép. Áp dụng cho web, WordPress, app, mobile, desktop, slide, tài liệu. Verify bằng HTTP header + DOM metrics thay vì ảnh. |
 
 ### 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills)
 

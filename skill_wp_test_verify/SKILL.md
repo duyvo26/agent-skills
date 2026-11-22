@@ -2,34 +2,38 @@
 name: wp-test-verify
 description: >
   Kiểm tra website WordPress duyvo26.com sau khi sửa: verify HTTP status, header cache, code block,
-  nút Copy, thumbnail, không lỗi PHP/console — chạy hoàn toàn bằng CLI, KHÔNG chụp ảnh màn hình.
-  Chỉ chụp ảnh khi người dùng yêu cầu rõ ràng. Dùng khi cần xác nhận một thay đổi đã lên đúng,
-  kiểm tra sau khi deploy theme/plugin, hoặc rà soát site định kỳ.
-  Từ khóa: test wordpress, verify, kiểm tra site, không chụp ảnh, cli test, playwright headless,
-  smoke test, health check, duyvo26.
+  nút Copy, thumbnail, không lỗi PHP/console — chạy hoàn toàn bằng CLI và DOM metrics.
+  TUYỆT ĐỐI KHÔNG chụp ảnh màn hình: mọi ảnh chụp phải được người dùng cho phép trước, theo skill
+  screenshot-consent (áp dụng toàn cục, không riêng WordPress). Dùng khi cần xác nhận một thay đổi
+  đã lên đúng, kiểm tra sau khi deploy theme/plugin, hoặc rà soát site định kỳ.
+  Từ khóa: test wordpress, verify, kiểm tra site, cli test, playwright headless, smoke test,
+  health check, duyvo26.
 argument-hint: "[check|full] [url|path]"
 metadata:
   author: duyvo26
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Skill: Kiểm tra WordPress bằng CLI — KHÔNG chụp ảnh
+# Skill: Kiểm tra WordPress bằng CLI & DOM Metrics
 
-> **Quy tắc đầu tiên: KHÔNG chụp ảnh màn hình trừ khi người dùng yêu cầu rõ ràng.**
-> Mặc định chỉ dùng `curl`, `wp`, `grep`, và Playwright ở chế độ **trả về số liệu** (không `screenshot`).
+> **QUY TẮC CHÍNH: KHÔNG chụp ảnh màn hình.**
+> Quy tắc xin phép chụp ảnh là **toàn cục, không riêng WordPress** — xem skill
+> **[`screenshot-consent`](../screenshot-consent/SKILL.md)**. Skill đó là nguồn duy nhất quy định
+> khi nào được phép chụp ảnh; skill này chỉ nói cách verify WordPress mà **không** cần ảnh.
 
 ---
 
-## 0. Vì sao không chụp ảnh
+## 0. Nguyên tắc: số liệu thay cho ảnh
 
-Ảnh chụp tốn thời gian (5–15 giây/ảnh), không kiểm chứng được bằng máy, và dễ gây kết luận sai vì cache hoặc viewport. Số liệu từ DOM và HTTP header trả lời chính xác hơn: có bao nhiêu code block, nút Copy có tồn tại, HTTP trả về gì, thời gian phản hồi bao nhiêu.
+Ảnh chụp tốn thời gian (5–15 giây/ảnh), không kiểm chứng được bằng máy, và dễ kết luận sai vì
+cache hoặc viewport. Số liệu từ DOM và HTTP header trả lời chính xác hơn: có bao nhiêu code block,
+nút Copy có tồn tại, HTTP trả về gì, thời gian phản hồi bao nhiêu.
 
-Chỉ chụp khi:
-- Người dùng nói rõ "chụp ảnh", "xem giao diện", "screenshot".
-- Cần đánh giá thẩm mỹ mà số liệu không diễn tả được.
-- Cần đối chiếu thiết kế với ảnh tham chiếu.
+**Không được gọi** trong skill này: `page.screenshot()`, `--screenshot`, `screencapture`,
+`scrot`, `gnome-screenshot`, `simctl io screenshot`, `adb exec-out screencap`.
 
-Ngay cả khi đó, chỉ chụp **số ít** trang đại diện, không chụp toàn bộ.
+Nếu bạn thấy cần ảnh để đánh giá giao diện: **dừng lại, hỏi người dùng**, theo mục 3 của
+`screenshot-consent`.
 
 ---
 
@@ -317,15 +321,24 @@ Nếu có mục fail, ghi rõ **triệu chứng + nguyên nhân + cách sửa**,
 
 ---
 
-## 7. Khi nào mới chụp ảnh
+## 7. Nếu người dùng yêu cầu chụp ảnh
 
-Chỉ khi người dùng yêu cầu. Khi đó:
+Skill này **không** tự định nghĩa quy trình chụp ảnh. Khi người dùng đã cho phép rõ ràng, đọc và
+làm theo mục 3 của skill **[`screenshot-consent`](../screenshot-consent/SKILL.md)**: giới hạn
+số ảnh, dùng `deviceScaleFactor: 2` cho mobile, đọc ảnh sau khi chụp, không lặp quá 2 lần cho
+cùng một lỗi.
 
-1. Chỉ chụp trang đại diện (thường 1–3 ảnh).
-2. Dùng `deviceScaleFactor: 2` cho mobile để chữ rõ.
-3. Chụp xong **đọc ảnh** để kiểm tra thật, không chỉ lưu file.
-4. Nếu ảnh cho thấy lỗi, sửa rồi chụp lại **một lần**, không lặp vô hạn.
+Nếu **chưa** được cho phép: dừng lại và hỏi, đừng tự chụp.
 
-```javascript
-await page.screenshot({ path: '/tmp/verify.png' });
-```
+---
+
+## 8. Checklist
+
+- [ ] Không có lệnh chụp ảnh nào được chạy trong lượt này
+- [ ] Đã kiểm HTTP toàn bộ URL quan trọng
+- [ ] Đã kiểm header cache / nén / page cache
+- [ ] Đã kiểm DOM metrics cho các trang đã sửa
+- [ ] Đã kiểm console error
+- [ ] Đã kiểm mobile overflow
+- [ ] Đã xoá user tạm nếu có test admin
+- [ ] Báo cáo dạng bảng số liệu, không mô tả cảm tính

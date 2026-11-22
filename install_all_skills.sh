@@ -9,7 +9,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash
 #
 # Tuỳ chọn:
-#   bash install_all_skills.sh --core-only    # Chỉ cài bộ cốt lõi DuyVo26 (35 skills)
+#   bash install_all_skills.sh --core-only    # Chỉ cài bộ cốt lõi DuyVo26 (36 skills)
 #   bash install_all_skills.sh --full         # Cài trọn bộ 500+ skills (Mặc định)
 # ==============================================================================
 
@@ -58,7 +58,7 @@ mkdir -p "$AGENTS_SKILLS_DIR"
 # ------------------------------------------------------------------------------
 # 1. CÀI ĐẶT / ĐỒNG BỘ BỘ KỸ NĂNG CỐT LÕI DUYVO26 (33 SKILLS)
 # ------------------------------------------------------------------------------
-echo -e "\n${CYAN}📦 [1/6] Đang đồng bộ bộ kỹ năng DuyVo26 Suite (35 skills)...${NC}"
+echo -e "\n${CYAN}📦 [1/6] Đang đồng bộ bộ kỹ năng DuyVo26 Suite (36 skills)...${NC}"
 if [ -d "$DOCS_REPO_DIR/.git" ]; then
     echo "  - Cập nhật kho duyvo26/DOCS hiện tại..."
     cd "$DOCS_REPO_DIR" && git pull origin main --quiet || true
@@ -87,7 +87,7 @@ for skill_path in "$DOCS_REPO_DIR"/skill_*; do
         ln -sfn "$skill_path" "$AGENTS_SKILLS_DIR/$skill_dirname"
     fi
 done
-echo -e "${GREEN}  ✅ Hoàn tất cài đặt 35 skills cốt lõi DuyVo26.${NC}"
+echo -e "${GREEN}  ✅ Hoàn tất cài đặt 36 skills cốt lõi DuyVo26.${NC}"
 
 # ------------------------------------------------------------------------------
 # 2. CÀI ĐẶT BỘ KỸ NĂNG QUẢN TRỊ AAPANEL / BAOTA (8 SKILLS)

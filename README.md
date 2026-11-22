@@ -12,7 +12,7 @@ Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**500+ AI Skills**
 curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash
 ```
 
-Hoặc chỉ cài bộ cốt lõi DuyVo26 (35 skills):
+Hoặc chỉ cài bộ cốt lõi DuyVo26 (36 skills):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash -s -- --core-only
@@ -26,7 +26,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 | Khối Chức Năng | Số Lượng | Mô Tả & Nhiệm Vụ |
 |---|---|---|
-| **1. Cốt lõi DuyVo26 Suite** | **35 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
+| **1. Cốt lõi DuyVo26 Suite** | **36 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
 | **2. Vận hành Máy chủ aaPanel / Baota** | **8 Skills** | Tự động hoá triển khai Python, Node.js, Go, Java, Web tĩnh, Reverse Proxy, Fix 502 error, di chuyển Supervisor. |
 | **3. Thiết kế & Anti-Slop Frontend** | **2 Skills** | `impeccable` (v4.8.0) và `taste-skill` (v2): Ngăn chặn giao diện AI rập khuôn, art direction chuyên nghiệp chuẩn Awwwards. |
 | **4. Thuyết trình PPT Master** | **1 Skill** | Tự động tạo bài thuyết trình, slide PowerPoint và visual deck bằng AI. |
@@ -38,7 +38,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 ---
 
-## 🛠️ Danh mục 35 Kỹ Năng Cốt Lõi (DuyVo26 Core)
+## 🛠️ Danh mục 36 Kỹ Năng Cốt Lõi (DuyVo26 Core)
 
 1. **`skill: ai-rag-workflow`**: Quy trình RAG chuẩn (LangGraph, grading document, token context management).
 2. **`skill: chatbot-architecture`**: Kiến trúc module Chatbot, prompt management, agent lifecycle.
@@ -75,6 +75,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 33. **`skill: no-bot-attribution`**: Cấm mọi dấu vết bot/AI trong commit, author, committer, PR description và lịch sử Git.
 34. **`skill: wp-post-with-images`**: Viết/viết lại bài WordPress, code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI.
 35. **`skill: wp-test-verify`**: Kiểm tra site WordPress sau khi sửa bằng CLI (HTTP, cache header, DOM, nút Copy, thumbnail) — mặc định KHÔNG chụp ảnh, chỉ chụp khi được yêu cầu.
+36. **`skill: screenshot-consent`**: Quy tắc TOÀN CỤC — không chụp ảnh màn hình khi chưa được người dùng cho phép. Áp dụng cho mọi dự án (web, WordPress, app, mobile, desktop, slide, tài liệu) và mọi công cụ (Playwright, Chrome, scrot, simctl, adb).
 
 ---
 
