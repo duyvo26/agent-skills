@@ -1,25 +1,30 @@
 ---
-name: wp-test-verify
+name: app-test-verify
 description: >
-  Kiểm tra website WordPress duyvo26.com sau khi sửa: verify HTTP status, header cache, code block,
-  nút Copy, thumbnail, không lỗi PHP/console — chạy hoàn toàn bằng CLI và DOM metrics.
+  Kiểm tra và xác nhận kết quả sau khi sửa cho MỌI LOẠI ỨNG DỤNG: web app, WordPress, landing page,
+  API, desktop app, mobile app — chạy hoàn toàn bằng CLI và DOM/API metrics, không cần ảnh.
   TUYỆT ĐỐI KHÔNG chụp ảnh màn hình: mọi ảnh chụp phải được người dùng cho phép trước, theo skill
-  screenshot-consent (áp dụng toàn cục, không riêng WordPress). Dùng khi cần xác nhận một thay đổi
-  đã lên đúng, kiểm tra sau khi deploy theme/plugin, hoặc rà soát site định kỳ.
-  Từ khóa: test wordpress, verify, kiểm tra site, cli test, playwright headless, smoke test,
-  health check, duyvo26.
+  screenshot-consent (áp dụng toàn cục). Dùng khi cần xác nhận một thay đổi đã lên đúng, kiểm tra
+  sau deploy, hoặc rà soát ứng dụng định kỳ.
+  Từ khóa: test app, verify, kiểm tra site, kiểm tra app, cli test, playwright headless, smoke test,
+  health check, http check, dom metrics, api check.
 argument-hint: "[check|full] [url|path]"
 metadata:
   author: duyvo26
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
-# Skill: Kiểm tra WordPress bằng CLI & DOM Metrics
+# Skill: Kiểm tra ứng dụng bằng CLI & Metrics — không chụp ảnh
 
 > **QUY TẮC CHÍNH: KHÔNG chụp ảnh màn hình.**
-> Quy tắc xin phép chụp ảnh là **toàn cục, không riêng WordPress** — xem skill
+> Quy tắc xin phép chụp ảnh là **toàn cục, cho mọi loại ứng dụng** — xem skill
 > **[`screenshot-consent`](../screenshot-consent/SKILL.md)**. Skill đó là nguồn duy nhất quy định
-> khi nào được phép chụp ảnh; skill này chỉ nói cách verify WordPress mà **không** cần ảnh.
+> khi nào được phép chụp ảnh; skill này chỉ nói cách verify mà **không** cần ảnh.
+>
+> **Skill này thay thế hoàn toàn `browser-use:web-gui-tester`** trong mọi tình huống không có
+> yêu cầu chụp ảnh rõ ràng. `web-gui-tester` bắt buộc chụp ảnh cho từng bước kiểm thử và tuyên bố
+> "code verification must never replace screenshots" — điều đó **xung đột trực tiếp** với quy tắc
+> của người dùng. Khi cần kiểm thử UI, dùng skill này thay vì `web-gui-tester`.
 
 ---
 
@@ -217,7 +222,7 @@ Kỳ vọng: `scrollWidth === viewport`, `offenders` rỗng.
 
 ---
 
-## 4. Kiểm tra WordPress bằng WP-CLI
+## 4. Kiểm tra riêng WordPress (nếu là WordPress) bằng WP-CLI
 
 ### 4.1 Trạng thái tổng thể
 
@@ -274,7 +279,7 @@ ssh duyvo26 'cd /www/wwwroot/duyvo26.xyz/wordpress/wp-content/themes/duyvo26-chi
 
 ---
 
-## 5. Kiểm tra admin không lỗi fatal
+## 5. Kiểm tra admin WordPress không lỗi fatal
 
 Test bằng user tạm rồi xoá ngay:
 

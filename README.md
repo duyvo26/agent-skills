@@ -74,8 +74,8 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 32. **`skill: develop-docs`**: Bộ tài liệu phát triển chuẩn (`AGENTS.md`, `PROJECT_STATUS.md`, `TASKS.md`, `ROADMAP.md`, `CHANGELOG.md`, `KNOWN_ISSUES.md` và `docs/`), quy trình phân tích codebase và cập nhật tài liệu sau mỗi task.
 33. **`skill: no-bot-attribution`**: Cấm mọi dấu vết bot/AI trong commit, author, committer, PR description và lịch sử Git.
 34. **`skill: wp-post-with-images`**: Viết/viết lại bài WordPress, code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI.
-35. **`skill: wp-test-verify`**: Kiểm tra site WordPress sau khi sửa bằng CLI (HTTP, cache header, DOM, nút Copy, thumbnail) — mặc định KHÔNG chụp ảnh, chỉ chụp khi được yêu cầu.
-36. **`skill: screenshot-consent`**: Quy tắc TOÀN CỤC — không chụp ảnh màn hình khi chưa được người dùng cho phép. Áp dụng cho mọi dự án (web, WordPress, app, mobile, desktop, slide, tài liệu) và mọi công cụ (Playwright, Chrome, scrot, simctl, adb).
+35. **`skill: app-test-verify`**: Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics — mặc định KHÔNG chụp ảnh. Thay thế `browser-use:web-gui-tester`.
+36. **`skill: screenshot-consent`**: Quy tắc TOÀN CỤC — không chụp ảnh màn hình khi chưa được người dùng cho phép. **Override** các skill bắt buộc chụp ảnh (`web-gui-tester`, `visual-judge`, `design`, `unslop`). Áp dụng cho mọi dự án và mọi công cụ.
 
 ---
 

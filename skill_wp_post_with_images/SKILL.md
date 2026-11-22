@@ -143,7 +143,7 @@ ssh duyvo26 'curl -sS -k -H "Host: duyvo26.com" "https://127.0.0.1/?p=<ID>" \
   | grep -c "dv-code"'
 ```
 
-Hoặc bằng Playwright (xem skill `wp-test-verify`).
+Hoặc bằng Playwright (xem skill `app-test-verify`).
 
 ---
 
@@ -288,7 +288,7 @@ Sau đó **phải xoá các file size cũ** nếu tỉ lệ thay đổi, nếu k
 6. wp eval-file để gán featured image
 7. Xoá cache: wp cache flush + rm -rf wp-content/cache/supercache/*
 8. Verify: đếm h2/pre/copy, check HTTP 200, không lỗi console
-9. KHÔNG chụp ảnh màn hình. Nếu cần ảnh để đánh giá giao diện, phải hỏi trước — xem skill **screenshot-consent** (quy tắc toàn cục, không riêng WordPress)
+9. KHÔNG chụp ảnh màn hình. Nếu cần ảnh để đánh giá giao diện, phải hỏi trước — xem skill **screenshot-consent** (quy tắc toàn cục) và dùng **app-test-verify** thay cho `web-gui-tester`
 ```
 
 ### 4.1 Lệnh kiểm tra nhanh

@@ -4,7 +4,7 @@ description: "Bộ sưu tập 36 skill cốt lõi & Hệ sinh thái 500+ AI Skil
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Skill: DuyVo26 — Bộ sưu tập 36 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
@@ -31,7 +31,7 @@ skill: <name>
 
 | name | Quy tắc |
 |------|---------|
-| skill: screenshot-consent | **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép.** Áp dụng cho MỌI dự án (web, WordPress, app, mobile, desktop, slide, tài liệu), mọi công cụ (Playwright, Chrome, scrot, simctl, adb). Mặc định verify bằng HTTP header + DOM metrics. |
+| skill: screenshot-consent | **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép.** Áp dụng cho MỌI dự án, mọi công cụ. **Override** các skill bắt buộc chụp ảnh: `browser-use:web-gui-tester`, `*-visual-judge`, `design`, `unslop`. Verify bằng HTTP header + DOM metrics. |
 
 ### Danh mục Skill
 
@@ -98,7 +98,7 @@ skill: <name>
 | Stt | name | Khi nào dùng |
 |-----|------|--------------|
 | 33 | skill: wp-post-with-images | Viết/viết lại bài WordPress, chèn code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI |
-| 34 | skill: wp-test-verify | Kiểm tra site sau khi sửa bằng CLI (HTTP, cache header, DOM, nút Copy, thumbnail) — mặc định KHÔNG chụp ảnh, chỉ chụp khi được yêu cầu |
+| 34 | skill: app-test-verify | Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics — mặc định KHÔNG chụp ảnh, chỉ chụp khi được yêu cầu. Thay thế `browser-use:web-gui-tester` |
 
 #### Skill Nền tảng
 | Stt | name | Khi nào dùng |
@@ -124,7 +124,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 
 ## Quy tắc
 
-1. **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép** — xem `skill: screenshot-consent`. Quy tắc này áp dụng cho mọi dự án, không riêng WordPress.
+1. **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép** — xem `skill: screenshot-consent`. Rule này **override** mọi skill khác yêu cầu chụp ảnh (`web-gui-tester`, `visual-judge`, `design`, `unslop`). Áp dụng cho mọi loại ứng dụng.
 2. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
 3. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
 4. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.

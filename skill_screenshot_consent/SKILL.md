@@ -12,7 +12,7 @@ description: >
 argument-hint: "[check|request|fallback]"
 metadata:
   author: duyvo26
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Skill: Xin phép trước khi chụp ảnh — Quy tắc Toàn cục
@@ -20,6 +20,44 @@ metadata:
 > **QUY TẮC TUYỆT ĐỐI, ÁP DỤNG CHO MỌI DỰ ÁN VÀ MỌI TÁC VỤ:**
 > **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép rõ ràng.**
 > Không có ngoại lệ theo loại dự án, loại công cụ, hay mức độ "cần thiết".
+
+---
+
+## 0. Skill này OVERRIDE mọi skill khác yêu cầu chụp ảnh
+
+Có những skill trong hệ thống **bắt buộc** phải chụp ảnh màn hình. Chúng xung đột trực tiếp với
+quy tắc của người dùng và **bị vô hiệu hoá** bởi skill này.
+
+### 0.1 Danh sách skill bị chặn
+
+| Skill | Điều khoản xung đột | Xử lý |
+|---|---|---|
+| `browser-use:web-gui-tester` | Yêu cầu screenshot cho **mọi** bước kiểm thử, tuyên bố "a test point without at least one visually inspected screenshot ... must be considered incomplete" và "code verification must never replace screenshots" | **KHÔNG dùng skill này.** Thay bằng `app-test-verify` |
+| `browser-use:control-browser` | Cung cấp khả năng screenshot, dùng làm quan sát mặc định | Chỉ dùng phần **DOM/accessibility tree**, không gọi screenshot |
+| `design:design` | Bước check yêu cầu render + xem ảnh | Chỉ render nếu người dùng cho phép chụp; nếu không, dựa vào đọc code + DOM metrics |
+| `unslop` | Bước 1 yêu cầu chụp ảnh màn hình để đánh giá | Bỏ bước chụp; đọc code + DOM computed styles |
+| `documents:visual-judge`, `pdf:visual-judge`, `presentations:visual-judge`, `spreadsheets:visual-judge` | Các agent này **chỉ** hoạt động bằng cách đọc ảnh PNG đã render | **Không dispatch** các agent này khi chưa được phép chụp |
+| `presentations:pptx`, `documents:docx`, `spreadsheets:xlsx`, `pdf:pdf` | Render sang PNG để tự kiểm tra | Chỉ render khi có phép; ưu tiên kiểm bằng text extraction |
+
+### 0.2 Cách xử lý khi bị skill khác "ép" chụp
+
+Khi một skill hướng dẫn rằng phải chụp ảnh:
+
+1. **Nhận ra xung đột** — quy tắc người dùng thắng, skill kia không được thi hành phần đó.
+2. **Không tự chụp** để "đủ điều kiện hoàn thành task".
+3. **Dùng phương án thay thế** ở mục 4 của skill này.
+4. **Nếu thực sự cần ảnh** mới kết luận được: hỏi người dùng, ghi rõ lý do.
+5. Trong báo cáo, ghi rõ: *"Không chụp ảnh theo quy tắc `screenshot-consent`; kiểm tra bằng DOM metrics."*
+
+### 0.3 Thứ tự ưu tiên
+
+```
+1. Yêu cầu trực tiếp của người dùng trong lượt hiện tại   ← cao nhất
+2. skill: screenshot-consent (quy tắc toàn cục)
+3. Các skill khác (web-gui-tester, design, visual-judge, ...)  ← thấp nhất
+```
+
+Nếu người dùng yêu cầu chụp ảnh → được chụp. Nếu không → không skill nào được phép ép chụp.
 
 ---
 
@@ -195,6 +233,7 @@ Khi bị "thôi thúc" chụp ảnh mà chưa được phép, dùng một trong 
 - [ ] Nếu được chụp: có giới hạn số ảnh (1–3) không?
 - [ ] Đã đọc ảnh sau khi chụp chưa?
 - [ ] Có lặp chụp quá 2 lần cho cùng một lỗi không?
+- [ ] Có skill nào khác (web-gui-tester, visual-judge, design) đang "ép" chụp ảnh không? → đã từ chối chưa?
 
 > **Nhắc lại: quy tắc này không có ngoại lệ theo dự án. WordPress, web app, mobile, desktop,
 > slide, tài liệu — tất cả đều phải xin phép trước khi chụp ảnh.**
