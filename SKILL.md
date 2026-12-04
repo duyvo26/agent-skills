@@ -1,13 +1,13 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 36 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, impeccable, tasteskill, install_all_skills"
+description: "Bộ sưu tập 37 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 36 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 37 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
 
 ## Mô tả
 
@@ -88,6 +88,11 @@ skill: <name>
 | 28 | skill: ssh-no-hang | Tránh treo SSH khi chạy tác vụ dài: detach (nohup+setsid+disown), kill theo PID, poll bounded, readiness HTTP |
 | 29 | skill: aapanel-management | Quản trị aaPanel / Baota Panel, triển khai Python/Node/Go/Java, di chuyển Supervisor sang Python Project, sửa lỗi 502, fix bug core aaPanel |
 
+#### Nhóm Deploy & Hosting (Cloudflare, CDN)
+| Stt | name | Khi nào dùng |
+|-----|------|--------------|
+| 35 | skill: cloudflare-workers-deploy | Deploy web tĩnh/SPA lên Cloudflare Workers Static Assets: wrangler.jsonc, SPA fallback, `_headers` cache, custom domain, free plan, verify bằng dry-run + `wrangler dev` |
+
 #### Nhóm Kiosk & Hệ thống Thiết bị (Hardware & Kiosk System)
 | Stt | name | Khi nào dùng |
 |-----|------|--------------|
@@ -119,8 +124,52 @@ Bên cạnh 31 skill cốt lõi của DuyVo26, máy trạm hiện đang vận h�
 ### 🚀 Lệnh Cài Đặt 1 Chạm Cho Máy Mới (1-Line Installer)
 Để nhân bản và cài đủ 100% bộ skill này sang máy tính khác (macOS / Linux):
 ```bash
-curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
+
+## Kinh nghiệm thực chiến (Lessons Learned)
+
+Cập nhật từ các lần deploy thật (12/2026, dự án `3D_MoHinhNha`). Mỗi mục là một bẫy đã gặp
+và cách xử lý đã kiểm chứng — đọc trước khi deploy web tĩnh / dữ liệu nặng lên Cloudflare.
+
+### Cloudflare Workers Static Assets
+
+1. **25 MiB/file là giới hạn cứng** (không phải 25 MB). Nén gzip/brotli gần như không cứu
+   được dữ liệu nhị phân (PLY, LAS, GLB, ảnh nén sẵn). Cách đúng: chia thành phần < 20 MiB
+   trong thư mục **content-addressed** `parts/<sha256-12>/` → được cache
+   `immutable`, đổi dữ liệu là tự bust cache, không cần purge tay.
+2. **Đừng dò manifest lúc chạy** (`fetch('...manifest.json')`): 404 vẫn hiện lỗi đỏ trong
+   console và tốn 1 RTT. Build nên **nhúng danh sách phần vào index.html**
+   (`window.__SCENE_PARTS__`); local không build thì không có biến → tải file đơn như cũ.
+3. **Blob URL không có đuôi file**: nhiều thư viện (gaussian-splats-3d, GLTFLoader…)
+   đoán định dạng theo extension nên báo `File format not supported`. Phải truyền
+   `format` tường minh (vd. `SceneFormat.Ply`). Lỗi này chỉ lộ khi chạy thật, không lộ
+   khi đọc code — luôn test bằng browser headless, không chỉ curl.
+4. **`_headers` KHÔNG ghi đè khi nhiều quy tắc cùng khớp** — Cloudflare **nối** giá trị
+   của cùng header (`max-age=600, must-revalidate, public, max-age=2592000`). Giữ các quy
+   tắc rời nhau: chỉ khai báo cho tài nguyên bất biến (`/libs/*`, `parts/*`), để
+   HTML/JS/CSS dùng mặc định `public, max-age=0, must-revalidate`.
+5. **`/index.html` trả 307 về `/`** với `html_handling` mặc định — đúng thiết kế, không
+   phải lỗi; deep link vẫn 200 nhờ `not_found_handling: "single-page-application"`.
+6. **Kiểm tra 4 tầng, không cần tài khoản**: `npm run build` → `verify` (kích thước, số
+   file, hash) → `wrangler deploy --dry-run` ("Read N files from the assets directory")
+   → `wrangler dev` + `curl -I` cho header → headless Chrome đọc DOM/console
+   (`window.__viewer.splatMesh.getSplatCount()`), **không chụp ảnh màn hình**.
+7. **Sandbox/CI chặn ghi `$HOME`** → `HOME=$PWD/_tmp/home XDG_CONFIG_HOME=$PWD/_tmp/home/.config`
+   (wrangler ghi `~/Library/Preferences/.wrangler`). macOS **không có lệnh `timeout`**
+   (dùng `gtimeout` hoặc chạy nền + poll có giới hạn).
+8. **Giữ đúng shell khi kiểm header**: BSD `awk` trên macOS **không hỗ trợ `IGNORECASE`**
+   → `grep -i` thay vì `awk 'BEGIN{IGNORECASE=1}'`, nếu không sẽ tưởng header biến mất.
+
+### Quy trình chuẩn hoá trước khi deploy
+
+- Tách **nguồn** (audio/video nặng, tools, tài liệu) khỏi **thứ đưa lên CDN**: build ra
+  `dist/` chỉ chứa file web, gitignore `dist/`.
+- Build phải **fail** khi vượt giới hạn (25 MiB/file, 20.000 file) thay vì để Cloudflare
+  từ chối lúc deploy.
+- Script kiểm tra dùng chung (`scripts/lib/*`) cho cả build và verify để không lệch logic.
+- Ghi rõ phương án dự phòng trong tài liệu: file quá lớn → R2 + `?scene=<url>` / custom
+  domain, R2 còn hỗ trợ `Range` cho video seek.
 
 ## Quy tắc
 

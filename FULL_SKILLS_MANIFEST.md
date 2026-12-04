@@ -8,7 +8,7 @@
 Chỉ cần mở Terminal trên máy mới và chạy lệnh sau:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
 
 ---
@@ -17,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 
 | STT | Phân Nhóm Kỹ Năng | Số lượng | Nguồn Gốc / Kho Mã Nguồn |
 |---|---|---|---|
-| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (36 Skills) | **36** | https://github.com/duyvo26/DOCS.git |
+| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (37 Skills) | **37** | https://github.com/duyvo26/agent-skills.git |
 | 2 | 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills) | **8** | https://github.com/aaPanel/btpanel-skills (Việt hoá) |
 | 3 | 3. Thiết kế Giao diện & Anti-Slop Frontend (2 Skills) | **2** | pbakaus/impeccable + Leonxlnx/taste-skill |
 | 4 | 4. Tự động hoá Trình chiếu Slide (1 Skill) | **1** | https://github.com/hugohe3/ppt-master.git |
@@ -31,11 +31,11 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 | 12 | 12. Phát triển Game & Đồ họa (6 Skills) | **6** | vibeforge1111/vibeship-spawner-skills |
 | 13 | 13. Quản trị Sản phẩm, Kinh doanh & Tăng trưởng (7 Skills) | **7** | vibeforge1111/vibeship-spawner-skills |
 | 14 | 14. Công cụ & Kỹ năng Mở rộng Khác (26 Skills) | **51** | vibeforge1111/vibeship-spawner-skills |
-| | **TỔNG CỘNG** | **530 Skills** | **100% Kích hoạt & Sẵn sàng** |
+| | **TỔNG CỘNG** | **531 Skills** | **100% Kích hoạt & Sẵn sàng** |
 
 ---
 
-### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (36 Skills)
+### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (37 Skills)
 
 | STT | Tên Kỹ Năng (`name`) | Mã Kích Hoạt (`alias`) | Mô Tả Tóm Tắt |
 |---|---|---|---|
@@ -75,6 +75,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skill
 | 34 | `wp-post-with-images` | `skill_wp_post_with_images` | Viết/viết lại bài WordPress: chuẩn nội dung kỹ thuật (>=600 từ, >=5 h2), code block có nút Copy và syntax tinting, tìm ảnh minh hoạ bằng DuckDuckGo Images theo chủ đề, lọc watermark/bản quyền, chuẩn hoá 16:9, đặt tên file SEO, gán featured image qua media_handle_sideload và WP-CLI. |
 | 35 | `app-test-verify` | `skill_app_test_verify` | Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) sau khi sửa bằng CLI + DOM/API metrics: HTTP status, cache header, gzip, page cache, DOM metrics qua Playwright (không screenshot), clipboard test, mobile overflow, WP-CLI health check. Mặc định KHÔNG chụp ảnh; thay thế `browser-use:web-gui-tester`. |
 | 36 | `screenshot-consent` | `skill_screenshot_consent` | Quy tắc TOÀN CỤC: không chụp ảnh màn hình khi chưa được phép. OVERRIDE các skill bắt buộc screenshot: `browser-use:web-gui-tester`, `browser-use:control-browser`, `design`, `unslop`, `*-visual-judge`, pp/pptx/xlsx/pdf render. Thứ tự ưu tiên: yêu cầu người dùng > screenshot-consent > skill khác. |
+| 37 | `cloudflare-workers-deploy` | `skill_cloudflare_workers_deploy` | Deploy web tĩnh/SPA lên Cloudflare Workers Static Assets: wrangler.jsonc, SPA fallback, `_headers` cache, custom domain, free plan; chia asset >25 MiB thành phần content-addressed, verify bằng dry-run + `wrangler dev` + headless DOM/console. |
 
 ### 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills)
 

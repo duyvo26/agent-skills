@@ -6,10 +6,10 @@
 # Mục đích: Tự động tải, thiết lập và kích hoạt đủ 500+ kỹ năng AI Agent
 #
 # Cách sử dụng nhanh:
-#   curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 #
 # Tuỳ chọn:
-#   bash install_all_skills.sh --core-only    # Chỉ cài bộ cốt lõi DuyVo26 (36 skills)
+#   bash install_all_skills.sh --core-only    # Chỉ cài bộ cốt lõi DuyVo26 (37 skills)
 #   bash install_all_skills.sh --full         # Cài trọn bộ 500+ skills (Mặc định)
 # ==============================================================================
 
@@ -56,15 +56,15 @@ mkdir -p "$GLOBAL_SKILLS_DIR"
 mkdir -p "$AGENTS_SKILLS_DIR"
 
 # ------------------------------------------------------------------------------
-# 1. CÀI ĐẶT / ĐỒNG BỘ BỘ KỸ NĂNG CỐT LÕI DUYVO26 (33 SKILLS)
+# 1. CÀI ĐẶT / ĐỒNG BỘ BỘ KỸ NĂNG CỐT LÕI DUYVO26 (37 SKILLS)
 # ------------------------------------------------------------------------------
-echo -e "\n${CYAN}📦 [1/6] Đang đồng bộ bộ kỹ năng DuyVo26 Suite (36 skills)...${NC}"
+echo -e "\n${CYAN}📦 [1/6] Đang đồng bộ bộ kỹ năng DuyVo26 Suite (37 skills)...${NC}"
 if [ -d "$DOCS_REPO_DIR/.git" ]; then
-    echo "  - Cập nhật kho duyvo26/DOCS hiện tại..."
+    echo "  - Cập nhật kho duyvo26/agent-skills hiện tại..."
     cd "$DOCS_REPO_DIR" && git pull origin main --quiet || true
 else
-    echo "  - Clone kho duyvo26/DOCS từ GitHub..."
-    git clone --depth 1 https://github.com/duyvo26/DOCS.git "$DOCS_REPO_DIR" --quiet
+    echo "  - Clone kho duyvo26/agent-skills từ GitHub..."
+    git clone --depth 1 https://github.com/duyvo26/agent-skills.git "$DOCS_REPO_DIR" --quiet
 fi
 
 # Tạo thư mục và file master skill duyvo26
@@ -87,7 +87,7 @@ for skill_path in "$DOCS_REPO_DIR"/skill_*; do
         ln -sfn "$skill_path" "$AGENTS_SKILLS_DIR/$skill_dirname"
     fi
 done
-echo -e "${GREEN}  ✅ Hoàn tất cài đặt 36 skills cốt lõi DuyVo26.${NC}"
+echo -e "${GREEN}  ✅ Hoàn tất cài đặt 37 skills cốt lõi DuyVo26.${NC}"
 
 # ------------------------------------------------------------------------------
 # 2. CÀI ĐẶT BỘ KỸ NĂNG QUẢN TRỊ AAPANEL / BAOTA (8 SKILLS)

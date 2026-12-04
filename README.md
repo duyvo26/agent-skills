@@ -9,13 +9,13 @@ Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**500+ AI Skills**
 Để cài đặt và kích hoạt toàn bộ 500+ kỹ năng trên bất kỳ máy macOS hoặc Linux mới nào, chỉ cần chạy một dòng lệnh duy nhất trong Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
 
-Hoặc chỉ cài bộ cốt lõi DuyVo26 (36 skills):
+Hoặc chỉ cài bộ cốt lõi DuyVo26 (37 skills):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/duyvo26/DOCS/main/install_all_skills.sh | bash -s -- --core-only
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash -s -- --core-only
 ```
 
 ---
@@ -26,7 +26,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 | Khối Chức Năng | Số Lượng | Mô Tả & Nhiệm Vụ |
 |---|---|---|
-| **1. Cốt lõi DuyVo26 Suite** | **36 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
+| **1. Cốt lõi DuyVo26 Suite** | **37 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
 | **2. Vận hành Máy chủ aaPanel / Baota** | **8 Skills** | Tự động hoá triển khai Python, Node.js, Go, Java, Web tĩnh, Reverse Proxy, Fix 502 error, di chuyển Supervisor. |
 | **3. Thiết kế & Anti-Slop Frontend** | **2 Skills** | `impeccable` (v4.8.0) và `taste-skill` (v2): Ngăn chặn giao diện AI rập khuôn, art direction chuyên nghiệp chuẩn Awwwards. |
 | **4. Thuyết trình PPT Master** | **1 Skill** | Tự động tạo bài thuyết trình, slide PowerPoint và visual deck bằng AI. |
@@ -38,7 +38,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 ---
 
-## 🛠️ Danh mục 36 Kỹ Năng Cốt Lõi (DuyVo26 Core)
+## 🛠️ Danh mục 37 Kỹ Năng Cốt Lõi (DuyVo26 Core)
 
 1. **`skill: ai-rag-workflow`**: Quy trình RAG chuẩn (LangGraph, grading document, token context management).
 2. **`skill: chatbot-architecture`**: Kiến trúc module Chatbot, prompt management, agent lifecycle.
@@ -76,6 +76,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 34. **`skill: wp-post-with-images`**: Viết/viết lại bài WordPress, code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI.
 35. **`skill: app-test-verify`**: Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics — mặc định KHÔNG chụp ảnh. Thay thế `browser-use:web-gui-tester`.
 36. **`skill: screenshot-consent`**: Quy tắc TOÀN CỤC — không chụp ảnh màn hình khi chưa được người dùng cho phép. **Override** các skill bắt buộc chụp ảnh (`web-gui-tester`, `visual-judge`, `design`, `unslop`). Áp dụng cho mọi dự án và mọi công cụ.
+37. **`skill: cloudflare-workers-deploy`**: Deploy web tĩnh/SPA lên Cloudflare Workers Static Assets — chia asset >25 MiB thành phần content-addressed, `_headers` không chồng quy tắc, verify bằng dry-run + `wrangler dev`.
 
 ---
 
