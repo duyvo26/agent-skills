@@ -1,13 +1,13 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 37 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills"
+description: "Bộ sưu tập 38 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
   version: "1.9.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 37 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 38 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
 
 ## Mô tả
 
