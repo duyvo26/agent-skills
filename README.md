@@ -12,7 +12,7 @@ Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**500+ AI Skills**
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
 
-Hoặc chỉ cài bộ cốt lõi DuyVo26 (37 skills):
+Hoặc chỉ cài bộ cốt lõi DuyVo26 (38 skills):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash -s -- --core-only
@@ -26,7 +26,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 | Khối Chức Năng | Số Lượng | Mô Tả & Nhiệm Vụ |
 |---|---|---|
-| **1. Cốt lõi DuyVo26 Suite** | **37 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
+| **1. Cốt lõi DuyVo26 Suite** | **38 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
 | **2. Vận hành Máy chủ aaPanel / Baota** | **8 Skills** | Tự động hoá triển khai Python, Node.js, Go, Java, Web tĩnh, Reverse Proxy, Fix 502 error, di chuyển Supervisor. |
 | **3. Thiết kế & Anti-Slop Frontend** | **2 Skills** | `impeccable` (v4.8.0) và `taste-skill` (v2): Ngăn chặn giao diện AI rập khuôn, art direction chuyên nghiệp chuẩn Awwwards. |
 | **4. Thuyết trình PPT Master** | **1 Skill** | Tự động tạo bài thuyết trình, slide PowerPoint và visual deck bằng AI. |
