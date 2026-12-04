@@ -31,7 +31,7 @@ skill: <name>
 
 | name | Quy tắc |
 |------|---------|
-| skill: screenshot-consent | **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép.** Áp dụng cho MỌI dự án, mọi công cụ. **Override** các skill bắt buộc chụp ảnh: `browser-use:web-gui-tester`, `*-visual-judge`, `design`, `unslop`. Verify bằng HTTP header + DOM metrics. |
+| skill: screenshot-consent | **Chụp ảnh màn hình được phép; ưu tiên window-only/headless; đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.** Áp dụng cho MỌI dự án, mọi công cụ. Không chụp cửa sổ không liên quan, không chụp mật khẩu/token. Verify bằng HTTP header + DOM metrics trước, ảnh khi cần. |
 
 ### Danh mục Skill
 
@@ -103,7 +103,7 @@ skill: <name>
 | Stt | name | Khi nào dùng |
 |-----|------|--------------|
 | 33 | skill: wp-post-with-images | Viết/viết lại bài WordPress, chèn code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI |
-| 34 | skill: app-test-verify | Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics — mặc định KHÔNG chụp ảnh, chỉ chụp khi được yêu cầu. Thay thế `browser-use:web-gui-tester` |
+| 34 | skill: app-test-verify | Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics; chụp ảnh khi cần (window-only/headless), đọc bằng OCR MCP hoặc subagent vision |
 
 #### Skill Nền tảng
 | Stt | name | Khi nào dùng |
@@ -154,7 +154,7 @@ và cách xử lý đã kiểm chứng — đọc trước khi deploy web tĩnh 
 6. **Kiểm tra 4 tầng, không cần tài khoản**: `npm run build` → `verify` (kích thước, số
    file, hash) → `wrangler deploy --dry-run` ("Read N files from the assets directory")
    → `wrangler dev` + `curl -I` cho header → headless Chrome đọc DOM/console
-   (`window.__viewer.splatMesh.getSplatCount()`), **không chụp ảnh màn hình**.
+   (`window.__viewer.splatMesh.getSplatCount()`), không cần ảnh (nếu cần thì chụp headless, đọc bằng OCR/vision).
 7. **Sandbox/CI chặn ghi `$HOME`** → `HOME=$PWD/_tmp/home XDG_CONFIG_HOME=$PWD/_tmp/home/.config`
    (wrangler ghi `~/Library/Preferences/.wrangler`). macOS **không có lệnh `timeout`**
    (dùng `gtimeout` hoặc chạy nền + poll có giới hạn).
@@ -173,7 +173,7 @@ và cách xử lý đã kiểm chứng — đọc trước khi deploy web tĩnh 
 
 ## Quy tắc
 
-1. **KHÔNG chụp ảnh màn hình khi chưa được người dùng cho phép** — xem `skill: screenshot-consent`. Rule này **override** mọi skill khác yêu cầu chụp ảnh (`web-gui-tester`, `visual-judge`, `design`, `unslop`). Áp dụng cho mọi loại ứng dụng.
+1. **Chụp ảnh màn hình được phép; ưu tiên window-only/headless; đọc ảnh bằng MCP `ocr` hoặc subagent `vision`** — xem `skill: screenshot-consent`. Áp dụng cho mọi loại ứng dụng.
 2. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
 3. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
 4. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.

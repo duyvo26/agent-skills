@@ -3,9 +3,9 @@ name: app-test-verify
 description: >
   Kiểm tra và xác nhận kết quả sau khi sửa cho MỌI LOẠI ỨNG DỤNG: web app, WordPress, landing page,
   API, desktop app, mobile app — chạy hoàn toàn bằng CLI và DOM/API metrics, không cần ảnh.
-  TUYỆT ĐỐI KHÔNG chụp ảnh màn hình: mọi ảnh chụp phải được người dùng cho phép trước, theo skill
-  screenshot-consent (áp dụng toàn cục). Dùng khi cần xác nhận một thay đổi đã lên đúng, kiểm tra
-  sau deploy, hoặc rà soát ứng dụng định kỳ.
+  Được chụp ảnh màn hình khi cần: ưu tiên window-only / headless / simctl / adb, đọc ảnh bằng MCP
+  ocr hoặc subagent vision (xem skill screenshot-consent). Dùng khi cần xác nhận một thay đổi đã
+  lên đúng, kiểm tra sau deploy, hoặc rà soát ứng dụng định kỳ.
   Từ khóa: test app, verify, kiểm tra site, kiểm tra app, cli test, playwright headless, smoke test,
   health check, http check, dom metrics, api check.
 argument-hint: "[check|full] [url|path]"
@@ -14,17 +14,11 @@ metadata:
   version: "2.0.0"
 ---
 
-# Skill: Kiểm tra ứng dụng bằng CLI & Metrics — không chụp ảnh
+# Skill: Kiểm tra ứng dụng bằng CLI & Metrics
 
-> **QUY TẮC CHÍNH: KHÔNG chụp ảnh màn hình.**
-> Quy tắc xin phép chụp ảnh là **toàn cục, cho mọi loại ứng dụng** — xem skill
-> **[`screenshot-consent`](../screenshot-consent/SKILL.md)**. Skill đó là nguồn duy nhất quy định
-> khi nào được phép chụp ảnh; skill này chỉ nói cách verify mà **không** cần ảnh.
+> **QUY TẮC: verify bằng CLI/DOM trước; chụp màn hình khi cần đánh giá trực quan, rồi đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.** Chi tiết chụp ít xâm phạm: xem [`screenshot-consent`](../screenshot-consent/SKILL.md).
 >
-> **Skill này thay thế hoàn toàn `browser-use:web-gui-tester`** trong mọi tình huống không có
-> yêu cầu chụp ảnh rõ ràng. `web-gui-tester` bắt buộc chụp ảnh cho từng bước kiểm thử và tuyên bố
-> "code verification must never replace screenshots" — điều đó **xung đột trực tiếp** với quy tắc
-> của người dùng. Khi cần kiểm thử UI, dùng skill này thay vì `web-gui-tester`.
+> **`web-gui-tester` vẫn dùng được; `app-test-verify` là lựa chọn mặc định khi verify bằng CLI/DOM.**
 
 ---
 
@@ -34,11 +28,12 @@ metadata:
 cache hoặc viewport. Số liệu từ DOM và HTTP header trả lời chính xác hơn: có bao nhiêu code block,
 nút Copy có tồn tại, HTTP trả về gì, thời gian phản hồi bao nhiêu.
 
-**Không được gọi** trong skill này: `page.screenshot()`, `--screenshot`, `screencapture`,
-`scrot`, `gnome-screenshot`, `simctl io screenshot`, `adb exec-out screencap`.
+**Được phép gọi khi cần (giữ ít xâm phạm)**: `page.screenshot()`, `--screenshot`, `screencapture`
+(window-only `-l<windowID> -o -x`), `scrot`, `gnome-screenshot`, `simctl io screenshot`,
+`adb exec-out screencap`.
 
-Nếu bạn thấy cần ảnh để đánh giá giao diện: **dừng lại, hỏi người dùng**, theo mục 3 của
-`screenshot-consent`.
+Khi cần ảnh để đánh giá giao diện: chụp theo chế độ ít xâm phạm (window-only / headless / simctl /
+adb), rồi đọc ảnh bằng MCP `ocr` hoặc subagent `vision` — xem mục 2–3 của `screenshot-consent`.
 
 ---
 
@@ -124,9 +119,9 @@ Kỳ vọng: request đầu 0.1–0.3s, các request sau ~0.02s. Nếu request �
 
 ---
 
-## 3. Kiểm tra nội dung bằng DOM (Playwright, không ảnh)
+## 3. Kiểm tra nội dung bằng DOM (Playwright, không cần ảnh)
 
-Script mẫu — trả về số liệu, **không** gọi `page.screenshot()`:
+Script mẫu — trả về số liệu (không cần ảnh):
 
 ```javascript
 const { chromium } = require('/Users/admin/.npm/_npx/e41f203b7505f1fb/node_modules/playwright');
@@ -326,20 +321,23 @@ Nếu có mục fail, ghi rõ **triệu chứng + nguyên nhân + cách sửa**,
 
 ---
 
-## 7. Nếu người dùng yêu cầu chụp ảnh
+## 7. Khi cần chụp ảnh
 
-Skill này **không** tự định nghĩa quy trình chụp ảnh. Khi người dùng đã cho phép rõ ràng, đọc và
-làm theo mục 3 của skill **[`screenshot-consent`](../screenshot-consent/SKILL.md)**: giới hạn
-số ảnh, dùng `deviceScaleFactor: 2` cho mobile, đọc ảnh sau khi chụp, không lặp quá 2 lần cho
-cùng một lỗi.
+Skill này **không** tự định nghĩa quy trình chụp ảnh. Khi cần ảnh để đánh giá trực quan, làm theo
+skill **[`screenshot-consent`](../screenshot-consent/SKILL.md)**:
 
-Nếu **chưa** được cho phép: dừng lại và hỏi, đừng tự chụp.
+1. Chọn chế độ ít xâm phạm nhất: Playwright headless (web) → `simctl` / `adb` (mobile) →
+   `screencapture -l<windowID>` (app desktop).
+2. Giới hạn 1–3 ảnh, không lặp quá 2 lần cho cùng một lỗi.
+3. Đọc ảnh ngay bằng MCP `ocr` hoặc subagent `vision`, không lưu file rồi báo xong.
+
+Không chụp cửa sổ không liên quan, không chụp mật khẩu/token/dữ liệu riêng tư.
 
 ---
 
 ## 8. Checklist
 
-- [ ] Không có lệnh chụp ảnh nào được chạy trong lượt này
+- [ ] Ảnh chụp (nếu có) dùng chế độ ít xâm phạm — window-only / headless / simctl / adb
 - [ ] Đã kiểm HTTP toàn bộ URL quan trọng
 - [ ] Đã kiểm header cache / nén / page cache
 - [ ] Đã kiểm DOM metrics cho các trang đã sửa
