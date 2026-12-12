@@ -1,12 +1,12 @@
 ---
 name: aapanel-management
-description: "Quản trị aaPanel / Baota Panel, Triển khai Ứng dụng (Python, Node.js, Go, Java, Web Tĩnh), Quản lý Reverse Proxy, Di chuyển Supervisor sang Python Project & Xử lý Lỗi Chuyên sâu (502 Bad Gateway, Kẹt Port, Path Collision Bug, Debug Reload Traps, Project báo Stopped dù đang chạy, database is locked, panel 404). Actions: setup, deploy, migrate, troubleshoot, fix, optimize. Keywords: aapanel, baota, btpanel, python project, start_aa.sh, BT_PYTHON_SERVICE_SID, nodejs project, pm2, supervisor migration, python project stopped, database is locked, panel port, admin path, reverse proxy, 502 bad gateway, werkzeug debug trap, path collision, bt reload"
+description: "Quản trị aaPanel / Baota Panel, Triển khai Ứng dụng (Python, Node.js, Go, Java, Web Tĩnh), Quản lý Reverse Proxy, Di chuyển Supervisor sang Python Project & Xử lý Lỗi Chuyên sâu (502 Bad Gateway, Kẹt Port, Path Collision Bug, Debug Reload Traps, Project báo Stopped dù đang chạy, database is locked, panel 404). Actions: setup, deploy, migrate, troubleshoot, fix, optimize. Keywords: aapanel, baota, btpanel, python project, start_aa.sh, BT_PYTHON_SERVICE_SID, nodejs project, pm2, supervisor migration, supervisorctl wildcard, orphan uvicorn, python project stopped, python_project_env.json, add_python_env, project prepping, project_daemon_failures, database is locked, panel port, admin path, reverse proxy, 502 bad gateway, werkzeug debug trap, path collision, bt reload"
 argument-hint: "[deploy|migrate|troubleshoot] [project-name]"
 metadata:
   author: duyvo26
-  version: "1.1.0"
-  updated: "2026-12-07"
-  changelog: "1.1.0: bổ sung start_aa.sh, cơ chế trạng thái Python project (SID env), Node.js/PM2, xử lý database is locked do I/O, đổi path project sang ổ mới"
+  version: "1.2.0"
+  updated: "2026-12-12"
+  changelog: "1.2.0: thêm mục 3.4 checklist chuyển Supervisor -> Python Project (đã kiểm chứng trên 6 API thật); bổ sung 5.7 supervisorctl wildcard, 5.8 stop không nhả port do orphan uvicorn, 5.9 điều kiện ngầm khi tạo project bằng API, 5.10 venv chưa đăng ký registry, 5.11 prep bất đồng bộ chặn RemoveProject, 5.12 bỏ Supervisor đổi hành vi tự phục hồi, 5.13 mô tả project sites.ps"
 ---
 
 # Skill: aaPanel / Baota Panel Management & Production Operations
@@ -15,7 +15,9 @@ metadata:
 
 Cung cấp chuẩn mực kiến trúc, quy tắc triển khai, di chuyển dịch vụ (Supervisor sang Python Project), và cẩm nang xử lý sự cố chuyên sâu trên **aaPanel (Baota Panel)** chạy trên máy chủ Linux vật lý hoặc Proxmox LXC Container / VM.
 
-> Phiên bản 1.1.0 cập nhật từ sự cố thực tế 2026-12-06/07: xoá/gắn lại ổ cứng, đổi path project Python sang ổ mới, project báo Stopped dù đang chạy, panel báo `database is locked`.
+> Phiên bản 1.2.0 cập nhật từ sự cố thực tế 2026-12-06/07: xoá/gắn lại ổ cứng, đổi path project Python sang ổ mới, project báo Stopped dù đang chạy, panel báo `database is locked`.
+>
+> 1.2.0 (2026-12-12): chuyển 6 API FastAPI từ Supervisor plugin sang Python Project trên aaPanel 8.0.2 thật, xoá 1 project cũ. Toàn bộ bẫy gặp phải đã thành mục 3.4 + 5.7–5.13.
 
 ---
 
@@ -37,6 +39,9 @@ Cung cấp chuẩn mực kiến trúc, quy tắc triển khai, di chuyển dịc
 | Log project | `/www/wwwlogs/python/<project>/error.log` |
 | Log service (nhiều service/project) | `/www/server/python_project/service/<project>/<service>.log` |
 | Môi trường ảo dùng chung | `/www/server/pyporject_evn/versions/` (hoặc `.venv` trong project) |
+| Registry môi trường Python | `/www/server/panel/data/python_project_env.json` (nguồn duy nhất `EnvironmentManager` đọc) |
+| Hàng đợi khởi tạo project | `/www/server/python_project/prep/<project>.pid` (`script/py_project_env.py`) |
+| Đếm lỗi auto-run | `/www/server/panel/data/project_daemon_failures/<project>.pl` (quá 10 → daemon bỏ project) |
 | Node.js runtime | `/www/server/nodejs/<version>/bin/{node,npm,yarn,pnpm,pm2}` |
 | Node.js meta | `/www/server/nodejs/vhost/{scripts,pids,pm2_configs,logs}` |
 | Log Node.js | `/www/wwwlogs/nodejs/<project>.log` |
@@ -135,6 +140,114 @@ Sau khi đổi path:
 - Giữ **symlink** từ path cũ → path mới trong giai đoạn chuyển tiếp để script/config cũ vẫn chạy.
 - Start lại project **qua panel** (Mục 4.2) để panel ghi PID + SID mới.
 - Kiểm tra `curl` endpoint và `df` ổ mới.
+
+### 3.4 Chuyển backend từ Supervisor sang Python Project (checklist thực chiến)
+
+Đã kiểm chứng 2026-12-12 trên aaPanel 8.0.2: 6 API FastAPI đang chạy bằng Supervisor plugin → Python Project, không downtime kéo dài, giữ nguyên port nên nginx/upstream hai đầu không phải sửa.
+
+**Nguyên tắc:** giữ nguyên `path` + `port` + `venv`. Chỉ đổi *cơ chế quản lý*, không đổi topology.
+
+**Bước 0 — Khảo sát (đừng tin `.env`)**
+
+```bash
+for f in /www/server/panel/plugin/supervisor/profile/*.ini; do
+  n=$(basename "$f" .ini)
+  echo "$n | $(grep -m1 '^command=' "$f" | cut -d= -f2-) | $(grep -m1 '^directory=' "$f" | cut -d= -f2-)"
+done
+```
+
+- Port thật đọc từ **`run_api.py`** (hoặc lệnh uvicorn), không đọc `.env`: rất nhiều project hardcode port trong `subprocess.run([...])` còn `.env` ghi giá trị khác.
+- Xác nhận venv sống: `<path>/.venv/bin/python -V` và có `bin/uvicorn`.
+
+**Bước 1 — Đăng ký venv vào registry của panel**
+
+Panel **không** tự quét `.venv` trong project; phải nạp vào `/www/server/panel/data/python_project_env.json` (xem 5.10):
+
+```bash
+cd /www/server/panel && ./pyenv/bin/python3 - <<'PY'
+import sys
+for p in ["/www/server/panel", "/www/server/panel/class",
+          "/www/server/panel/class_v2", "/www/server/panel/mod"]:
+    sys.path.insert(0, p)
+from mod.project.python.pyenv_tool import EnvironmentManager
+print(EnvironmentManager.add_python_env("venv", "/www/project"))   # None = THANH CONG
+PY
+```
+
+**Bước 2 — Viết `start_aa.sh` (exec uvicorn trực tiếp, không qua `run_api.py`)**
+
+```bash
+#!/bin/bash
+cd "$(dirname "$0")" || exit 1
+exec .venv/bin/python -m uvicorn app.main:app --host 0.0.0.0 --port <PORT> --workers 1
+```
+
+Không `nohup`, không `&` (panel đã nohup bên ngoài). Không gọi `python run_api.py` vì lớp `subprocess` sinh process cháu → xem 5.8.
+
+**Bước 3 — Dừng Supervisor đúng cú pháp và kiểm tra port đã nhả**
+
+```bash
+SC="/www/server/panel/pyenv/bin/supervisorctl -c /etc/supervisor/supervisord.conf"
+$SC stop "<group>:*"                 # BAT BUOC co ':*'  (xem 5.7)
+ss -ltnp | grep ":<PORT> "           # phai RONG truoc khi tao project
+```
+
+Nếu vẫn LISTEN → orphan uvicorn, xử lý theo 5.8 (verify `cwd` trước khi kill).
+
+**Bước 4 — Tạo project bằng panel API** (UI/AJAX dễ sai key; xem 5.9, 5.11)
+
+```python
+import sys
+for p in ["/www/server/panel", "/www/server/panel/class",
+          "/www/server/panel/class_v2", "/www/server/panel/mod"]:
+    sys.path.insert(0, p)
+from class_v2.projectModelV2.pythonModel import main as PyModel
+
+class G(dict):                      # public.dict_obj KHONG set duoc key "python_bin/s"
+    def __getattr__(self, k):
+        try: return self[k]
+        except KeyError: raise AttributeError(k)
+    def __setattr__(self, k, v): self[k] = v
+
+path, port = "/www/project", "21440"
+g = G({"pjname": "api_x", "port": port, "stype": "command", "path": path,
+       "python_bin": path + "/.venv/bin/python",
+       "python_bin/s": path + "/.venv/bin/python",
+       "user": "root", "project_cmd": "bash start_aa.sh",
+       "auto_run": "1", "release_firewall": True})
+print(PyModel().CreateProject(g))
+```
+
+**Bước 5 — Chờ prep chạy xong rồi mới verify** (prep là background)
+
+```bash
+cat /www/server/python_project/prep/<name>.pid          # con song = dang prep
+ls  /www/server/python_project/vhost/scripts/<name>_cmd.sh
+tail -f /www/wwwlogs/python/<name>/error.log
+```
+
+Verify 3 lớp: `get_project_run_state()` trả `[pid]` → `ss -ltnp` thấy port → `curl /docs` (hoặc route thật) trả 200.
+
+**Bước 6 — Gỡ ini Supervisor (sau khi project mới đã chạy)**
+
+```bash
+cp -a /www/server/panel/plugin/supervisor/profile \
+      /root/supervisor_profile_backup_$(date +%Y%m%d_%H%M)
+rm -f /www/server/panel/plugin/supervisor/profile/<name>.ini
+$SC reread && $SC update
+$SC status                              # phai RONG
+```
+
+**Bước 7 — Test tự phục hồi thật** (đừng chỉ tin cấu hình)
+
+```bash
+kill $(cat /www/server/python_project/vhost/pids/<name>.pid)
+# quet moi 5s: port song lai sau ~90s (daemon 120s) — xem 5.12
+```
+
+**Bước 8 — Nếu bỏ hẳn một project/site cũ**
+
+`pythonModel.RemoveProject` / `nodejsModel.remove_project` + `nginx -s reload`. Xoá thư mục mà bỏ qua bước này sẽ để lại vhost có `root`/`proxy_pass` trỏ chỗ không còn → 500.
 
 ---
 
@@ -286,6 +399,95 @@ Luôn backup DB trước khi sửa: `/root/default.db.bak.*`.
 - Python: bật `auto_run` trong project_config; kiểm tra service `btpanel` (systemd) và `task_script.py project_daemon_service` có chạy.
 - Node: `pm2 startup` + `pm2 save`; kiểm tra `systemctl status pm2-<user>`.
 
+### 5.7 `supervisorctl` không nhận tên program
+
+Triệu chứng: `supervisorctl status` liệt kê `api_360view:api_360view_00`, nhưng `supervisorctl stop api_360view` trả `ERROR (no such process)`.
+
+Nguyên nhân: ini có `process_name=%(program_name)s_%(process_num)02d` → process group không trùng tên program. `reread`/`update` thì nhận tên group, còn `start`/`stop` cần chỉ rõ process.
+
+```bash
+supervisorctl -c /etc/supervisor/supervisord.conf stop  "api_360view:*"
+supervisorctl -c /etc/supervisor/supervisord.conf start "api_360view:*"
+```
+
+Đừng kết luận "Supervisor không quản lý gì" khi thấy lỗi này.
+
+### 5.8 Stop Supervisor không nhả port — orphan uvicorn (process cháu)
+
+Triệu chứng: `status` đã STOPPED nhưng `ss` vẫn thấy port LISTEN; tạo Python Project cùng port bị `HintException: prot is used` (`_check_port` chạy `ss` ngay lúc tạo).
+
+Nguyên nhân: `start.sh` kiểu
+```bash
+source .venv/bin/activate
+python3 run_api.py        # va run_api.py: subprocess.run(["uvicorn", ...])
+```
+Supervisor chỉ kill process cha (`python run_api.py`), uvicorn là **cháu** nên vẫn giữ port.
+
+Xử lý (verify trước khi kill, đừng `pkill` mò):
+
+```bash
+pid=$(ss -ltnpH "sport = :<PORT>" | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
+readlink /proc/$pid/cwd                  # PHAI dung thu muc project
+kill $pid                                # SIGTERM, uvicorn tat sach
+while ss -ltn | grep -q ":<PORT> "; do sleep 0.5; done
+```
+
+Phòng ngừa: `start_aa.sh` dùng `exec uvicorn` (Mục 2.2) — PID bash bị thay bằng PID uvicorn, panel stop là tắt thật.
+
+### 5.9 Tạo project bằng API: 5 điều kiện ngầm của `CreateProject`
+
+Đọc `class_v2/projectModelV2/pythonModel.py::__check_args` trước khi tự động hoá. Bản 8.0.2:
+
+1. `stype` chỉ nhận `uwsgi | gunicorn | command`. **Không có `wsgi`/`asgi`** → FastAPI bắt buộc `stype="command"` + `project_cmd="bash start_aa.sh"` (kèm `rfile`/`call_app` chỉ dùng cho uwsgi/gunicorn).
+2. `python_bin` phải **tồn tại** và resolve được qua registry (5.10); bị chặn nếu nằm trong `/www/server/panel/pyenv`.
+3. Hàm đọc `get.get("python_bin/s")`, nhưng `public.dict_obj` ném `ValueError: wrong field name` khi set key đó → phải tự dựng object lai dict/attribute (xem code mẫu 3.4 bước 4).
+4. `_check_port` chạy **ngay lúc tạo** → port phải FREE trước khi gọi. Luôn stop service cũ + chờ port free.
+5. `path` chỉ thuộc **một** project (`The Path [...] Already Exists Other Project`) — xem 5.11.
+
+Cảnh báo `port not released in firewall, local access only` là bình thường khi không dùng firewall của panel.
+
+### 5.10 Venv không được panel nhận: `Python Environment Not Found`
+
+Panel **không quét** `.venv` trong project. Nguồn duy nhất là `/www/server/panel/data/python_project_env.json` (`EnvironmentManager.load_report()`); venv lạ phải `add_python_env()` (3.4 bước 1).
+
+Bẫy: `find_venv_python()` làm `Path(path).resolve()` trước, rồi đi lên tìm `bin/python`:
+
+- `.venv/bin/python -> python3 -> /usr/bin/python3` → resolve ra `/usr/bin/python3.10`, hàm đi tìm `/usr/bin/bin/python` → `Python environment does not exist`.
+- Truyền **thư mục venv** `.../.venv` thì resolve giữ nguyên và nhận đúng.
+- Hàm trả `None` khi **thành công** (không phải chuỗi lỗi) — đọc ngược kết quả là mất thời gian.
+- File `data/python_project_name2env.txt` có thể không tồn tại ở 8.0.2; đừng phụ thuộc nó, hãy kiểm tra `python_project_env.json`.
+
+### 5.11 Prep bất đồng bộ: vừa tạo chưa có `_cmd.sh`, `RemoveProject` bị chặn
+
+`CreateProject` chỉ ghi row vào `sites` rồi `nohup py_project_env.py <id>`. Các sản phẩm đến **sau**: `vhost/scripts/<name>_cmd.sh`, `vhost/env/<name>.env`, thư mục log, và cả bước "try start".
+
+- `prep/<name>.pid` còn sống = còn prep. Trong khoảng đó `RemoveProject` trả `Project Environment Installation in Progress` — **không phải** `database is locked`.
+- Prep chết giữa đường để lại pid file stale → tự chặn lần tạo sau; xoá `prep/<name>.pid` rồi làm lại.
+- Vì "1 path = 1 project", project **probe** dùng để test API sẽ chặn project thật trên cùng thư mục. Test xong phải `RemoveProject` (đúng `id` + `pjname`) trước khi tạo thật, hoặc probe ở thư mục khác.
+- `simple_prep_env` chỉ cài requirements khi `requirement_path` được truyền; để `null` thì bỏ qua (tránh pip tự nâng cấp package của venv đang chạy production).
+
+### 5.12 Bỏ Supervisor là đổi hành vi tự phục hồi, không phải bỏ luôn cơ chế
+
+- Không còn supervisord: `auto_run=1` được `BTTask.project_daemon_service` (interval **120s**, `is_core`) quét và start lại. Thực đo: process chết → sống lại sau **~90s**. Đây là "downtime tối đa ~2 phút" phải nói trước với người vận hành.
+- Daemon đếm lỗi ở `/www/server/panel/data/project_daemon_failures/<name>.pl`, `MAX_COUNT = 10` → quá 10 lần **bỏ luôn** project đó, không thử nữa (project "chết im lặng"). Khi debug nhớ xoá file này.
+- `supervisord.service` có thể vẫn `enabled` với 0 program — vô hại; muốn dọn: `systemctl disable --now supervisord`.
+
+### 5.13 Mô tả project nằm ở `sites.ps`
+
+`CreateProject` gán `"ps": values["pjname"]` → mô tả mặc định trùng tên project. Sửa mô tả qua DB layer của panel, **không** cần tắt panel (khác với sửa schema/`project_config`):
+
+```bash
+cd /www/server/panel && ./pyenv/bin/python3 - <<'PY'
+import sys
+for p in ["/www/server/panel", "/www/server/panel/class", "/www/server/panel/class_v2"]:
+    sys.path.insert(0, p)
+import public
+public.M('sites').where('name=?', ('api_360view',)).update({'ps': 'Mo ta ngan gon...'})
+PY
+```
+
+`GetProjectList` trả port trong `project_config.port`, không phải field top-level — đừng đọc `row["port"]` rồi tưởng project thiếu port.
+
 ---
 
 ## 6. Backup / Restore panel DB
@@ -322,4 +524,11 @@ Nên backup kèm: `python_project_name2env.txt`, `python_project_env.json`, `/ww
 | Kiểm tra trạng thái bằng code panel | `PyModel().get_project_run_state("<project>")` |
 | Start project qua panel | `ServiceManager.new_mgr("<project>").start_project()` |
 | Log Node | `tail -f /www/wwwlogs/nodejs/<project>.log` |
-| PM2 (đúng user) | `PM2_HOME=<home> /www/server/nodejs/<ver>/bin/pm2 list` |
+| PM2 (đúng user) | `PM2_HOME=<home> PATH=/www/server/nodejs/<ver>/bin:$PATH /www/server/nodejs/<ver>/bin/pm2 list` |
+| List program Supervisor | `supervisorctl -c /etc/supervisor/supervisord.conf status` |
+| Stop/Start 1 program Supervisor | `supervisorctl -c /etc/supervisor/supervisord.conf stop "<group>:*"` |
+| Nạp lại ini Supervisor | `supervisorctl -c /etc/supervisor/supervisord.conf reread && ... update` |
+| Đăng ký venv cho panel | `EnvironmentManager.add_python_env("venv", "<path>/.venv")` (trả `None` = OK) |
+| Project đang prep? | `cat /www/server/python_project/prep/<project>.pid` → `kill -0 <pid>` |
+| Đếm lỗi auto-run | `cat /www/server/panel/data/project_daemon_failures/<project>.pl` |
+| Sửa mô tả project | `public.M('sites').where('name=?', (name,)).update({'ps': '...'})` |
