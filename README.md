@@ -76,7 +76,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 34. **`skill: wp-post-with-images`**: Viết/viết lại bài WordPress, code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI.
 35. **`skill: app-test-verify`**: Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics; chụp màn hình khi cần (window-only/headless), đọc bằng OCR MCP hoặc subagent vision.
 36. **`skill: screenshot-consent`**: Quy tắc toàn cục: chụp ảnh màn hình được phép (window-only/headless), đọc bằng OCR MCP hoặc subagent vision.
-37. **`skill: cloudflare-workers-deploy`**: Deploy web tĩnh/SPA lên Cloudflare Workers Static Assets — chia asset >25 MiB thành phần content-addressed, `_headers` không chồng quy tắc, verify bằng dry-run + `wrangler dev`.
+37. **`skill: cloudflare-workers-deploy`**: Deploy FULL-STACK lên Cloudflare Workers (static assets + Hono API + D1 + R2 + JWT cookie auth) trên free tier — migration dữ liệu từ server cũ có verify từng dòng, bẫy D1 (không BEGIN/COMMIT, 50 query/invocation), PBKDF2 vượt 10ms CPU, Tailwind v4 cascade layers làm mất padding/`mx-auto`, `_headers` không chồng quy tắc, mã lỗi 10042/10085/1102/EPERM.
 
 ---
 

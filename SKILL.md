@@ -4,7 +4,7 @@ description: "Bộ sưu tập 38 skill cốt lõi & Hệ sinh thái 500+ AI Skil
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.9.0"
+  version: "1.10.0"
 ---
 
 # Skill: DuyVo26 — Bộ sưu tập 38 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
@@ -91,7 +91,7 @@ skill: <name>
 #### Nhóm Deploy & Hosting (Cloudflare, CDN)
 | Stt | name | Khi nào dùng |
 |-----|------|--------------|
-| 35 | skill: cloudflare-workers-deploy | Deploy web tĩnh/SPA lên Cloudflare Workers Static Assets: wrangler.jsonc, SPA fallback, `_headers` cache, custom domain, free plan, verify bằng dry-run + `wrangler dev` |
+| 35 | skill: cloudflare-workers-deploy | Deploy FULL-STACK lên Cloudflare Workers: static assets + Hono API + D1 + R2 + JWT cookie auth (free tier); migration dữ liệu từ server cũ có verify từng dòng; bẫy D1 (không BEGIN/COMMIT, 50 query/invocation), PBKDF2 > 10ms CPU, Tailwind v4 cascade layers mất padding/mx-auto, mã lỗi 10042/10085/1102/EPERM |
 
 #### Nhóm Kiosk & Hệ thống Thiết bị (Hardware & Kiosk System)
 | Stt | name | Khi nào dùng |
