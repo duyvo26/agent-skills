@@ -177,3 +177,4 @@ và cách xử lý đã kiểm chứng — đọc trước khi deploy web tĩnh 
 2. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
 3. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
 4. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.
+5. **Branch Guard (Git):** Trước khi đọc/sửa code trong repo Git, phải kiểm tra nhánh (`git branch -a`, branch hiện tại). Nếu có nhánh `develop` hoặc `dev`, phải **hỏi kỹ người dùng** chọn nhánh trước khi tiếp tục; không mặc định dùng `main`/`master`.

@@ -146,6 +146,13 @@ git push origin feature/ten-tinh-nang
 
 ## 4. Quy tắc cho AI khi làm Git
 
+0. **Branch Guard (BẮT BUỘC)**: Trước khi đọc code/sửa code trong repo Git, phải kiểm tra nhánh:
+   ```bash
+   git branch -a
+   git branch --show-current
+   ```
+   Nếu repo có nhánh `develop` hoặc `dev`, **phải hỏi kỹ người dùng** chọn nhánh trước khi tiếp tục (không mặc định dùng `main`/`master`).
+
 1. **KHÔNG tự ý commit, push** nếu người dùng chưa yêu cầu.
 2. **Khi được yêu cầu commit**:
    - Chạy `git status` và `git diff` trước để kiểm tra.
