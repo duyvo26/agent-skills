@@ -1,6 +1,6 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 38 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills"
+description: "Bộ sưu tập 38 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
@@ -109,6 +109,12 @@ skill: <name>
 | Stt | name | Khi nào dùng |
 |-----|------|--------------|
 | 32 | skill: project-structure | Cấu trúc thư mục chuẩn, sơ đồ tổng thể, hướng dẫn khởi chạy. Luôn load skill này đầu tiên trên mọi dự án mới. |
+
+#### Nhóm Chuẩn Hoá & Vận Hành Dự án
+| Stt | name | Khi nào dùng |
+|-----|------|--------------|
+| 36 | skill: project-standardize | Chuẩn hoá dự án toàn diện one-shot: cấu trúc, convention, env/secret, SSH vault, docs, version, git hygiene (trigger "chuẩn hoá dự án", "chuẩn hoá all") |
+| 37 | skill: ssh-server-inventory | Lưu & đọc thông tin SSH server theo dự án (vault mã hoá AES-256-GCM), local-only, không commit/push/upload (trigger "chuẩn hoá ssh server") |
 
 ## Hệ sinh thái Kỹ năng Toàn Diện (500+ Skills) & Cài đặt Máy Mới
 
