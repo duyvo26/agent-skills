@@ -107,7 +107,7 @@ def cmd_init(args):
 - Host:
 - Port: 22
 - User:
-- Auth: key <đường dẫn, vd ~/.ssh/id_ed25519> | alias <host trong ~/.ssh/config> | password: <mật khẩu>
+- Auth: key .ssh-vault/<tên key> (project-local) | password: <mật khẩu>
 - Mô tả (dùng để làm gì):
 - Ứng dụng / dịch vụ:
 - Domain / panel:
