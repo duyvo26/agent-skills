@@ -107,8 +107,8 @@ def cmd_init(args):
 - Host:
 - Port: 22
 - User:
-- Auth: key <đường dẫn key> | password: <mật khẩu>
-- Mục đích:
+- Auth: key <đường dẫn, vd ~/.ssh/id_ed25519> | alias <host trong ~/.ssh/config> | password: <mật khẩu>
+- Mô tả (dùng để làm gì):
 - Ứng dụng / dịch vụ:
 - Domain / panel:
 - Ghi chú:
@@ -142,7 +142,8 @@ def cmd_list(args):
         purpose = ""
         for l in sec["lines"]:
             low = l.strip().lower()
-            if low.startswith("- mục đích:") or low.startswith("- muc dich:"):
+            if (low.startswith("- mô tả") or low.startswith("- mo ta")
+                    or low.startswith("- mục đích:") or low.startswith("- muc dich:")):
                 purpose = l.split(":", 1)[-1].strip()
         print(f"- {sec['title']}" + (f" — {purpose}" if purpose else ""))
 

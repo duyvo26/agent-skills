@@ -40,13 +40,17 @@ Nội dung sau khi giải mã (Markdown từng block):
 - Host: 172.16.10.24
 - Port: 22
 - User: root
-- Auth: key ~/.ssh/id_ed25519 | password: <mật khẩu>
-- Mục đích: ...
+- Auth: key <đường dẫn, vd ~/.ssh/id_ed25519> | alias <host trong ~/.ssh/config> | password: <mật khẩu>
+- Mô tả (dùng để làm gì): ...
 - Ứng dụng / dịch vụ: ...
 - Domain / panel: ...
 - Ghi chú: ...
 - Cập nhật: 2026-12-17
 ```
+
+## Ghi chú về key
+
+Key SSH có thể nằm ngoài project (vd. `~/.ssh/id_ed25519` hoặc alias trong `~/.ssh/config`) — vault chỉ **lưu đường dẫn/alias**, không copy private key vào project. Nếu muốn vault tự chứa key thì lưu vào `.ssh-vault/` (đã gitignore) nhưng cân nhắc rủi ro.
 
 ## Công cụ
 
@@ -74,7 +78,7 @@ python3 scripts/ssh_vault.py encrypt --project <project_root> < servers.md
 1. Xác định project root (git root hoặc thư mục hiện tại).
 2. Chạy `init` → tạo `.ssh-vault/`, `vault.key`, template, cập nhật `.gitignore`.
 3. Quét nguồn sẵn có (`~/.ssh/config`, `.env`, docker-compose, README...) để điền sẵn;
-   phần thiếu hỏi người dùng (host, user, key/password, mục đích, dịch vụ, domain, ghi chú).
+   phần thiếu hỏi người dùng (mô tả server dùng để làm gì, host, user, key/password hoặc alias ~/.ssh/config, dịch vụ, domain, ghi chú).
 4. Giải mã template → merge entry theo alias/host (không trùng) → `encrypt`.
 5. Tự thêm mục ngắn vào `AGENTS.md` của project (tạo nếu chưa có), **không chứa secret**:
 
