@@ -1,10 +1,10 @@
 ---
 name: kiosk-system
-description: "Kiến trúc Kiosk Chuyên dụng (Debian/Ubuntu, GNOME Kiosk, Wayland, Chromium Kiosk, Auto-login, Virtual Keyboard, Watchdog, Plymouth Boot Logo). Actions: setup, configure, implement, review, fix, optimize. Keywords: kiosk, kiosk mode, gnome-kiosk, wayland kiosk, chromium kiosk, virtual keyboard, auto-login, embedded linux, touchscreen kiosk, plymouth boot splash, silent boot, logo boot"
+description: "Kiến trúc Kiosk Chuyên dụng (Debian/Ubuntu, GNOME Kiosk/cage, Wayland, Chromium Kiosk, Auto-login, Virtual Keyboard, Watchdog, Plymouth Boot Logo, quyền touchscreen, quyền mic Chrome). Actions: setup, configure, implement, review, fix, optimize. Keywords: kiosk, kiosk mode, gnome-kiosk, cage, wayland kiosk, chromium kiosk, virtual keyboard, auto-login, embedded linux, touchscreen kiosk, touchscreen permission denied, /dev/input, udev uaccess, chrome mic permission, getUserMedia, plymouth boot splash, silent boot, logo boot, thay logo ubuntu"
 argument-hint: "[setup|configure|fix] [kiosk-system]"
 metadata:
   author: duyvo26
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Skill: Kiến trúc Kiosk Chuyên dụng (Dedicated Kiosk System)
@@ -210,6 +210,8 @@ sudo chmod 0440 /etc/sudoers.d/pc-kiosk
 
 ---
 
+---
+
 ## Quy tắc bắt buộc
 
 1. **Luôn dùng `--password-store=basic`** cho Chromium khi chạy Auto-login để không bao giờ bị hỏi mật khẩu GNOME Keyring.
@@ -229,6 +231,10 @@ sudo chmod 0440 /etc/sudoers.d/pc-kiosk
 | Bấm vào ô input không hiện bàn phím ảo | Thiếu cờ virtual keyboard | Thêm `--enable-virtual-keyboard` vào lệnh chạy Chromium |
 | Tắt máy hoặc cúp điện đột ngột xong mở lên báo "Restore pages" | Cờ `exit_type` bị ghi là `Crashed` | Thêm lệnh `sed -i 's/"exit_type":"Crashed"/"exit_type":"Normal"/'` trong script khởi chạy |
 | Camera không mở được (`Permission Denied`) | User chưa thuộc nhóm `video` | Chạy `sudo usermod -aG video <user>` |
+| Chạm màn hình không ăn trong kiosk | User thiếu quyền `/dev/input/event*` | `usermod -aG input` + udev rule `TAG+="uaccess" GROUP="input" MODE="0660"` |
+| Đã đủ quyền nhưng chạm vẫn không ăn |Cần phân biệt lỗi phần cứng vs tầng cage/Chrome | Bắt raw event: `sudo timeout 600 cat /dev/input/event0 > /home/<user>/ROBOT/touch-raw.log` (hoặc `libinput debug-events`), chạm thử: có event → lỗi cage/Chrome; 0 dòng → thử reset USB port (`echo 0 > /sys/bus/usb/devices/<port>/authorized; sleep 1; echo 1 > ...`), reboot; vẫn 0 dòng → nghi cáp/controller/panel, không phải driver |
+| Chrome kiosk không hiện popup xin quyền mic | Bật `--use-fake-ui-for-media-stream` hoặc quyền đã bị chặn theo origin khác | Bỏ cờ fake-ui; cấp quyền đúng origin đang dùng (localhost vs 127.0.0.1) |
+| Boot vẫn hiện logo Ubuntu dù đã tạo theme | `default.plymouth`/plymouthd.conf còn trỏ theme cũ | `update-alternatives --set default.plymouth ...` + `update-initramfs -u` |
 
 ---
 
@@ -391,6 +397,65 @@ plymouthd --no-daemon & sleep 1 && plymouth show-splash && sleep 5 && plymouth q
 | Logo bị vỡ/méo | Kích thước `logo.png` trong theme không đúng | Kiểm tra `logo.raw.GetWidth()` ≠ 0; scale lại ảnh |
 | Plymouth hiện nhưng tắt sớm, sau đó lại hiện text | `systemd` override Plymouth | Thêm `rd.systemd.show_status=false` vào GRUB |
 | Màn hình nháy khi chuyển sang Wayland | KMS chưa khởi động kịp | Thêm `i915.modeset=1` (Intel) hoặc `amdgpu.modeset=1` (AMD) vào GRUB |
+
+---
+
+## 8. Kiosk Cage + Chrome — bài học thực chiến (robot kiosk, 2026-12)
+
+### 8.1 Session `cage` thay GNOME Shell
+Không cần desktop: dùng session Wayland tối giản `cage`, chạy script watchdog mở Chrome kiosk.
+
+`/usr/share/wayland-sessions/<ten>-kiosk-wayland.desktop`:
+```ini
+[Desktop Entry]
+Name=Robot kiosk
+Comment=Kiosk session (no desktop)
+Exec=cage -d -- /home/<user>/.local/bin/gnome-kiosk-script
+Type=Application
+```
+- `/var/lib/AccountsService/users/<user>`: `Session=` và `XSession=` cùng trỏ session trên.
+- Backend nên là **systemd system service** (`User=<user>`, `Restart=always`), không phải user service, để chạy trước khi Chrome mở.
+- Đổi session cần `systemctl restart accounts-daemon gdm`; đổi lại desktop tạm thời thì đặt `Session=ubuntu` rồi restart 2 service đó.
+- Xoá hết autostart kiểu `~/.config/autostart/*.desktop` và user service cũ, nếu không Chrome sẽ mở 2 lần.
+
+### 8.2 Quyền thiết bị cảm ứng (lỗi hay gặp nhất)
+Triệu chứng trong log `cage`/`libinput`: `Failed to open /dev/input/eventX (Permission denied)` → chạm không ăn.
+
+`/etc/udev/rules.d/70-kiosk-input.rules`:
+```text
+SUBSYSTEM=="input", KERNEL=="event*", TAG+="uaccess", GROUP="input", MODE="0660"
+```
+```bash
+sudo usermod -aG input <user>
+sudo udevadm control --reload-rules && sudo udevadm trigger
+getfacl /dev/input/event0        # phải thấy user:<user>:rw-
+libinput list-devices | grep -A3 -i touch
+```
+Nhớ đưa file rules vào script cài đặt (`deploy/cai_dat_kiosk.sh`) để lần sau tự áp dụng.
+
+### 8.3 Quyền mic/camera của Chrome trong kiosk
+- Quyền cấp **theo origin**: `http://localhost:8000` và `http://127.0.0.1:8000` là 2 origin khác nhau. Cấp cho cái nào thì URL kiosk phải dùng đúng cái đó.
+- Muốn Chrome hiện popup cấp quyền thật: **bỏ** `--use-fake-ui-for-media-stream` và bỏ policy auto-allow; thêm nút trong trang cài đặt gọi `getUserMedia({audio:true})` để bật popup.
+- Cách cấp khi kiosk đang chạy: tạm chuyển session về desktop, mở Chrome với **cùng** `--user-data-dir` của kiosk, cấp quyền, rồi đổi session lại kiosk.
+- **Không mở được `chrome://settings/content/microphone` từ trang web/backend**: Chromium chặn nội dung web điều hướng sang `chrome://` (xem như URL lạ → rơi về trang Google). Muốn mở đúng trang settings phải làm thủ công trên desktop với **cùng** `--user-data-dir` của kiosk (xem bullet trên). Có thể để nút `POST /mo-cai-dat-mic` như tiện ích nhưng phải có đường lùi desktop.
+- Kiểm tra quyền đã lưu: `~/.config/chrome-kiosk/Default/Preferences` (mục `profile.content_settings.exceptions.media_stream_mic`, `setting: 1` = allow, `2` = block).
+
+### 8.4 Plymouth: đã cài theme riêng mà vẫn hiện logo Ubuntu
+`plymouth-set-default-theme -R <theme>` chưa đủ nếu alternatives còn trỏ theme cũ:
+```bash
+plymouth-set-default-theme <theme>
+cat /etc/plymouth/plymouthd.conf            # Theme=<theme>
+ls -l /etc/alternatives/default.plymouth    # phải trỏ theme của mình
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/<theme>/<theme>.plymouth
+lsinitramfs /boot/initrd.img-$(uname -r) | grep <theme>
+update-initramfs -u
+```
+- `cmdline.txt`/`GRUB_CMDLINE_LINUX_DEFAULT` phải có `splash`; `disable_splash=1` (config.txt) chỉ tắt rainbow của firmware, giữ nguyên.
+
+### 8.5 Cập nhật Chrome cho kiosk
+Kiosk hay bị kẹt bản Chrome cũ (vd 155). Cập nhật qua apt repo Google rồi restart session kiosk (`systemctl restart gdm`), không cần reboot máy. Kiểm tra `google-chrome --version` và mở lại trang chính.
+
+---
 
 ---
 

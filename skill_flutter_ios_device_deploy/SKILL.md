@@ -1,6 +1,6 @@
 ---
 name: flutter-ios-device-deploy
-description: "Build, cài và chạy app Flutter lên iPhone thật qua devicectl/Xcode: build release, verify version/build, tránh treo do devicectl im lặng + flutter run resident, xử lý lỗi ký/tin cậy (error 3), và cấu hình ARKit chất lượng cao (4K không cần LiDAR, autofocus). Actions: build, install, launch, verify, fix. Keywords: flutter ios, cài app lên iphone, devicectl, xcodebuild, flutter run treo, fvm engine.stamp, trust profile, error 3, ARKit 4K, recommendedVideoFormatFor4KResolution, autofocus"
+description: "Build, cài và chạy app iOS (Flutter hoặc native SwiftUI/Xcode) lên iPhone thật qua devicectl/Xcode: build release, verify version/build, tránh treo do devicectl im lặng + flutter run resident, xử lý lỗi ký/tin cậy (error 3, trust profile khi máy đang nối Wi-Fi không internet), và cấu hình ARKit chất lượng cao (4K không cần LiDAR, autofocus). Actions: build, install, launch, verify, fix. Keywords: flutter ios, xcode swiftui, cài app lên iphone, devicectl, xcodebuild, CODE_SIGNING_ALLOWED, flutter run treo, fvm engine.stamp, trust profile, chưa xác minh, error 3, ARKit 4K, recommendedVideoFormatFor4KResolution, autofocus"
 argument-hint: "[build|install|launch|verify|arkit] [device-udid]"
 metadata:
   author: duyvo26
@@ -125,7 +125,16 @@ device.focusPointOfInterest = CGPoint(x: 0.5, y: 0.5)   // tâm khung
 - 4K = không depth → pipeline server phải chạy nhánh "MVS-only" (3DGS/Nerfstudio vẫn train được).
 - Upload tăng: ~216 ảnh 4K JPEG ≈ 0.4–0.7 GB; SfM chậm ~2×.
 
-## 9. Checklist cuối
+## 9. App native Xcode/SwiftUI (không phải Flutter)
+
+- Build ký bình thường bằng Xcode/scheme (ví dụ `xcodebuild -project <App>.xcodeproj -scheme <App> -configuration Debug -destination 'generic/platform=iOS' -allowProvisioningUpdates build`) rồi cài bằng `xcrun devicectl device install app --device <UDID> <path>/<App>.app`.
+- Thường phải sửa `DEVELOPMENT_TEAM` và `PRODUCT_BUNDLE_IDENTIFIER` trong project cho khớp tài khoản (dev `duyv145@icloud.com`, bundle `com.duyvo26.<app>`). Các key này thường chỉnh được bằng cách sửa `project.pbxproj` (thay toàn bộ bundle cũ/team cũ) — nhớ commit hoặc báo user.
+- **KHÔNG build với `CODE_SIGNING_ALLOWED=NO`** để cài — app mất chữ ký → cài/launch lỗi. Luôn build có ký.
+- **Trust profile cần internet**: nếu iPhone đang nối Wi-Fi AP của thiết bị khác (vd ESP32 `ESP32_PANO` không có internet), bấm "Tin cậy" sẽ báo chưa xác minh. Tắt AP → nối Wi-Fi có internet/mobile data → Settings → General → VPN & Device Management → Apple Development: duyv145@icloud.com → Trust → mới nối lại AP để test.
+- Nếu `devicectl list devices` báo paired nhưng tunnel `unavailable`: iPhone phải **mở khoá + màn hình sáng** + cùng Wi-Fi + bật Developer Mode + Wireless Debugging; nếu vẫn không lên → cắm cáp USB pair lại một lần.
+- App khoá portrait mà cần GUI xoay theo hướng máy: đừng dựa vào auto-rotate của iOS; nghe `UIDevice.current.orientation` (hoặc device motion) rồi tự `rotationEffect`.
+
+## 10. Checklist cuối
 
 1. `flutter pub get` → `flutter build ios --release` (exit 0).
 2. `PlistBuddy` đúng version/build mới.

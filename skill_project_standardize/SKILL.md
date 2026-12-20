@@ -4,7 +4,7 @@ description: "Chuẩn hoá dự án toàn diện (one-shot). Trigger: chuẩn ho
 argument-hint: "[full|check|docs|ssh|version|git]"
 metadata:
   author: duyvo26
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Skill: Project Standardize — Chuẩn hoá dự án toàn diện
@@ -40,7 +40,7 @@ Không tự commit / push / tag / release.
 
 ### 3. SSH vault
 - Bootstrap `.ssh-vault/` (vault.key + servers.md.enc) nếu chưa có.
-- Quét nguồn sẵn có (`~/.ssh/config`, `.env`, docker-compose, README) để điền;
+- Quét nguồn sẵn có trong project (`.env`, docker-compose, README) để điền;
   phần thiếu hỏi người dùng 1 lần.
 - Thêm mục SSH ngắn vào `AGENTS.md` (không chứa secret).
 - Skill: `ssh-server-inventory`.

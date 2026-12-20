@@ -4,7 +4,7 @@ description: "Lưu & đọc thông tin SSH server theo dự án (vault mã hoá 
 argument-hint: "[init|add|list|get|decrypt] [alias]"
 metadata:
   author: duyvo26
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Skill: SSH Server Inventory — Lưu thông tin SSH theo dự án (mã hoá)
@@ -80,7 +80,7 @@ python3 scripts/ssh_vault.py encrypt --project <project_root> < servers.md
 1. Xác định project root (git root hoặc thư mục hiện tại).
 2. Chạy `init` → tạo `.ssh-vault/`, `vault.key`, template, cập nhật `.gitignore`.
 3. Quét nguồn sẵn có (`.env`, docker-compose, README...) để điền sẵn; key SSH phải nằm trong `.ssh-vault/` của project.
-   phần thiếu hỏi người dùng (mô tả server dùng để làm gì, host, user, key/password hoặc alias ~/.ssh/config, dịch vụ, domain, ghi chú).
+   phần thiếu hỏi người dùng (mô tả server dùng để làm gì, host, user, key/password, dịch vụ, domain, ghi chú).
 4. Giải mã template → merge entry theo alias/host (không trùng) → `encrypt`.
 5. Tự thêm mục ngắn vào `AGENTS.md` của project (tạo nếu chưa có), **không chứa secret**:
 
@@ -98,7 +98,7 @@ python3 scripts/ssh_vault.py encrypt --project <project_root> < servers.md
 1. Nếu project có `.ssh-vault/vault.key` → trước khi deploy/SSH chạy:
    `python3 scripts/ssh_vault.py list --project <root>` rồi `get <alias>`.
 2. Dùng host/user/password (hoặc key) để thực hiện thao tác.
-3. Ưu tiên SSH key + alias `~/.ssh/config`; password chỉ dùng khi không có key.
+3. Ưu tiên key project-local trong `.ssh-vault/` (`ssh -i <project>/.ssh-vault/<key>`); password chỉ dùng khi không có key. Không tham chiếu `~/.ssh/config` hay key ngoài project.
 4. Trong báo cáo cuối **không in đầy đủ password** (che bớt).
 
 ## Hard rules (bắt buộc)

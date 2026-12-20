@@ -4,7 +4,7 @@ description: "Bộ sưu tập 38 skill cốt lõi & Hệ sinh thái 500+ AI Skil
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.10.0"
+  version: "1.11.0"
 ---
 
 # Skill: DuyVo26 — Bộ sưu tập 38 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
@@ -98,6 +98,8 @@ skill: <name>
 |-----|------|--------------|
 | 30 | skill: kiosk-system | Kiosk chuyên dụng, Wayland, Chromium Kiosk, Auto-login, Virtual Keyboard, Watchdog |
 | 31 | skill: wifi-management | Quản lý kết nối Wi-Fi qua NetworkManager (nmcli), scan, status, connect, disconnect, touch UI |
+| 38 | skill: esp32-rig-control | Kết nối & điều khiển ESP32 OpenPano rig (BLE v2, servo T 180° / B 360°), flash arduino-cli 115200, protocol #seq, test servo, troubleshoot |
+| 39 | skill: ble-connection | Code kết nối Bluetooth BLE iOS (CoreBluetooth) ↔ ESP32 (GATT server), notify/write, seq-id, timeout, pitfall SwiftUI MainActor |
 
 #### Nhóm WordPress & Nội dung (CMS & Content)
 | Stt | name | Khi nào dùng |
