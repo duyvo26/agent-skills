@@ -40,6 +40,7 @@ Không tự commit / push / tag / release.
 
 ### 3. SSH vault
 - Bootstrap `.ssh-vault/` (vault.key + servers.md.enc) nếu chưa có.
+- Ưu tiên MCP-first: nếu MCP `nodebase` đã kết nối (tool `ssh_search`/`ssh_list_servers`), tra và ghi thông tin server qua MCP (`skill: nodebase-mcp`) trước; nếu chưa có MCP thì fallback `.ssh-vault/` theo skill `ssh-server-inventory` và hướng dẫn cấu hình MCP cho lần sau. Không đưa secret qua MCP.
 - Quét nguồn sẵn có trong project (`.env`, docker-compose, README) để điền;
   phần thiếu hỏi người dùng 1 lần.
 - Thêm mục SSH ngắn vào `AGENTS.md` (không chứa secret).

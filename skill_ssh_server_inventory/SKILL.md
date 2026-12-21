@@ -25,6 +25,11 @@ deploy mà không cần bạn nhắc lại thông tin.
 - Người dùng kêu "deploy lên server", "ssh vào server", "triển khai project lên vps".
 - Trước mọi thao tác SSH/deploy: kiểm tra `.ssh-vault/` của project trước.
 
+### Ưu tiên NodeBase MCP (nếu có)
+
+- Nếu agent đã kết nối MCP server `nodebase` (có tool `ssh_search`, `ssh_list_servers`) → dùng MCP-first theo `skill: nodebase-mcp` trước khi đọc `.ssh-vault/`; không đưa private key/password qua MCP.
+- Nếu chưa có MCP → đọc/ghi `.ssh-vault/` theo skill này như cũ (fallback prompt), sau đó hướng dẫn người dùng bật MCP config (tray NodeBase → **Copy MCP config**) và nạp dữ liệu vào MCP khi kết nối được.
+
 ## Cấu trúc vault
 
 ```

@@ -1,13 +1,13 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 38 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills"
+description: "Bộ sưu tập 40 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.11.0"
+  version: "1.12.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 38 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 40 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
 
 ## Mô tả
 
@@ -32,6 +32,7 @@ skill: <name>
 | name | Quy tắc |
 |------|---------|
 | skill: screenshot-consent | **Chụp ảnh màn hình được phép; ưu tiên window-only/headless; đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.** Áp dụng cho MỌI dự án, mọi công cụ. Không chụp cửa sổ không liên quan, không chụp mật khẩu/token. Verify bằng HTTP header + DOM metrics trước, ảnh khi cần. |
+| skill: nodebase-mcp | **SSH/hạ tầng: MCP-first.** Nếu MCP server `nodebase` đã kết nối (có tool `ssh_search` / `ssh_list_servers`) → dùng MCP làm kho tri thức chính (tìm, đọc, nạp, báo cáo). Nếu chưa có MCP → fallback theo prompt cũ: `skill: nodebase-mcp`, `prompts/agent-prompt.md`, `.ssh-vault/` + `skill: ssh-server-inventory`, REST/CLI local không token; sau đó hướng dẫn bật MCP config cho lần sau. |
 
 ### Danh mục Skill
 
@@ -87,6 +88,7 @@ skill: <name>
 | 27 | skill: nginx-waf-reverse-proxy | Quản trị Nginx Reverse Proxy, Tường lửa WAF, SOC Live World Map, Stream Proxy IP Grouping, Giám sát phần cứng Proxmox LXC & Docker |
 | 28 | skill: ssh-no-hang | Tránh treo SSH khi chạy tác vụ dài: detach (nohup+setsid+disown), kill theo PID, poll bounded, readiness HTTP |
 | 29 | skill: aapanel-management | Quản trị aaPanel / Baota Panel, triển khai Python/Node/Go/Java, di chuyển Supervisor sang Python Project, sửa lỗi 502, fix bug core aaPanel |
+| 40 | skill: nodebase-mcp | Kho tri thức SSH local qua MCP `nodebase`: ssh_search, server/node/service/note, connection profile, report change; fallback prompt + `.ssh-vault/` khi chưa có MCP |
 
 #### Nhóm Deploy & Hosting (Cloudflare, CDN)
 | Stt | name | Khi nào dùng |
@@ -117,6 +119,21 @@ skill: <name>
 |-----|------|--------------|
 | 36 | skill: project-standardize | Chuẩn hoá dự án toàn diện one-shot: cấu trúc, convention, env/secret, SSH vault, docs, version, git hygiene (trigger "chuẩn hoá dự án", "chuẩn hoá all") |
 | 37 | skill: ssh-server-inventory | Lưu & đọc thông tin SSH server theo dự án (vault mã hoá AES-256-GCM), local-only, không commit/push/upload (trigger "chuẩn hoá ssh server") |
+
+## Quy tắc NodeBase MCP-first cho SSH / Hạ tầng
+
+Thứ tự bắt buộc khi làm việc với server SSH, node, service, deploy hoặc ghi chú vận hành:
+
+1. **Kiểm tra MCP trước**: nếu danh sách tool có `ssh_search` / `ssh_list_servers` → MCP server `nodebase` đã sẵn sàng. Load `skill: nodebase-mcp` và làm việc qua MCP:
+   - `ssh_search` / `ssh_list_servers` để tìm; `ssh_get_server`, `ssh_get_node`, `ssh_get_connection_profile`, `ssh_get_server_documentation`, `ssh_get_related_nodes` để đọc.
+   - Thiếu server/node/service trong KB → nạp bằng `ssh_create_server`, `ssh_create_node`, `ssh_add_service`, `ssh_add_note` (chỉ dữ liệu đã xác minh).
+   - Sau thay đổi thực tế → `ssh_report_change`; ghi runbook/cảnh báo → `ssh_add_note`.
+   - Không bao giờ đưa private key/password/secret qua MCP.
+2. **Chưa có MCP → fallback theo prompt cũ**:
+   - Đọc thông tin SSH của dự án trong `.ssh-vault/` bằng `skill: ssh-server-inventory` (`scripts/ssh_vault.py list/get`), hoặc dùng REST local `http://127.0.0.1:8787` (loopback không cần token) / CLI `nodebase`.
+   - Làm theo quy trình SSH thường (`skill: ssh-no-hang`) và giữ nguyên các quy tắc an toàn cũ.
+   - Sau khi phát hiện server/node/service mới → lưu lại vào `.ssh-vault/` (nếu dự án có vault) và hướng dẫn người dùng cấu hình MCP (`Copy MCP config` trên tray NodeBase / trang Tài liệu MCP); khi MCP đã kết nối thì nạp dữ liệu vào MCP.
+3. **MCP-first, prompt là fallback**: khi MCP đã có, không đọc `.ssh-vault/` thay thế cho MCP; ngược lại khi chưa có MCP thì không bị chặn — cứ làm theo prompt/vault như trước, không tự bịa dữ liệu KB.
 
 ## Hệ sinh thái Kỹ năng Toàn Diện (500+ Skills) & Cài đặt Máy Mới
 
@@ -186,3 +203,4 @@ và cách xử lý đã kiểm chứng — đọc trước khi deploy web tĩnh 
 3. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
 4. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.
 5. **Branch Guard (Git):** Trước khi đọc/sửa code trong repo Git, phải kiểm tra nhánh (`git branch -a`, branch hiện tại). Nếu có nhánh `develop` hoặc `dev`, phải **hỏi kỹ người dùng** chọn nhánh trước khi tiếp tục; không mặc định dùng `main`/`master`.
+6. **NodeBase MCP-first:** làm việc SSH/hạ tầng phải ưu tiên MCP `nodebase` nếu đã kết nối; nếu chưa có MCP thì fallback prompt + `.ssh-vault/` như cũ (xem mục "Quy tắc NodeBase MCP-first cho SSH / Hạ tầng"), rồi hướng dẫn cấu hình MCP cho lần sau.
