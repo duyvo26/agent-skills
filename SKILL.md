@@ -1,13 +1,13 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 40 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base"
+description: "Bộ sưu tập 41 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill + ESP32/Mobile BLE). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 40 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 41 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
 
 ## Mô tả
 
@@ -102,6 +102,7 @@ skill: <name>
 | 31 | skill: wifi-management | Quản lý kết nối Wi-Fi qua NetworkManager (nmcli), scan, status, connect, disconnect, touch UI |
 | 38 | skill: esp32-rig-control | Kết nối & điều khiển ESP32 OpenPano rig (BLE v2, servo T 180° / B 360°), flash arduino-cli 115200, protocol #seq, test servo, troubleshoot |
 | 39 | skill: ble-connection | Code kết nối Bluetooth BLE iOS (CoreBluetooth) ↔ ESP32 (GATT server), notify/write, seq-id, timeout, pitfall SwiftUI MainActor |
+| 41 | skill: esp32-mobile-link | Chọn công nghệ & code kết nối ESP32 ↔ điện thoại cho cả 2 phía: firmware ESP32 (Arduino-ESP32 core 4.x `BLE.h`, NimBLE, arduino-cli) và mobile (iOS CoreBluetooth Swift 6, Android BluetoothGatt Kotlin, Flutter, React Native); BLE GATT seq-id, Wi-Fi SoftAP/WebSocket/MQTT, auto-reconnect, loading UX, failsafe, sụt áp servo |
 
 #### Nhóm WordPress & Nội dung (CMS & Content)
 | Stt | name | Khi nào dùng |
