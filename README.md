@@ -38,7 +38,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 ---
 
-## 🛠️ Danh mục 37 Kỹ Năng Cốt Lõi (DuyVo26 Core)
+## 🛠️ Danh mục Kỹ Năng Cốt Lõi (DuyVo26 Core)
 
 1. **`skill: ai-rag-workflow`**: Quy trình RAG chuẩn (LangGraph, grading document, token context management).
 2. **`skill: chatbot-architecture`**: Kiến trúc module Chatbot, prompt management, agent lifecycle.
@@ -78,6 +78,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 36. **`skill: screenshot-consent`**: Quy tắc toàn cục: chụp ảnh màn hình được phép (window-only/headless), đọc bằng OCR MCP hoặc subagent vision.
 37. **`skill: cloudflare-workers-deploy`**: Deploy FULL-STACK lên Cloudflare Workers (static assets + Hono API + D1 + R2 + JWT cookie auth) trên free tier — migration dữ liệu từ server cũ có verify từng dòng, bẫy D1 (không BEGIN/COMMIT, 50 query/invocation), PBKDF2 vượt 10ms CPU, Tailwind v4 cascade layers làm mất padding/`mx-auto`, `_headers` không chồng quy tắc, mã lỗi 10042/10085/1102/EPERM.
 38. **`skill: frontend-backend-proxy`**: Hướng dẫn frontend React/Vite, Next.js, Vue, Nuxt, Angular, Astro kết nối backend qua proxy (dev/preview/nginx/Cloudflare); dự án mới bắt buộc hỏi lập trình viên chọn proxy link ngoài hay proxy call local; xử lý CORS, mixed content, same-origin `/api`, `VITE_API_BASE_URL`, `VITE_API_PROXY_TARGET`.
+39. **`skill: openproject-project-setup`**: Kết nối dự án với OpenProject 18+ (self-hosted) qua Web UI/API/MCP; tạo project, cấu hình status/type/workflow, progress tracking, version/milestone, thành viên/role; hướng dẫn agent tạo/cập nhật work package qua MCP.
 
 ---
 

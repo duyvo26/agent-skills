@@ -1,13 +1,13 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 42 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill + ESP32/Mobile BLE + Frontend-Backend Proxy). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api"
+description: "Bộ sưu tập 43 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.13.0"
+  version: "1.14.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 41 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 42 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
 
 ## Mô tả
 
@@ -121,6 +121,7 @@ skill: <name>
 |-----|------|--------------|
 | 36 | skill: project-standardize | Chuẩn hoá dự án toàn diện one-shot: cấu trúc, convention, env/secret, SSH vault, docs, version, git hygiene (trigger "chuẩn hoá dự án", "chuẩn hoá all") |
 | 37 | skill: ssh-server-inventory | Lưu & đọc thông tin SSH server theo dự án (vault mã hoá AES-256-GCM), local-only, không commit/push/upload (trigger "chuẩn hoá ssh server") |
+| 43 | skill: openproject-project-setup | Kết nối dự án với OpenProject 18+ (API/MCP), tạo project, cấu hình status/type/workflow, progress tracking, version/milestone, thành viên/role; agent tạo/cập nhật work package qua MCP (trigger "kết nối OpenProject", "cấu hình quy trình", "cấu hình tiến độ") |
 
 ## Quy tắc NodeBase MCP-first cho SSH / Hạ tầng
 
