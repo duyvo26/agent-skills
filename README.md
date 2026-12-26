@@ -20,6 +20,23 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_a
 
 ---
 
+## 📋 Global `AGENTS.md` (dùng chung cho nhiều AI tool)
+
+Repo có sẵn bản mẫu chuẩn hoá [AGENTS.md](AGENTS.md) (delegate-first, thứ tự 3 tầng `SpannerCG → Serena → Filesystem/Grep`, OCR local + provider vision, `_tmp/`, không tự chạy test, SSH Vault). Tải về cho từng tool:
+
+```bash
+# OpenCode
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.config/opencode/AGENTS.md
+
+# DeepSeek Harness (DSH)
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.dsh/AGENTS.md
+
+# Dùng chung (các tool đọc ~/.agents/AGENTS.md)
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.agents/AGENTS.md
+```
+
+---
+
 ## 🏛️ Kiến Trúc Hệ Sinh Thái Kỹ Năng
 
 Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent luôn tuân thủ tiêu chuẩn kỹ thuật cao nhất:

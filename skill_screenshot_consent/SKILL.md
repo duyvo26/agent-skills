@@ -31,11 +31,11 @@ metadata:
 
 Tránh `screencapture` toàn màn hình / `-i` / `-w` khi người dùng đang làm việc.
 
-## 3. Đọc ảnh bằng công cụ local
-- Text trong ảnh: MCP `ocr` → `mcp__ocr__ocr_extract_text` (Apple Vision, offline, không upload).
-- Hỏi về nội dung/hình ảnh: subagent `vision` (OCR + model local Ollama).
+## 3. Đọc ảnh (OCR local, phân tích hình ảnh qua provider vision)
+- Text trong ảnh (OCR): MCP `ocr` → `mcp__ocr__ocr_extract_text` (Apple Vision, offline, không upload).
+- Phân tích nội dung/hình ảnh (bố cục, màu sắc, icon, biểu đồ): được phép gửi ảnh lên model vision của provider đang cấu hình.
 - Lưu ảnh tạm dưới `<project>/_tmp/vision/`, xoá khi không còn cần.
 
 ## 4. An toàn
-- Không chụp cửa sổ không liên quan, không chụp mật khẩu/token/email riêng tư.
-- Ảnh chỉ dùng để kiểm tra, không đưa lên mạng.
+- Không chụp cửa sổ không liên quan, không chụp hoặc gửi mật khẩu/token/email riêng tư.
+- OCR luôn chạy local; chỉ gửi ảnh lên provider vision đang cấu hình khi thực sự cần phân tích hình ảnh.
