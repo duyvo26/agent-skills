@@ -35,6 +35,8 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.agents/AGENTS.md
 ```
 
+Xem thêm danh sách MCP đang dùng, chức năng và hướng dẫn cài lại tại [MCP.md](MCP.md).
+
 ---
 
 ## 🏛️ Kiến Trúc Hệ Sinh Thái Kỹ Năng
