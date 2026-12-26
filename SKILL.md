@@ -1,17 +1,17 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 43 skill cốt lõi & Hệ sinh thái 500+ AI Skills toàn diện (FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + aaPanel + Cloudflare Deploy + Impeccable + TasteSkill + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup). Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow"
+description: "Bộ sưu tập 46 skill cốt lõi DuyVo26 & bộ ecosystem (aaPanel + Impeccable + TasteSkill + PPT Master + Graphify) — FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + Cloudflare Deploy + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup. Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
   version: "1.14.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 42 Skill Cốt Lõi & Hệ Sinh Thái 500+ AI Skills
+# Skill: DuyVo26 — Bộ sưu tập 46 Skill Cốt Lõi & Ecosystem Skills
 
 ## Mô tả
 
-Tổng hợp 31 skill cốt lõi phát triển dự án AI, hệ thống Kiosk, Tường lửa Nginx WAF, aaPanel Management và Bảo mật Máy chủ Production (FastAPI + AI Engine + Frontend + Kiosk System + Server Hardening + Nginx Proxy Manager WAF + aaPanel) cùng hệ sinh thái 500+ AI Skills toàn diện (Impeccable, TasteSkill Anti-Slop, PPT Master, Graphify, Cloud, DevOps, Web3, Trading, v.v.).
+Tổng hợp 46 skill cốt lõi phát triển dự án AI, hệ thống Kiosk, Tường lửa Nginx WAF, aaPanel Management và Bảo mật Máy chủ Production (FastAPI + AI Engine + Frontend + Kiosk System + Server Hardening + Nginx Proxy Manager WAF + aaPanel) cùng các bộ skill ecosystem (aaPanel/Baota, Impeccable, TasteSkill Anti-Slop, PPT Master, Graphify).
 
 Hỗ trợ tự động thiết lập và cài đặt trọn bộ sang bất kỳ máy tính mới nào qua 1 dòng lệnh duy nhất.
 
@@ -138,14 +138,13 @@ Thứ tự bắt buộc khi làm việc với server SSH, node, service, deploy 
    - Sau khi phát hiện server/node/service mới → lưu lại vào `.ssh-vault/` (nếu dự án có vault) và hướng dẫn người dùng cấu hình MCP (`Copy MCP config` trên tray NodeBase / trang Tài liệu MCP); khi MCP đã kết nối thì nạp dữ liệu vào MCP.
 3. **MCP-first, prompt là fallback**: khi MCP đã có, không đọc `.ssh-vault/` thay thế cho MCP; ngược lại khi chưa có MCP thì không bị chặn — cứ làm theo prompt/vault như trước, không tự bịa dữ liệu KB.
 
-## Hệ sinh thái Kỹ năng Toàn Diện (500+ Skills) & Cài đặt Máy Mới
+## Hệ sinh thái Kỹ năng & Cài đặt Máy Mới
 
-Bên cạnh 31 skill cốt lõi của DuyVo26, máy trạm hiện đang vận hành đầy đủ hệ sinh thái **503+ Unique Skills**:
+Bên cạnh 46 skill cốt lõi của DuyVo26, bộ cài còn đồng bộ 12 skill ecosystem:
 - **aaPanel / Baota Suite (8 skills)**: Quản trị và triển khai ứng dụng server aaPanel.
 - **Frontend Design & Anti-Slop (2 skills)**: `impeccable` (v4.8.0) và `taste-skill` (v2 - Awwwards Art Direction).
 - **Thuyết trình Slide AI (1 skill)**: `ppt-master`.
 - **Đồ thị Codebase (1 skill)**: `graphify` (v0.9.97).
-- **Thư viện Kỹ năng Mở rộng (460+ skills)**: AWS, GCP, Docker, K8s, Web3, DeFi, Quant, Game Dev, Robotics.
 
 👉 Chi tiết toàn bộ danh mục được lưu tại: [`FULL_SKILLS_MANIFEST.md`](FULL_SKILLS_MANIFEST.md)
 

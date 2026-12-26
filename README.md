@@ -1,18 +1,18 @@
 # DuyVo26 — AI Agent Skills Hub & Production Engineering Knowledge Base
 
-Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**500+ AI Skills**) dành cho AI Coding Agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor).
+Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**46 core skills + 12 ecosystem skills**) dành cho AI Coding Agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor).
 
 ---
 
 ## ⚡ Cài đặt 1 chạm cho máy mới (1-Touch Quickstart)
 
-Để cài đặt và kích hoạt toàn bộ 500+ kỹ năng trên bất kỳ máy macOS hoặc Linux mới nào, chỉ cần chạy một dòng lệnh duy nhất trong Terminal:
+Để cài đặt và kích hoạt toàn bộ bộ kỹ năng trên bất kỳ máy macOS hoặc Linux mới nào, chỉ cần chạy một dòng lệnh duy nhất trong Terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
 
-Hoặc chỉ cài bộ cốt lõi DuyVo26 (40 skills):
+Tuỳ chọn chỉ cài bộ cốt lõi DuyVo26 (46 skills):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash -s -- --core-only
@@ -45,14 +45,13 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 | Khối Chức Năng | Số Lượng | Mô Tả & Nhiệm Vụ |
 |---|---|---|
-| **1. Cốt lõi DuyVo26 Suite** | **40 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
+| **1. Cốt lõi DuyVo26 Suite** | **46 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
 | **2. Vận hành Máy chủ aaPanel / Baota** | **8 Skills** | Tự động hoá triển khai Python, Node.js, Go, Java, Web tĩnh, Reverse Proxy, Fix 502 error, di chuyển Supervisor. |
 | **3. Thiết kế & Anti-Slop Frontend** | **2 Skills** | `impeccable` (v4.8.0) và `taste-skill` (v2): Ngăn chặn giao diện AI rập khuôn, art direction chuyên nghiệp chuẩn Awwwards. |
 | **4. Thuyết trình PPT Master** | **1 Skill** | Tự động tạo bài thuyết trình, slide PowerPoint và visual deck bằng AI. |
 | **5. Đồ thị Codebase Graphify** | **1 Skill** | Xây dựng Knowledge Graph phân tích quan hệ file, god nodes, phát hiện cộng đồng kiến trúc codebase. |
-| **6. Thư viện Kỹ năng Mở Rộng** | **460+ Skills** | Kho tri thức toàn diện: Web3, Cloud AWS/GCP, Docker/K8s, Quantitative Trading, Robotics, Game Dev, System Architecture... |
 
-> 📖 **Xem danh mục tra cứu chi tiết toàn bộ 500+ kỹ năng:**  
+> 📖 **Xem danh mục tra cứu chi tiết bộ kỹ năng:**  
 > 👉 [FULL_SKILLS_MANIFEST.md](FULL_SKILLS_MANIFEST.md)
 
 ---
