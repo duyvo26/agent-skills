@@ -2,7 +2,7 @@
 
 Danh sách các plugin đang dùng trong OpenCode (`~/.config/opencode/opencode.json`), kèm phiên bản tham chiếu, cách cài lại trên máy mới và các plugin cũ đã gỡ bỏ.
 
-> **Bảo mật:** Không lưu API key, token, mật khẩu hay URL/IP nội bộ từ `opencode.json`, `service.json`, `secrets/` hoặc `auth.json` trong file này. Danh sách MCP server đi kèm xem tại [MCP.md](../MCP.md).
+> **Bảo mật:** Không lưu API key, token, mật khẩu hay URL/IP nội bộ từ `opencode.json`, `service.json`, `secrets/` hoặc `auth.json` trong file này. Danh sách MCP server đi kèm xem tại [MCP.md](../../MCP.md).
 
 ---
 
