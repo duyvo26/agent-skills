@@ -17,16 +17,16 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_a
 
 | STT | Phân Nhóm Kỹ Năng | Số lượng | Nguồn Gốc / Kho Mã Nguồn |
 |---|---|---|---|
-| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (38 Skills) | **38** | https://github.com/duyvo26/agent-skills.git |
+| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (37 Skills) | **37** | https://github.com/duyvo26/agent-skills.git |
 | 2 | 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills) | **8** | https://github.com/aaPanel/btpanel-skills (Việt hoá) |
 | 3 | 3. Thiết kế Giao diện & Anti-Slop Frontend (2 Skills) | **2** | pbakaus/impeccable + Leonxlnx/taste-skill |
 | 4 | 4. Tự động hoá Trình chiếu Slide (1 Skill) | **1** | https://github.com/hugohe3/ppt-master.git |
 | 5 | 5. Phân tích Đồ thị Kiến trúc Codebase (1 Skill) | **1** | mindsdb/graphify |
-| | **TỔNG CỘNG** | **50 Skills** | *(38 đã liệt kê bên dưới; repo hiện có 46 thư mục `skill_*`)* |
+| | **TỔNG CỘNG** | **49 Skills** | *(37 đã liệt kê bên dưới; repo hiện có 45 thư mục `skill_*`)* |
 
 ---
 
-### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (38 Skills)
+### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (37 Skills)
 
 | STT | Tên Kỹ Năng (`name`) | Mã Kích Hoạt (`alias`) | Mô Tả Tóm Tắt |
 |---|---|---|---|
@@ -65,9 +65,8 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_a
 | 33 | `no-bot-attribution` | `skill_no_bot_attribution` | Cấm mọi dấu vết bot/AI trong commit, author, committer, PR description và lịch sử Git. Không Co-authored-by bot, không footer "Generated with", không attribution AI. |
 | 34 | `wp-post-with-images` | `skill_wp_post_with_images` | Viết/viết lại bài WordPress: chuẩn nội dung kỹ thuật (>=600 từ, >=5 h2), code block có nút Copy và syntax tinting, tìm ảnh minh hoạ bằng DuckDuckGo Images theo chủ đề, lọc watermark/bản quyền, chuẩn hoá 16:9, đặt tên file SEO, gán featured image qua media_handle_sideload và WP-CLI. |
 | 35 | `app-test-verify` | `skill_app_test_verify` | Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) sau khi sửa bằng CLI + DOM/API metrics: HTTP status, cache header, gzip, page cache, DOM metrics qua Playwright (không cần ảnh), clipboard test, mobile overflow, WP-CLI health check. Chụp màn hình khi cần (window-only/headless), đọc bằng OCR MCP hoặc subagent vision. |
-| 36 | `screenshot-consent` | `skill_screenshot_consent` | Quy tắc toàn cục: chụp ảnh màn hình được phép (window-only/headless), đọc bằng OCR MCP hoặc subagent vision. Không chụp cửa sổ không liên quan, không chụp mật khẩu/token. |
-| 37 | `cloudflare-workers-deploy` | `skill_cloudflare_workers_deploy` | Deploy FULL-STACK lên Cloudflare Workers: static assets + API TypeScript (Hono) + D1 + R2 + JWT cookie auth. Tạo D1/R2/secret, migration schema và migration DỮ LIỆU từ server cũ (row-level verify), D1 không cho BEGIN/COMMIT, 50 query/invocation, PBKDF2 vượt 10ms CPU, bẫy Tailwind v4 cascade layers làm mất padding/mx-auto, `_headers` nối quy tắc, asset >25 MiB, mã lỗi 10042/10085/1102/EPERM. |
-| 38 | `flutter-ios-device-deploy` | `skill_flutter_ios_device_deploy` | Build/cài/chạy app Flutter lên iPhone thật: build release, verify version+build bằng PlistBuddy/devicectl, tránh treo (devicectl cài im lặng, `flutter run` resident, `tail` buffer, 2 lệnh cùng device), lỗi tin cậy `error 3`, fvm `engine.stamp` cần quyền ngoài sandbox; kèm ARKit 4K `recommendedVideoFormatFor4KResolution` (tắt sceneDepth/LiDAR) và autofocus qua AVCaptureDevice. |
+| 36 | `cloudflare-workers-deploy` | `skill_cloudflare_workers_deploy` | Deploy FULL-STACK lên Cloudflare Workers: static assets + API TypeScript (Hono) + D1 + R2 + JWT cookie auth. Tạo D1/R2/secret, migration schema và migration DỮ LIỆU từ server cũ (row-level verify), D1 không cho BEGIN/COMMIT, 50 query/invocation, PBKDF2 vượt 10ms CPU, bẫy Tailwind v4 cascade layers làm mất padding/mx-auto, `_headers` nối quy tắc, asset >25 MiB, mã lỗi 10042/10085/1102/EPERM. |
+| 37 | `flutter-ios-device-deploy` | `skill_flutter_ios_device_deploy` | Build/cài/chạy app Flutter lên iPhone thật: build release, verify version+build bằng PlistBuddy/devicectl, tránh treo (devicectl cài im lặng, `flutter run` resident, `tail` buffer, 2 lệnh cùng device), lỗi tin cậy `error 3`, fvm `engine.stamp` cần quyền ngoài sandbox; kèm ARKit 4K `recommendedVideoFormatFor4KResolution` (tắt sceneDepth/LiDAR) và autofocus qua AVCaptureDevice. |
 
 ### 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills)
 

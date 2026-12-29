@@ -19,7 +19,7 @@ metadata:
 > Skill này chuẩn hoá 3 việc: **① Viết/viết lại nội dung bài** — **② Tìm ảnh theo chủ đề** — **③ Định dạng code block**.
 >
 > **Lưu ý về chụp ảnh:** skill này chỉ nói về **tìm ảnh minh hoạ** từ Internet. Việc **chụp ảnh màn hình**
-> được phép — dùng OCR/vision để đọc, ưu tiên window-only/headless; xem skill toàn cục [`screenshot-consent`](../screenshot-consent/SKILL.md).
+> được phép — dùng OCR/vision để đọc, ưu tiên window-only/headless.
 
 ---
 
@@ -288,7 +288,7 @@ Sau đó **phải xoá các file size cũ** nếu tỉ lệ thay đổi, nếu k
 6. wp eval-file để gán featured image
 7. Xoá cache: wp cache flush + rm -rf wp-content/cache/supercache/*
 8. Verify: đếm h2/pre/copy, check HTTP 200, không lỗi console
-9. Chụp ảnh màn hình được phép; dùng OCR/vision để đọc, ưu tiên window-only/headless — xem skill **screenshot-consent** (quy tắc toàn cục)
+9. Chụp ảnh màn hình được phép; dùng OCR/vision để đọc, ưu tiên window-only/headless
 ```
 
 ### 4.1 Lệnh kiểm tra nhanh

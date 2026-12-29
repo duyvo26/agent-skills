@@ -1,6 +1,6 @@
 # DuyVo26 — AI Agent Skills Hub & Production Engineering Knowledge Base
 
-Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**46 core skills + 12 ecosystem skills**) dành cho AI Coding Agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor).
+Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**45 core skills + 12 ecosystem skills**) dành cho AI Coding Agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor).
 
 ---
 
@@ -12,7 +12,7 @@ Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**46 core skills +
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
 
-Tuỳ chọn chỉ cài bộ cốt lõi DuyVo26 (46 skills):
+Tuỳ chọn chỉ cài bộ cốt lõi DuyVo26 (45 skills):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash -s -- --core-only
@@ -45,7 +45,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 | Khối Chức Năng | Số Lượng | Mô Tả & Nhiệm Vụ |
 |---|---|---|
-| **1. Cốt lõi DuyVo26 Suite** | **46 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
+| **1. Cốt lõi DuyVo26 Suite** | **45 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
 | **2. Vận hành Máy chủ aaPanel / Baota** | **8 Skills** | Tự động hoá triển khai Python, Node.js, Go, Java, Web tĩnh, Reverse Proxy, Fix 502 error, di chuyển Supervisor. |
 | **3. Thiết kế & Anti-Slop Frontend** | **2 Skills** | `impeccable` (v4.8.0) và `taste-skill` (v2): Ngăn chặn giao diện AI rập khuôn, art direction chuyên nghiệp chuẩn Awwwards. |
 | **4. Thuyết trình PPT Master** | **1 Skill** | Tự động tạo bài thuyết trình, slide PowerPoint và visual deck bằng AI. |
@@ -93,10 +93,9 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 33. **`skill: no-bot-attribution`**: Cấm mọi dấu vết bot/AI trong commit, author, committer, PR description và lịch sử Git.
 34. **`skill: wp-post-with-images`**: Viết/viết lại bài WordPress, code block có nút Copy, tìm ảnh DuckDuckGo theo chủ đề, lọc watermark, chuẩn hoá 16:9, gán featured image qua WP-CLI.
 35. **`skill: app-test-verify`**: Kiểm tra MỌI loại ứng dụng (web, WordPress, API, desktop, mobile) bằng CLI + DOM/API metrics; chụp màn hình khi cần (window-only/headless), đọc bằng OCR MCP hoặc subagent vision.
-36. **`skill: screenshot-consent`**: Quy tắc toàn cục: chụp ảnh màn hình được phép (window-only/headless), đọc bằng OCR MCP hoặc subagent vision.
-37. **`skill: cloudflare-workers-deploy`**: Deploy FULL-STACK lên Cloudflare Workers (static assets + Hono API + D1 + R2 + JWT cookie auth) trên free tier — migration dữ liệu từ server cũ có verify từng dòng, bẫy D1 (không BEGIN/COMMIT, 50 query/invocation), PBKDF2 vượt 10ms CPU, Tailwind v4 cascade layers làm mất padding/`mx-auto`, `_headers` không chồng quy tắc, mã lỗi 10042/10085/1102/EPERM.
-38. **`skill: frontend-backend-proxy`**: Hướng dẫn frontend React/Vite, Next.js, Vue, Nuxt, Angular, Astro kết nối backend qua proxy (dev/preview/nginx/Cloudflare); dự án mới bắt buộc hỏi lập trình viên chọn proxy link ngoài hay proxy call local; xử lý CORS, mixed content, same-origin `/api`, `VITE_API_BASE_URL`, `VITE_API_PROXY_TARGET`.
-39. **`skill: openproject-project-setup`**: Kết nối dự án với OpenProject 18+ (self-hosted) qua Web UI/API/MCP; tạo project, cấu hình status/type/workflow, progress tracking, version/milestone, thành viên/role; hướng dẫn agent tạo/cập nhật work package qua MCP.
+36. **`skill: cloudflare-workers-deploy`**: Deploy FULL-STACK lên Cloudflare Workers (static assets + Hono API + D1 + R2 + JWT cookie auth) trên free tier — migration dữ liệu từ server cũ có verify từng dòng, bẫy D1 (không BEGIN/COMMIT, 50 query/invocation), PBKDF2 vượt 10ms CPU, Tailwind v4 cascade layers làm mất padding/`mx-auto`, `_headers` không chồng quy tắc, mã lỗi 10042/10085/1102/EPERM.
+37. **`skill: frontend-backend-proxy`**: Hướng dẫn frontend React/Vite, Next.js, Vue, Nuxt, Angular, Astro kết nối backend qua proxy (dev/preview/nginx/Cloudflare); dự án mới bắt buộc hỏi lập trình viên chọn proxy link ngoài hay proxy call local; xử lý CORS, mixed content, same-origin `/api`, `VITE_API_BASE_URL`, `VITE_API_PROXY_TARGET`.
+38. **`skill: openproject-project-setup`**: Kết nối dự án với OpenProject 18+ (self-hosted) qua Web UI/API/MCP; tạo project, cấu hình status/type/workflow, progress tracking, version/milestone, thành viên/role; hướng dẫn agent tạo/cập nhật work package qua MCP.
 
 ---
 

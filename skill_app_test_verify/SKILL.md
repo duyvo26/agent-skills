@@ -4,7 +4,7 @@ description: >
   Kiểm tra và xác nhận kết quả sau khi sửa cho MỌI LOẠI ỨNG DỤNG: web app, WordPress, landing page,
   API, desktop app, mobile app — chạy hoàn toàn bằng CLI và DOM/API metrics, không cần ảnh.
   Được chụp ảnh màn hình khi cần: ưu tiên window-only / headless / simctl / adb, đọc ảnh bằng MCP
-  ocr hoặc subagent vision (xem skill screenshot-consent). Dùng khi cần xác nhận một thay đổi đã
+  ocr hoặc subagent vision. Dùng khi cần xác nhận một thay đổi đã
   lên đúng, kiểm tra sau deploy, hoặc rà soát ứng dụng định kỳ.
   Từ khóa: test app, verify, kiểm tra site, kiểm tra app, cli test, playwright headless, smoke test,
   health check, http check, dom metrics, api check.
@@ -16,7 +16,7 @@ metadata:
 
 # Skill: Kiểm tra ứng dụng bằng CLI & Metrics
 
-> **QUY TẮC: verify bằng CLI/DOM trước; chụp màn hình khi cần đánh giá trực quan, rồi đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.** Chi tiết chụp ít xâm phạm: xem [`screenshot-consent`](../screenshot-consent/SKILL.md).
+> **QUY TẮC: verify bằng CLI/DOM trước; chụp màn hình khi cần đánh giá trực quan, rồi đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.**
 >
 > **`web-gui-tester` vẫn dùng được; `app-test-verify` là lựa chọn mặc định khi verify bằng CLI/DOM.**
 
@@ -33,7 +33,7 @@ nút Copy có tồn tại, HTTP trả về gì, thời gian phản hồi bao nhi
 `adb exec-out screencap`.
 
 Khi cần ảnh để đánh giá giao diện: chụp theo chế độ ít xâm phạm (window-only / headless / simctl /
-adb), rồi đọc ảnh bằng MCP `ocr` hoặc subagent `vision` — xem mục 2–3 của `screenshot-consent`.
+adb), rồi đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.
 
 ---
 
@@ -323,8 +323,7 @@ Nếu có mục fail, ghi rõ **triệu chứng + nguyên nhân + cách sửa**,
 
 ## 7. Khi cần chụp ảnh
 
-Skill này **không** tự định nghĩa quy trình chụp ảnh. Khi cần ảnh để đánh giá trực quan, làm theo
-skill **[`screenshot-consent`](../screenshot-consent/SKILL.md)**:
+Khi cần ảnh để đánh giá trực quan, chụp theo chế độ ít xâm phạm và đọc ảnh bằng MCP `ocr` hoặc subagent `vision`:
 
 1. Chọn chế độ ít xâm phạm nhất: Playwright headless (web) → `simctl` / `adb` (mobile) →
    `screencapture -l<windowID>` (app desktop).

@@ -1,17 +1,17 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 46 skill cốt lõi DuyVo26 & bộ ecosystem (aaPanel + Impeccable + TasteSkill + PPT Master + Graphify) — FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + Cloudflare Deploy + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup. Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow"
+description: "Bộ sưu tập 45 skill cốt lõi DuyVo26 & bộ ecosystem (aaPanel + Impeccable + TasteSkill + PPT Master + Graphify) — FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + Cloudflare Deploy + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup. Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
-  version: "1.14.0"
+  version: "1.15.0"
 ---
 
-# Skill: DuyVo26 — Bộ sưu tập 46 Skill Cốt Lõi & Ecosystem Skills
+# Skill: DuyVo26 — Bộ sưu tập 45 Skill Cốt Lõi & Ecosystem Skills
 
 ## Mô tả
 
-Tổng hợp 46 skill cốt lõi phát triển dự án AI, hệ thống Kiosk, Tường lửa Nginx WAF, aaPanel Management và Bảo mật Máy chủ Production (FastAPI + AI Engine + Frontend + Kiosk System + Server Hardening + Nginx Proxy Manager WAF + aaPanel) cùng các bộ skill ecosystem (aaPanel/Baota, Impeccable, TasteSkill Anti-Slop, PPT Master, Graphify).
+Tổng hợp 45 skill cốt lõi phát triển dự án AI, hệ thống Kiosk, Tường lửa Nginx WAF, aaPanel Management và Bảo mật Máy chủ Production (FastAPI + AI Engine + Frontend + Kiosk System + Server Hardening + Nginx Proxy Manager WAF + aaPanel) cùng các bộ skill ecosystem (aaPanel/Baota, Impeccable, TasteSkill Anti-Slop, PPT Master, Graphify).
 
 Hỗ trợ tự động thiết lập và cài đặt trọn bộ sang bất kỳ máy tính mới nào qua 1 dòng lệnh duy nhất.
 
@@ -31,7 +31,6 @@ skill: <name>
 
 | name | Quy tắc |
 |------|---------|
-| skill: screenshot-consent | **Chụp ảnh màn hình được phép; ưu tiên window-only/headless; đọc ảnh bằng MCP `ocr` hoặc subagent `vision`.** Áp dụng cho MỌI dự án, mọi công cụ. Không chụp cửa sổ không liên quan, không chụp mật khẩu/token. Verify bằng HTTP header + DOM metrics trước, ảnh khi cần. |
 | skill: nodebase-mcp | **SSH/hạ tầng: MCP-first.** Nếu MCP server `nodebase` đã kết nối (có tool `ssh_search` / `ssh_list_servers`) → dùng MCP làm kho tri thức chính (tìm, đọc, nạp, báo cáo). Nếu chưa có MCP → fallback theo prompt cũ: `skill: nodebase-mcp`, `prompts/agent-prompt.md`, `.ssh-vault/` + `skill: ssh-server-inventory`, REST/CLI local không token; sau đó hướng dẫn bật MCP config cho lần sau. |
 
 ### Danh mục Skill
@@ -140,7 +139,7 @@ Thứ tự bắt buộc khi làm việc với server SSH, node, service, deploy 
 
 ## Hệ sinh thái Kỹ năng & Cài đặt Máy Mới
 
-Bên cạnh 46 skill cốt lõi của DuyVo26, bộ cài còn đồng bộ 12 skill ecosystem:
+Bên cạnh 45 skill cốt lõi của DuyVo26, bộ cài còn đồng bộ 12 skill ecosystem:
 - **aaPanel / Baota Suite (8 skills)**: Quản trị và triển khai ứng dụng server aaPanel.
 - **Frontend Design & Anti-Slop (2 skills)**: `impeccable` (v4.8.0) và `taste-skill` (v2 - Awwwards Art Direction).
 - **Thuyết trình Slide AI (1 skill)**: `ppt-master`.
@@ -200,9 +199,8 @@ và cách xử lý đã kiểm chứng — đọc trước khi deploy web tĩnh 
 
 ## Quy tắc
 
-1. **Chụp ảnh màn hình được phép; ưu tiên window-only/headless; đọc ảnh bằng MCP `ocr` hoặc subagent `vision`** — xem `skill: screenshot-consent`. Áp dụng cho mọi loại ứng dụng.
-2. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
-3. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
-4. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.
-5. **Branch Guard (Git):** Trước khi đọc/sửa code trong repo Git, phải kiểm tra nhánh (`git branch -a`, branch hiện tại). Nếu có nhánh `develop` hoặc `dev`, phải **hỏi kỹ người dùng** chọn nhánh trước khi tiếp tục; không mặc định dùng `main`/`master`.
-6. **NodeBase MCP-first:** làm việc SSH/hạ tầng phải ưu tiên MCP `nodebase` nếu đã kết nối; nếu chưa có MCP thì fallback prompt + `.ssh-vault/` như cũ (xem mục "Quy tắc NodeBase MCP-first cho SSH / Hạ tầng"), rồi hướng dẫn cấu hình MCP cho lần sau.
+1. Khi nhận được yêu cầu thuộc bất kỳ chủ đề nào trong danh mục trên, AI **PHẢI** gọi skill con tương ứng trước.
+2. Luôn load **skill: project-structure** đầu tiên khi làm việc với dự án mới.
+3. Có thể load nhiều skill cùng lúc nếu yêu cầu liên quan đến nhiều chủ đề.
+4. **Branch Guard (Git):** Trước khi đọc/sửa code trong repo Git, phải kiểm tra nhánh (`git branch -a`, branch hiện tại). Nếu có nhánh `develop` hoặc `dev`, phải **hỏi kỹ người dùng** chọn nhánh trước khi tiếp tục; không mặc định dùng `main`/`master`.
+5. **NodeBase MCP-first:** làm việc SSH/hạ tầng phải ưu tiên MCP `nodebase` nếu đã kết nối; nếu chưa có MCP thì fallback prompt + `.ssh-vault/` như cũ (xem mục "Quy tắc NodeBase MCP-first cho SSH / Hạ tầng"), rồi hướng dẫn cấu hình MCP cho lần sau.
