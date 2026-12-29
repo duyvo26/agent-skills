@@ -16,7 +16,7 @@ description: "Kho tri thức hạ tầng SSH local qua MCP server nodebase (serv
 ## Nguyên tắc bắt buộc
 
 1. **Tìm trước, SSH sau:** trước khi SSH/deploy/sửa server, luôn gọi `ssh_search` (hoặc `ssh_list_servers`) để tra NodeBase.
-2. **Không có secret qua MCP:** connection profile chỉ có metadata (host, port, user, auth_type, has_credential, guidance). Không bao giờ yêu cầu, đọc hay ghi private key/password qua MCP tool.
+2. **Secret qua tool riêng:** NodeBase local-first nên agent ĐƯỢC lưu và đọc secret. Lưu password/private key bằng `ssh_set_credential` (mã hoá AES-256-GCM); đọc lại bằng `ssh_get_credential` (admin, audit `credential.read`). KHÔNG lưu secret vào note/summary/details hay in ra output; dùng để kết nối rồi bỏ.
 3. **Thiếu thì nạp:** nếu server/node/service chưa có trong KB, sau khi xác minh thông tin, nạp bằng tool ghi (`ssh_create_server`, `ssh_create_node`, `ssh_add_service`, `ssh_add_note`). Không bịa dữ liệu chưa xác minh.
 4. **Xác minh thực tế:** KB chỉ là nguồn ban đầu; trạng thái thật (service còn chạy?, port còn mở?, IP còn đúng?) phải kiểm tra trên server nếu có quyền.
 5. **Ghi lại thay đổi:** sau khi hoàn tất thay đổi thực tế, gọi `ssh_report_change` (change note + audit `agent.change`); ghi runbook/cảnh báo bằng `ssh_add_note`.
@@ -28,7 +28,7 @@ description: "Kho tri thức hạ tầng SSH local qua MCP server nodebase (serv
   - Đọc `.ssh-vault/` của dự án bằng skill `ssh-server-inventory` (`scripts/ssh_vault.py list/get`), hoặc
   - Gọi REST local `http://127.0.0.1:8787` (loopback không cần token) / CLI `nodebase` để tra kho tri thức, hoặc dùng SSH/runbook sẵn có theo `skill: ssh-no-hang`.
 - Sau khi phát hiện server/node/service mới: lưu vào `.ssh-vault/` (nếu dự án có vault) và hướng dẫn người dùng thêm MCP config (menu bar NodeBase → **Copy MCP config**, hoặc trang **Tài liệu MCP**); khi MCP đã kết nối thì nạp dữ liệu vào MCP bằng các tool ghi.
-- Khi MCP đã sẵn sàng: ưu tiên MCP-first (không đọc `.ssh-vault/` thay thế cho MCP; không đưa secret qua MCP).
+- Khi MCP đã sẵn sàng: ưu tiên MCP-first (không đọc `.ssh-vault/` thay thế cho MCP).
 
 ## Kiểm tra MCP đã kết nối chưa
 
@@ -49,7 +49,7 @@ description: "Kho tri thức hạ tầng SSH local qua MCP server nodebase (serv
 
 - Sau khi kết nối lại MCP, dùng các tool bên dưới để nạp dữ liệu còn thiếu.
 
-## Bộ tool (16 tool: 9 read, 7 write)
+## Bộ tool (18 tool: 10 read, 8 write)
 
 | Tool | Scope | Dùng khi |
 |---|---|---|
@@ -62,6 +62,8 @@ description: "Kho tri thức hạ tầng SSH local qua MCP server nodebase (serv
 | `ssh_get_related_nodes` | read | Node cùng server / node dùng chung tên service |
 | `ssh_get_server_documentation` | read | "Sổ tay vận hành": notes server + từng node/services/notes |
 | `ssh_get_history` | read | Audit gần đây (lọc server/node/action/actor/limit) |
+| `ssh_get_credential` | read (yêu cầu admin) | Đọc lại private key/password đã lưu của server (local-first, có audit `credential.read`) |
+| `ssh_set_credential` | write | Lưu/thay private key/password cho server (mã hoá AES-256-GCM); **không** lưu secret vào note |
 | `ssh_create_server` | write | Thêm server mới (name, host bắt buộc) |
 | `ssh_update_server` | write | Sửa một phần thông tin server |
 | `ssh_create_node` | write | Thêm node dưới server (`type`: lxc/vm/physical/container/database/build/other) |
@@ -106,6 +108,6 @@ Kết quả lỗi có dạng `{"error": {"code": "...", "message": "..."}}` vớ
 ## Không làm
 
 - Không xoá server/node/service qua MCP (chỉ có create/update/upsert/note/report; việc xoá làm trên GUI/REST).
-- Không lưu secret, private key, password, token vào note/summary/details hay bất kỳ field nào.
+- Không lưu secret vào note/summary/details (dùng Credential vault qua REST/GUI). Nếu cần secret để SSH: đọc qua `ssh_get_credential`, dùng ngay, không copy vào output.
 - Không coi KB là chân lý tuyệt đối: nếu mâu thuẫn với trạng thái thực tế, cập nhật lại KB và báo người dùng.
 - Không gọi SSH bằng thông tin đoán mò; nếu guidance/profile nói `via_parent` thì phải đi qua server cha trước.
