@@ -45,7 +45,7 @@ Custom agents live in `~/.zcode/agents/*.md` (13 total) plus built-ins (`Explore
 | Server operations: deploy, nginx/aaPanel, SSH, backups | `server-ops` |
 | Office files: Word, Excel, PowerPoint, PDF | `office-worker` |
 | Web research with cited sources | `web-researcher` |
-| Image/vision analysis (local Apple Vision OCR + local Qwen3-VL) | `vision-worker` |
+| Image/vision analysis (local Apple Vision OCR + 9router vision model) | `vision-worker` |
 | Vietnamese web content, SEO copy, WordPress drafts | `content-writer` |
 | Quick throwaway multi-file grep (non-code or fallback) | `Explore` (built-in) |
 | Mixed tasks outside the categories above | `general-purpose` (built-in) |
@@ -62,7 +62,7 @@ Active routes in `~/.zcode/v2/provider_config.json` and agent frontmatter (`~/.z
 |---|---|---|
 | Core (reasoning & review/UI/ops/copy) | `bug-hunter`, `code-reviewer`, `frontend-writer`, `server-ops`, `content-writer` | `9router/DEVELOP` |
 | Support & implementation | `code-writer`, `code-explorer`, `test-writer`, `doc-writer`, `office-worker`, `web-researcher`, `commit-writer` | `9router/DEVELOP` |
-| Vision — local OCR + local Qwen3-VL | `vision-worker` | `9router/DEVELOP` (no image input: `supportsImage: false`; local Apple Vision OCR + `vision-ask.py` on Ollama server 1 for pixels) |
+| Vision — local OCR + 9router vision | `vision-worker` | `9router/DEVELOP` (vision-capable via 9router, verified 2026-12-30; local Apple Vision OCR for text) |
 
 - Agent frontmatter uses ZCode's format: `model: 9router/DEVELOP`, `thoughtLevel`, a `tools` allowlist, and `injectAgentsMd: false`. Do not copy opencode's V2 `permissions` array or V1 fields (`permission`, `temperature`, `maxSteps`).
 - Active provider config is `~/.zcode/v2/provider_config.json` (`~/.zcode/provider_config.json` is stale and ignored).
@@ -108,7 +108,7 @@ Subagents have `injectAgentsMd: false` and do not receive Serena tools: pass exa
 
 ### Images — Local OCR first, `vision-worker` for pixels
 - **OCR / text extraction:** always run local Apple Vision on this machine — prefer `mcp__ocr__ocr_extract_text` with `languages:["vi-VN","en-US"]`, `recognitionLevel:"accurate"`, `usesLanguageCorrection:false`. CLI fallback: `python3 /Users/admin/.zcode/agents/tools/ocr-extract.py IMG1 IMG2 ...` (one call for N images; the helper does the JSON-RPC handshake, no inline heredoc).
-- **Visual analysis** (layout, color, icons, charts, UI state, photos): all 9router models currently declare `supportsImage: false`, so route pixels to `vision-worker` — local Qwen3-VL via `python3 /Users/admin/.zcode/agents/tools/vision-ask.py IMAGE PROMPT [num_ctx]` (Ollama server 1, default `num_ctx 32768`; keep ≤32K, ask neutral single-fact questions only, never rubrics/checklists/quality scores). Never run `ollama create` on server 1 (freezes the VM). After OCR, for vague UI bug reports capture the screen into `<project>/_tmp/screenshots/` first.
+- **Visual analysis** (layout, color, icons, charts, UI state, photos): 9router exposes vision-capable models — `9router/DEVELOP` accepts `image_url` (verified 2026-12-30: answered image color correctly), and 9router's `/models` advertises `vision: true` on 456 models incl. `DEVELOP`, `openrouter/openrouter/free`, `cmc/deepseek/deepseek-v4.1-flash`, `cmc/z-ai/glm-5.3-flash`. Route pixels to `vision-worker` (or send directly) via the configured 9router vision model. After OCR, for vague UI bug reports capture the screen into `<project>/_tmp/screenshots/` first. Ask neutral single-fact questions; never guess when pixels cannot be inspected.
 - Crop/scope image only when needed into `<project>/_tmp/vision/`; keep artifacts under `<project>/_tmp/`, and never capture or send passwords, tokens, or private user data.
 
 ### Browser — Auto-close Unused Tabs
@@ -163,7 +163,7 @@ Never forward full conversation history or ask an agent to re-explore what was a
 - `commit-writer`: drafts commit/PR messages only — never edits files or runs `git commit`/`git push`.
 - `server-ops`: execute scoped server ops exactly as specified — non-destructive by default; confirm destructive actions (§6).
 - `office-worker`: office files (`docx`, `xlsx`, `pptx`, `pdf`) only — never touches source code.
-- `vision-worker`: image analysis only — local Apple Vision OCR for text extraction, local Qwen3-VL for visual analysis; never edits source files, never sends secrets/private screenshots, never deletes `_tmp/`.
+- `vision-worker`: image analysis only — local Apple Vision OCR for text extraction, 9router vision model for visual analysis; never edits source files, never sends secrets/private screenshots, never deletes `_tmp/`.
 - `web-researcher`: research and cited synthesis — never modifies source code or publishes externally.
 - `content-writer`: Vietnamese web copy/drafts — publishes only when explicitly instructed.
 - `general-purpose`: strictly scoped to the assigned brief; read-only on unassigned files, no unrequested tests (§10), no `git push`.

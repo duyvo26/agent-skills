@@ -28,7 +28,7 @@ chmod +x ~/.zcode/hooks/loop-guard.py ~/.zcode/agents/tools/ocr-extract.py
 Sau đó:
 1. Cấu hình provider `9router` và MCP trong `~/.zcode/v2/provider_config.json` + `~/.zcode/cli/config.json` (tham khảo [MCP.md](../../MCP.md)).
 2. Wire hook `loop-guard.py` trong `~/.zcode/cli/config.json`: `PreToolUse` (matcher `Bash`) → `python3 ~/.zcode/hooks/loop-guard.py check`; `PostToolUseFailure` (matcher `Bash`) → `python3 ~/.zcode/hooks/loop-guard.py record`.
-3. Cấu hình `vision-ask.py` (không đưa vào snapshot vì chứa endpoint Ollama LAN nội bộ) nếu cần phân tích ảnh bằng Qwen3-VL local.
+3. Vision: OCR văn bản bằng Apple Vision local (`ocr` MCP / `ocr-extract.py`); phân tích pixel dùng model vision của 9router (`9router/DEVELOP` hỗ trợ image input, bật `supportsImage: true` trong `provider_config.json` cho model vision). Không cần script local `vision-ask.py`.
 4. Cài đặt skills từ repo gốc (`../../install_all_skills.sh`).
 5. Khởi động lại ZCode; `~/.zcode/AGENTS.md` chỉ được nạp ở **session kế tiếp**, còn `agents/*.md` được đọc lại mỗi lần spawn subagent.
 
