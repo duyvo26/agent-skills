@@ -1,7 +1,7 @@
 ---
 description: "Implements UI work: HTML/CSS/JS/React components, landing pages, responsive styling, design-to-code. Follows the project's existing design system and conventions. Give it a precise spec; returns only a short diff summary."
 mode: subagent
-model: commandcode/meta/muse-ember-1.1:free
+model: 9router/DEVELOP
 steps: 30
 permissions:
   - action: subagent

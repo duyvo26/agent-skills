@@ -1,7 +1,7 @@
 ---
 description: "Drafts Vietnamese web content: blog posts, WordPress articles, SEO titles and descriptions, product copy. Grounded in provided sources or research. Publishes to WordPress only when explicitly instructed."
 mode: subagent
-model: commandcode/meta/muse-ember-1.1:free
+model: 9router/DEVELOP
 steps: 20
 permissions:
   - action: subagent

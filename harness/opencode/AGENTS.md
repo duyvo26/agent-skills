@@ -57,17 +57,16 @@ Use only configured and available agents.
 Active routes in `~/.config/opencode/opencode.json` and agent frontmatter (`~/.config/opencode/agents/*.md`):
 - Default Main Agent: `opencode/deepseek-v4.1-flash-free`
 - Built-in `explore` / `general`: `9router/DEVELOP` (`200K` ctx)
-- Other `commandcode` models (`200K` ctx): `meta/muse-ember-1.1:free`, `stealth/crux-alpha:free`, `reflection/beam-contributor:free`, `recursive/flint-v1.1:free`, `stealth/glyph-cluster:free`
 
 | Tier | Agents | Model |
 |---|---|---|
-| Core (reasoning & review/UI/ops/copy) | `bug-hunter`, `code-reviewer`, `frontend-writer`, `server-ops`, `content-writer` | `commandcode/meta/muse-ember-1.1:free` |
-| Support & implementation | `code-writer`, `code-explorer`, `test-writer`, `doc-writer`, `office-worker`, `web-researcher`, `commit-writer` | `9router/DEVELOP` (escalate complex logic/refactors to `commandcode/meta/muse-ember-1.1:free` or `opencode/deepseek-v4.1-flash-free`) |
-| Vision — local OCR + provider vision | `vision-worker` | `opencode/big-pickle` (local Apple Vision OCR; use a vision-capable configured provider model for non-text visual analysis) |
+| Core (reasoning & review/UI/ops/copy) | `bug-hunter`, `code-reviewer`, `frontend-writer`, `server-ops`, `content-writer` | `9router/DEVELOP` |
+| Support & implementation | `code-writer`, `code-explorer`, `test-writer`, `doc-writer`, `office-worker`, `web-researcher`, `commit-writer` | `9router/DEVELOP` |
+| Vision — local OCR + provider vision | `vision-worker` | `9router/DEVELOP` (local Apple Vision OCR; use a vision-capable configured provider model for non-text visual analysis) |
 
 - Agent frontmatter uses `model: provider/model` and a V2 `permissions` array. Do not add V1 fields (`tools`, `permission`, `temperature`, `maxSteps`).
 
-**Fallback:** If `9router/DEVELOP` is unreachable or a `:free` model hits rate limits/errors, fall back to `opencode/deepseek-v4.1-flash-free` (or another configured `commandcode` `:free` model) and note the fallback in the final report.
+**Fallback:** If `9router/DEVELOP` is unreachable or hits rate limits/errors, fall back to `opencode/deepseek-v4.1-flash-free` and note the fallback in the final report.
 
 ## 5. Parallel Distribution
 

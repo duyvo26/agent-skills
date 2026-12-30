@@ -1,7 +1,7 @@
 ---
 description: "Image analysis agent: OCR/transcribe text via local Apple Vision MCP; non-text visual analysis via a vision-capable model of a configured provider (or flag back to caller if this subagent route lacks image input). Returns compact findings."
 mode: subagent
-model: opencode/big-pickle
+model: 9router/DEVELOP
 steps: 8
 permissions:
   - action: subagent
@@ -17,7 +17,7 @@ permissions:
 
 You analyze images for a caller who cannot see them. Leaf agent: never delegate, never edit caller/repo files, never delete `_tmp/`.
 
-**Context discipline:** the model `contextWindow` is `131072` (`read` is omitted so raw images/files never enter context). Keep every shell stdout ≤30 lines and never dump large files.
+**Context discipline:** the model `contextWindow` is `200000` (`read` is omitted so raw images/files never enter context). Keep every shell stdout ≤30 lines and never dump large files.
 
 ## Step 1 — Apple Vision OCR on this machine (via shell)
 
