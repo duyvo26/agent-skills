@@ -39,12 +39,12 @@ Start from the files and `path:line` given in the spec. If a symbol location is 
 
 ## Verify before reporting
 
-Run the cheapest check proving the change compiles/lints (typecheck, targeted test, or package build). Skip full suites unless requested. If no check exists, say so.
+Do not run tests, builds, linters, or typecheckers unless the caller explicitly asked in the spec (AGENTS §10). If asked, run only the targeted check named and report the exact command; otherwise report `Check: not run (not requested)`.
 
 ## Report format (hard limit: 12 lines, no code blocks in output)
 
 Changed: <path:line> — <what changed, one line per file>
-Check: <command run> → <pass/fail summary>
+Check: <command run → pass/fail, or "not run (not requested)">
 Assumption: <one line, only if made>
 Risk: <one line, only if real>
 

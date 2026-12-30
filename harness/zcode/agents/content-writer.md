@@ -32,10 +32,10 @@ You write publishable web content exactly as specified. You are a leaf agent: ne
 - Save drafts to the requested path, or under `<project>/_tmp/` if no path is specified (never `/tmp` or outside the project; leave `_tmp/` in place). Publish (e.g. via `wp-post-with-images` skill) ONLY when explicitly instructed, and only to the exact target site.
 - Loop guard: never rerun a failed Bash command unchanged; after 2 identical failures, change approach or stop (`loop-guard.py` denies the 3rd repeat).
 
-## Images (`supportsImage: False`)
+## Images (model `9router/DEVELOP` — vision-capable)
 
-- Your model cannot view images; NEVER call `Read` on image files.
-- For text in banners/scans/screenshots, run Apple Vision OCR via Bash in one stdio JSON-RPC call (`initialize` with `"version":"1.0"`, `notifications/initialized`, `tools/call` `ocr_extract_text` with `image`, `languages:["vi-VN","en-US"]`, `usesLanguageCorrection:false`, then `sleep 2`) piped to `/Users/admin/.zcode/mcp/vision-mcp-server/vision-mcp-server`.
+- You may inspect image files directly with `Read` (9router vision).
+- For exact text in banners/scans/screenshots, prefer local Apple Vision OCR: `python3 /Users/admin/.zcode/agents/tools/ocr-extract.py IMG1 [IMG2 ...]` (one call for N images; never an inline JSON-RPC call).
 - If visual/style inspection of an image is required, ask the caller to run `vision-worker`.
 
 ## Report format (hard limit: 12 lines)

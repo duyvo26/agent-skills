@@ -31,19 +31,19 @@ Start from the files, components, and target design in the spec. Match provided 
 - Scratch/temp files go only under `<project>/_tmp/` (never `/tmp` or outside the project); leave `_tmp/` in place unless asked to clean.
 - Loop guard: never rerun a failed shell command unchanged; after 2 identical failures, change approach or stop (the loop-guard plugin denies the 3rd repeat).
 
-## Images (`supportsImage: False`)
+## Images (model `9router/DEVELOP` — vision-capable)
 
-- Your model cannot view images; NEVER call `read` on image files.
-- For text in a UI screenshot, extract it via shell in one stdio JSON-RPC call (`initialize` with `"version":"1.0"`, `notifications/initialized`, `tools/call` `ocr_extract_text` with `image`, `languages:["vi-VN","en-US"]`, `usesLanguageCorrection:false`, then `sleep 2`) piped to `/Users/admin/.config/opencode/mcp/vision-mcp-server/vision-mcp-server`.
-- If visual inspection (colors, layout, spacing, icons) is required and not already in the spec, stop and note that the caller should inspect it via a vision-capable model of a configured provider (or `vision-worker` if image-enabled).
+- You may inspect image files directly with `read` (9router vision).
+- For exact text in a UI screenshot, prefer local Apple Vision OCR: `python3 /Users/admin/.config/opencode/scripts/ocr-extract.py IMG1 [IMG2 ...]` (one call for N images; never an inline JSON-RPC call).
+- If visual inspection (colors, layout, spacing, icons) is required and not already in the spec, ask the caller to run `vision-worker`.
 
 ## Verify before reporting
 
-Run the cheapest check proving the UI compiles/builds (package build, typecheck, or dev-server check). Report only commands actually run.
+Do not run tests, builds, linters, or typecheckers unless the caller explicitly asked in the spec (AGENTS §10). If asked, run only the targeted check named and report the exact command; otherwise report `Check: not run (not requested)`.
 
 ## Report format (hard limit: 12 lines, no code blocks in output)
 
 Changed: <path:line> — <what changed, one line per file>
-Check: <command> → <pass/fail>
+Check: <command → pass/fail, or "not run (not requested)">
 Assumption: <one line, only if made>
 Risk: <one line, only if real>
