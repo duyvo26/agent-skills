@@ -1,7 +1,6 @@
 ---
 description: "Read-only review of a diff, branch, or named files for security, logic, performance, and convention issues. Use before merging or after a risky change. Returns ranked findings with file:line only, never rewrites code."
 mode: subagent
-model: 9router/DEVELOP
 steps: 18
 permissions:
   - action: subagent

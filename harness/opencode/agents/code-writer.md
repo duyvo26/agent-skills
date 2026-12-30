@@ -1,7 +1,6 @@
 ---
 description: "Implements a scoped code change when the main agent already knows the file(s) and the intent. Use for multi-file edits, mechanical refactors, and applying a described fix. Give it a precise spec; it returns only a short diff summary."
 mode: subagent
-model: 9router/DEVELOP
 steps: 30
 permissions:
   - action: subagent

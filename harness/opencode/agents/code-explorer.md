@@ -1,7 +1,6 @@
 ---
 description: "Read-only codebase reconnaissance: locating files, tracing call chains, finding dependencies, mapping a flow. Use instead of reading many files yourself. Returns conclusions with file:line, never file dumps."
 mode: subagent
-model: 9router/DEVELOP
 steps: 15
 permissions:
   - action: subagent

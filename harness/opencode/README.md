@@ -6,9 +6,9 @@ Bộ cấu hình tái lập môi trường **OpenCode** (global prompt, 13 custo
 
 ## Thành phần
 
-- [AGENTS.md](AGENTS.md) — Global prompt (delegate-first, Communication, Model & Fallback, Permissions/Secrets/Destructive ops, 3-tier Code Intelligence Gate, OCR/Vision, `_tmp/`, no unrequested test runs, SSH Vault).
+- [AGENTS.md](AGENTS.md) — Global prompt (delegate-first, Communication, Model auto/per-request, Permissions/Secrets/Destructive ops, 3-tier Code Intelligence Gate, OCR/Vision, `_tmp/`, no unrequested test runs, SSH Vault).
 - [PLUGINS.md](PLUGINS.md) — Danh sách 4 plugin đang dùng, snippet `opencode.json` (chỉ mảng `plugins`) và hướng dẫn cài lại.
-- `agents/` — 13 custom agent definitions (frontmatter V2 `model` + `permissions`):
+- `agents/` — 13 custom agent definitions (frontmatter V2 `permissions`; model tự chọn theo default của OpenCode, chỉ set khi người dùng yêu cầu):
   - `bug-hunter`, `code-explorer`, `code-reviewer`, `code-writer`, `commit-writer`, `content-writer`, `doc-writer`, `frontend-writer`, `office-worker`, `server-ops`, `test-writer`, `vision-worker`, `web-researcher`
 - `plugins/loop-guard/index.ts` — Plugin local chặn lặp lệnh shell lỗi lần thứ 3 trong 1 giờ.
 - `scripts/ocr-extract.py` — Script CLI fallback gọi Apple Vision OCR MCP local (dùng bởi `AGENTS.md` và `vision-worker`).

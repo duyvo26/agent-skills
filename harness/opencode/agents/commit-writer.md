@@ -1,7 +1,6 @@
 ---
 description: "Generates a commit message (and optional PR description) from the staged/unstaged diff. Use when the change is already done. Cheap, mechanical, no file edits, no commits executed unless explicitly asked."
 mode: subagent
-model: 9router/DEVELOP
 steps: 6
 permissions:
   - action: subagent

@@ -1,7 +1,6 @@
 ---
 description: "Searches and synthesizes web information: fact-finding, comparisons, competitor scans, source gathering. Read-only for codebase, never publishes. Returns a compact answer with cited URLs."
 mode: subagent
-model: 9router/DEVELOP
 steps: 12
 permissions:
   - action: subagent

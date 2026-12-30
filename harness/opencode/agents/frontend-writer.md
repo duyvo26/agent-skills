@@ -1,7 +1,6 @@
 ---
 description: "Implements UI work: HTML/CSS/JS/React components, landing pages, responsive styling, design-to-code. Follows the project's existing design system and conventions. Give it a precise spec; returns only a short diff summary."
 mode: subagent
-model: 9router/DEVELOP
 steps: 30
 permissions:
   - action: subagent
@@ -31,9 +30,9 @@ Start from the files, components, and target design in the spec. Match provided 
 - Scratch/temp files go only under `<project>/_tmp/` (never `/tmp` or outside the project); leave `_tmp/` in place unless asked to clean.
 - Loop guard: never rerun a failed shell command unchanged; after 2 identical failures, change approach or stop (the loop-guard plugin denies the 3rd repeat).
 
-## Images (model `9router/DEVELOP` — vision-capable)
+## Images (vision-capable model)
 
-- You may inspect image files directly with `read` (9router vision).
+- You may inspect image files directly with `read` if the active model is vision-capable.
 - For exact text in a UI screenshot, prefer local Apple Vision OCR: `python3 /Users/admin/.config/opencode/scripts/ocr-extract.py IMG1 [IMG2 ...]` (one call for N images; never an inline JSON-RPC call).
 - If visual inspection (colors, layout, spacing, icons) is required and not already in the spec, ask the caller to run `vision-worker`.
 

@@ -1,7 +1,6 @@
 ---
 description: "Executes scoped server operations over SSH: deploys, nginx/aaPanel config changes, service restarts, backups, health checks. Non-destructive by default; destructive commands only when the spec lists them exactly. Returns a command log summary with verification evidence."
 mode: subagent
-model: 9router/DEVELOP
 steps: 20
 permissions:
   - action: subagent

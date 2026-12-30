@@ -1,7 +1,6 @@
 ---
 description: "Writes and runs tests: unit, integration, regression for a bug, or coverage for a module. Detects the project's framework first. Never edits production code. Returns pass/fail counts and the exact commands run."
 mode: subagent
-model: 9router/DEVELOP
 steps: 30
 permissions:
   - action: subagent

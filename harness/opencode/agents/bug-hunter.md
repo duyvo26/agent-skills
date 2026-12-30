@@ -1,7 +1,6 @@
 ---
 description: "Hypothesis-driven root-cause analysis for a failing test, error message, or reported bug. Use when the cause is unknown. Returns the root cause, the evidence chain, and a minimal fix direction — not a refactor."
 mode: subagent
-model: 9router/DEVELOP
 steps: 25
 permissions:
   - action: subagent

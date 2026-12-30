@@ -1,7 +1,6 @@
 ---
 description: "Writes or updates project documentation (README sections, API reference, usage guides, docstrings) from the actual code. Use to offload long-form prose generation. Never invents APIs."
 mode: subagent
-model: 9router/DEVELOP
 steps: 20
 permissions:
   - action: subagent
