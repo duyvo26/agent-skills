@@ -107,7 +107,7 @@ For code files (`.py .php .ts .tsx .js .jsx .swift .go .rs .java`), apply this o
 Pass exact `path:line` specs from SpannerCG/Serena to specialists so subagents do not waste context re-exploring.
 
 ### Images — Local OCR & Provider Vision
-- **OCR / text extraction:** run local OCR first (e.g. Apple Vision MCP `ocr_extract_text` with `languages:["vi-VN","en-US"]`, `recognitionLevel:"accurate"`, `usesLanguageCorrection:false`, or local CLI helper `~/.config/opencode/scripts/ocr-extract.py` if present).
+- **OCR / text extraction:** run local OCR first (e.g. Apple Vision MCP `ocr_extract_text` with `languages:["vi-VN","en-US"]`, `recognitionLevel:"accurate"`, `usesLanguageCorrection:false`, or local CLI helper: `~/.zcode/agents/tools/ocr-extract.py` on ZCode, `~/.config/opencode/scripts/ocr-extract.py` on OpenCode).
 - **Visual analysis** (layout, color, icons, charts, UI state, photos): may send images to a **vision-capable model of a configured provider** (via `vision-worker` or directly by the Main Agent if `vision-worker`'s route lacks image input). For web UIs, prefer combining with DOM/CSS checks when helpful.
 - Keep temporary crops/screenshots under `<project>/_tmp/vision/`, and never capture or send passwords, tokens, or private user data.
 

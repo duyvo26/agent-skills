@@ -1,6 +1,6 @@
 # MCP Servers Inventory & Reinstall Guide
 
-Danh sách các MCP server đang dùng / đã cấu hình (OpenCode, DeepSeek Harness / DSH, Gemini/Antigravity) kèm chức năng, cách cài lại và snippet cấu hình không chứa secret.
+Danh sách các MCP server đang dùng / đã cấu hình (OpenCode, ZCode, DeepSeek Harness / DSH, Gemini/Antigravity) kèm chức năng, cách cài lại và snippet cấu hình không chứa secret.
 
 > **Bảo mật:** Không lưu API key, Bearer token, mật khẩu hay private key trong file này. Luôn thay các placeholder `<YOUR_...>` bằng credential store / biến môi trường local của máy bạn.
 
@@ -8,17 +8,19 @@ Danh sách các MCP server đang dùng / đã cấu hình (OpenCode, DeepSeek Ha
 
 ## 1. Bảng tổng hợp
 
-| MCP Server | Chức năng chính | DSH | OpenCode | Gemini | Transport | Nguồn cài / phiên bản tham chiếu |
-|---|---|---|---|---|---|---|
-| `spannercg` | Code knowledge graph, truy vết luồng gọi, phân tích kiến trúc & phạm vi ảnh hưởng (khi repo có `.spannercg/`) | On | On* | On | `stdio` | npm `@google-cloud/spannercg` (`0.1.19`) |
-| `serena` | LSP code intelligence: đọc sâu symbol, tìm references, sửa code chính xác | On | On | — | HTTP (`127.0.0.1:19121/mcp`) | `uv tool` `serena-agent` (`2.1.1.dev0`, remote qua SSH tunnel hoặc local stdio) |
-| `context7` | Tra cứu tài liệu thư viện / framework mới nhất | On | On | — | `stdio` | npm `@upstash/context7-mcp` (`4.9.1`) |
-| `ocr` | OCR trích xuất chữ từ ảnh 100% offline trên macOS (Apple Vision) | On | On | — | `stdio` | Binary local `vision-mcp-server` (cần backup thủ công) |
-| `nodebase` | Kho tri thức hạ tầng SSH local (servers, nodes, services, runbooks, audit; không lưu secret) | On | On | — | `stdio` | `NodeBase.app` (`0.1.0`) + DB local |
-| `21st` | Tìm & sinh component / UI Magic từ 21st.dev | On | On | — | HTTP | Remote `https://21st.dev/api/mcp` + `x-api-key` |
-| `openproject` | Quản lý project / work package / workflow trên OpenProject 18+ self-hosted | Off | On | — | HTTP | Remote `<OPENPROJECT_URL>/mcp` + Bearer token |
-| `rea` | Reverse engineering CLI & MCP server | — | Off | — | `stdio` | npm `rea-agents` (`6.9.0`) |
-| `solidcraft` | MCP server tích hợp của ứng dụng `SolidCraft.app` | — | Off | — | `stdio` | `SolidCraft.app` (`0.52.0`) |
+| MCP Server | Chức năng chính | DSH | OpenCode | ZCode | Gemini | Transport | Nguồn cài / phiên bản tham chiếu |
+|---|---|---|---|---|---|---|---|
+| `spannercg` | Code knowledge graph, truy vết luồng gọi, phân tích kiến trúc & phạm vi ảnh hưởng (khi repo có `.spannercg/`) | On | On* | On | On | `stdio` | npm `@google-cloud/spannercg` (`0.1.19`) |
+| `serena` | LSP code intelligence: đọc sâu symbol, tìm references, sửa code chính xác | On | On | On (local) | — | HTTP (`127.0.0.1:19121/mcp`) | `uv tool` `serena-agent` (`2.1.1.dev0`, remote qua SSH tunnel hoặc local stdio) |
+| `context7` | Tra cứu tài liệu thư viện / framework mới nhất | On | On | On | — | `stdio` | npm `@upstash/context7-mcp` (`4.9.1`) |
+| `ocr` | OCR trích xuất chữ từ ảnh 100% offline trên macOS (Apple Vision) | On | On | On | — | `stdio` | Binary local `vision-mcp-server` (cần backup thủ công) |
+| `nodebase` | Kho tri thức hạ tầng SSH local (servers, nodes, services, runbooks, audit; không lưu secret) | On | On | On | — | `stdio` | `NodeBase.app` (`0.1.0`) + DB local |
+| `21st` | Tìm & sinh component / UI Magic từ 21st.dev | On | On | On | — | HTTP | Remote `https://21st.dev/api/mcp` + `x-api-key` |
+| `openproject` | Quản lý project / work package / workflow trên OpenProject 18+ self-hosted | Off | On | Off | — | HTTP | Remote `<OPENPROJECT_URL>/mcp` + Bearer token |
+| `rea` | Reverse engineering CLI & MCP server | — | Off | Off | — | `stdio` | npm `rea-agents` (`6.9.0`) |
+| `solidcraft` | MCP server tích hợp của ứng dụng `SolidCraft.app` | — | Off | Off | — | `stdio` | `SolidCraft.app` (`0.52.0`) |
+
+*\*Lưu ý ở ZCode:* MCP cấu hình trong `~/.zcode/cli/config.json` (`serena_local` bật, `serena` remote tắt; OCR binary `~/.zcode/mcp/vision-mcp-server/vision-mcp-server`, script fallback `~/.zcode/agents/tools/ocr-extract.py`).
 
 *\*Lưu ý ở OpenCode:* `spannercg` hiện nằm ở `mcp.spannercg` (ngoài `mcp.servers`) trong `~/.config/opencode/opencode.json`.
 

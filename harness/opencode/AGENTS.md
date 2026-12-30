@@ -45,7 +45,7 @@ Custom agents live in `~/.config/opencode/agents/*.md` (13 total) plus built-ins
 | Server operations: deploy, nginx/aaPanel, SSH, backups | `server-ops` |
 | Office files: Word, Excel, PowerPoint, PDF | `office-worker` |
 | Web research with cited sources | `web-researcher` |
-| Image/vision analysis (local Apple Vision OCR + provider vision model) | `vision-worker` |
+| Image/vision analysis (local Apple Vision OCR + 9router vision model) | `vision-worker` |
 | Vietnamese web content, SEO copy, WordPress drafts | `content-writer` |
 | Quick throwaway multi-file grep (non-code or fallback) | `Explore` (built-in) |
 | Mixed tasks outside the categories above | `General` (built-in) |
@@ -62,7 +62,7 @@ Active routes in `~/.config/opencode/opencode.json` and agent frontmatter (`~/.c
 |---|---|---|
 | Core (reasoning & review/UI/ops/copy) | `bug-hunter`, `code-reviewer`, `frontend-writer`, `server-ops`, `content-writer` | `9router/DEVELOP` |
 | Support & implementation | `code-writer`, `code-explorer`, `test-writer`, `doc-writer`, `office-worker`, `web-researcher`, `commit-writer` | `9router/DEVELOP` |
-| Vision — local OCR + provider vision | `vision-worker` | `9router/DEVELOP` (local Apple Vision OCR; use a vision-capable configured provider model for non-text visual analysis) |
+| Vision — local OCR + 9router vision | `vision-worker` | `9router/DEVELOP` (vision-capable — accepts image input; local Apple Vision OCR for text) |
 
 - Agent frontmatter uses `model: provider/model` and a V2 `permissions` array. Do not add V1 fields (`tools`, `permission`, `temperature`, `maxSteps`).
 
@@ -107,7 +107,7 @@ Subagents do not receive Serena tools: pass exact `path:line` specs from Spanner
 
 ### Images — Local OCR & Provider Vision
 - **OCR / text extraction:** always run local Apple Vision on this machine — prefer `tools["ocr"].ocr_extract_text` with `languages:["vi-VN","en-US"]`, `recognitionLevel:"accurate"`, `usesLanguageCorrection:false`. CLI fallback: `python3 /Users/admin/.config/opencode/scripts/ocr-extract.py IMG1 IMG2 ...` (presets are built into the script; `--check` tests server handshake).
-- **Visual analysis** (layout, color, icons, charts, UI state, photos): may send images to a **vision-capable model of a configured provider** (via `vision-worker` or directly by the Main Agent if `vision-worker`'s model lacks image input). For web UIs, prefer combining with DOM/CSS checks when helpful.
+- **Visual analysis** (layout, color, icons, charts, UI state, photos): `9router/DEVELOP` is vision-capable (accepts `image_url`, verified 2026-12-30) — route pixels to `vision-worker` (which can `read` the image directly) or send directly. For web UIs, prefer combining with DOM/CSS checks when helpful.
 - Crop/scope image only when needed into `<project>/_tmp/vision/`; keep artifacts under `<project>/_tmp/`, and never capture or send passwords, tokens, or private user data.
 
 ### Browser — Auto-close Unused Tabs
@@ -160,7 +160,7 @@ Never forward full conversation history or ask an agent to re-explore what was a
 - `commit-writer`: drafts commit/PR messages only — never edits files or runs `git commit`/`git push`.
 - `server-ops`: execute scoped server ops exactly as specified — non-destructive by default; confirm destructive actions (§6).
 - `office-worker`: office files (`docx`, `xlsx`, `pptx`, `pdf`) only — never touches source code.
-- `vision-worker`: image analysis only — local Apple Vision OCR for text extraction, configured provider vision model for visual analysis; never edits source files, never sends secrets/private screenshots, never deletes `_tmp/`.
+- `vision-worker`: image analysis only — local Apple Vision OCR for text extraction, 9router vision model for visual analysis; never edits source files, never sends secrets/private screenshots, never deletes `_tmp/`.
 - `web-researcher`: research and cited synthesis — never modifies source code or publishes externally.
 - `content-writer`: Vietnamese web copy/drafts — publishes only when explicitly instructed.
 - `General`: strictly scoped to the assigned brief; read-only on unassigned files, no unrequested tests (§10), no `git push`.

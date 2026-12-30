@@ -109,16 +109,18 @@ Subagents have `injectAgentsMd: false` and do not receive Serena tools: pass exa
 ### Images — Local OCR first, `vision-worker` for pixels
 - **OCR / text extraction:** always run local Apple Vision on this machine — prefer `mcp__ocr__ocr_extract_text` with `languages:["vi-VN","en-US"]`, `recognitionLevel:"accurate"`, `usesLanguageCorrection:false`. CLI fallback: `python3 /Users/admin/.zcode/agents/tools/ocr-extract.py IMG1 IMG2 ...` (one call for N images; the helper does the JSON-RPC handshake, no inline heredoc).
 - **Visual analysis** (layout, color, icons, charts, UI state, photos): 9router exposes vision-capable models — `9router/DEVELOP` accepts `image_url` (verified 2026-12-30: answered image color correctly), and 9router's `/models` advertises `vision: true` on 456 models incl. `DEVELOP`, `openrouter/openrouter/free`, `cmc/deepseek/deepseek-v4.1-flash`, `cmc/z-ai/glm-5.3-flash`. Route pixels to `vision-worker` (or send directly) via the configured 9router vision model. After OCR, for vague UI bug reports capture the screen into `<project>/_tmp/screenshots/` first. Ask neutral single-fact questions; never guess when pixels cannot be inspected.
+- If the 9router vision route fails (error / `Connection refused` / unsupported image), do not stall or retry in a loop: state plainly that visual verification is unavailable and rely on OCR/DOM state.
 - Crop/scope image only when needed into `<project>/_tmp/vision/`; keep artifacts under `<project>/_tmp/`, and never capture or send passwords, tokens, or private user data.
 
 ### Browser — Auto-close Unused Tabs
 - After any browser work (open, inspect, verify, debug) via the computer-use / browser-use plugins, close every tab you opened that is no longer needed.
 - Keep a tab open only if the user is actively viewing it or explicitly asked to keep it; never close tabs the user opened themselves unless they ask.
 - Before finishing a browser task, list open tabs and close leftover test/background tabs from this session.
+- The in-app browser caches local HTML/assets. After replacing a served file, if the page still shows the old version, reopen/reload with a cache-busting query (e.g. `?v=2`) and/or version the asset URL, then verify the loaded data through page state (e.g. `window.__STATUS`, DOM text) instead of assuming a plain reload worked.
 
 ### File Locations — `<project>/_tmp/`
 All scratch files — scripts, screenshots, crops, logs, downloaded assets, extracted text, drafts — go into `<project root>/_tmp/` (`_tmp/screenshots/`, `_tmp/vision/`, `_tmp/scripts/`, `_tmp/logs/`).
-- Never write to `/tmp`, `$TMPDIR`, `$HOME`, `~/Downloads`, `~/Desktop`, or anywhere outside the project unless explicitly requested.
+- Never write to `/tmp`, `$TMPDIR`, `$HOME`, `~/Downloads`, `~/Desktop`, or anywhere outside the project unless explicitly requested. Apply the same rule on remote servers: keep deploy/scratch scripts and logs under the project's `_tmp/` (or another project subdir), not server `/tmp` or `$HOME`.
 - Unpack untrusted archives only into empty dirs under `_tmp/untrusted-<name>/`; run Python readers with `python3 -I` and never execute from inside untrusted dirs.
 - Add `_tmp/` to `.gitignore` when a repo has one; leave `_tmp/` in place for inspection unless asked to clean it.
 - If there is no project root or it is read-only/unwritable, avoid scratch files when possible; otherwise fall back to `<workspace>/_tmp/` and note it in the report.
@@ -212,6 +214,9 @@ A subagent not asked to run tests must not run them either — pass this rule in
 - If a project has `.ssh-vault/vault.key`, load skill `ssh-server-inventory` and decrypt/read it before any SSH/deploy task.
 - If an SSH/deploy task has no `.ssh-vault/vault.key`, never invent or hardcode credentials — ask the user or offer `"chuẩn hoá ssh server"`.
 - Never commit/push/upload `.ssh-vault/` or `vault.key`; they are local-only (already gitignored).
+- If `scripts/ssh_vault.py` is absent, decrypt in-memory with Python `cryptography`: key = hex-decoded `vault.key` (32 bytes), `servers.md.enc` = base64 of `nonce[0:12] + AES-GCM ciphertext` with no AAD; pass the credential via env/pipe (`SSHPASS`) and never print or write it to disk.
+- If the vault password is rejected by the server, do not loop auth attempts: fall back to the project/local SSH key per `docs/SSH_DEPLOY_SAFE.md` (`ssh -i ... -o BatchMode=yes`), and report that the vault credential appears stale.
+- For long-running remote commands (training, reconstruction, installs), load skill `ssh-no-hang`: detach with `nohup setsid`, redirect stdin/stdout/stderr to a project log, and poll the log with short SSH commands.
 - Trigger phrases: `"chuẩn hoá ssh server"` (bootstraps the vault) and `"chuẩn hoá dự án"` (full standardization pipeline via skill `project-standardize`).
 
 **Delegate cleanly, enforce clear boundaries, keep verification and ownership in the Main Agent.**
