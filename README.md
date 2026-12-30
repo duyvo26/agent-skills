@@ -28,6 +28,9 @@ Repo có sẵn bản mẫu chuẩn hoá [AGENTS.md](AGENTS.md) (delegate-first, 
 # OpenCode
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.config/opencode/AGENTS.md
 
+# ZCode
+curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.zcode/AGENTS.md
+
 # DeepSeek Harness (DSH)
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/AGENTS.md -o ~/.dsh/AGENTS.md
 

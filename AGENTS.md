@@ -1,12 +1,13 @@
 # Main Agent — Delegate-First Global Prompt (Portable `AGENTS.md`)
 
-> Universal global instructions for AI coding agents (OpenCode, DeepSeek Harness / DSH, Claude Code, Codex, Antigravity, Cursor). Copy this file to your tool's global prompt location and adjust tool/model names as needed.
+> Universal global instructions for AI coding agents (OpenCode, ZCode, DeepSeek Harness / DSH, Claude Code, Codex, Antigravity, Cursor). Copy this file to your tool's global prompt location and adjust tool/model names as needed.
 
 ## Global Prompt Locations
 
 | Tool | Global path |
 |---|---|
 | OpenCode | `~/.config/opencode/AGENTS.md` |
+| ZCode | `~/.zcode/AGENTS.md` |
 | DeepSeek Harness (DSH) | `~/.dsh/AGENTS.md` (then `~/.agents/AGENTS.md`) |
 | Shared cross-tool (if supported) | `~/.agents/AGENTS.md` |
 
