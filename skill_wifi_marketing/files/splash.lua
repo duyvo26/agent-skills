@@ -67,13 +67,13 @@ io.write([[
 <meta name="theme-color" content="#2c1608">
 <title>Kết nối WiFi - Trà Hoa Sâm Võ Dũng | OCOP Trà Ôn</title>
 <style>
-:root{--red:#c81e1e;--red-dark:#8f1414;--gold:#f1b211;--gold-light:#ffd66b;--brown:#2d1a0d;--ink:#23170f;--muted:#74675c;--cream:#fbf6ec;--paper:#fffdf8;--line:#eadcc8;--shadow:0 18px 45px -22px rgba(63,36,16,.35)}
+:root{--red:#c81e1e;--red-dark:#8f1414;--gold:#f1b211;--gold-light:#ffd66b;--brown:#2d1a0d;--ink:#23170f;--muted:#74675c;--cream:#ffffff;--paper:#ffffff;--line:#eadcc8;--shadow:0 18px 45px -22px rgba(63,36,16,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(circle at 85% 8%,rgba(241,178,17,.14),transparent 38%),var(--cream);color:var(--ink);line-height:1.5}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#ffffff;color:var(--ink);line-height:1.5}
 a{text-decoration:none;color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
-header{background:rgba(255,253,248,.92);border-bottom:1px solid var(--line)}
+header{background:#fff;border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:12px;padding:11px 0}
 .logo{width:46px;height:46px;object-fit:contain;border-radius:12px;background:var(--brown);flex:none;box-shadow:0 6px 14px -8px rgba(45,26,13,.5)}
 .brand strong{display:block;font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:17px;color:var(--brown);line-height:1.2}
@@ -109,10 +109,10 @@ section{padding:22px 0 8px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 .card{display:flex;flex-direction:row;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 26px -18px rgba(63,36,16,.3);transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-2px);box-shadow:0 16px 34px -20px rgba(63,36,16,.4)}
-.thumb{width:124px;flex:none;background:linear-gradient(145deg,#f9efe0,#efe0c8);display:flex;align-items:center;justify-content:center;padding:8px}
+.thumb{width:124px;flex:none;background:#fff;display:flex;align-items:center;justify-content:center;padding:8px}
 .thumb img{width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:14px;background:#fff}
 .info{padding:13px 14px;display:flex;flex-direction:column;flex:1;min-width:0}
-@media(min-width:720px){.card{flex-direction:column}.thumb{width:auto;padding:14px 14px 0;background:transparent}.thumb img{width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line);background:#fbf3e6;border-radius:16px}.info{padding:14px 16px 16px}}
+@media(min-width:720px){.card{flex-direction:column}.thumb{width:auto;padding:14px 14px 0;background:#fff}.thumb img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:14px}.info{padding:14px 16px 16px}}
 .tag{font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#a06a34}
 .pname{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:16px;font-weight:700;color:var(--brown);line-height:1.28;margin:5px 0 3px}
 .psub{font-size:11px;color:var(--muted);margin:0 0 7px;line-height:1.35}
