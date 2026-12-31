@@ -105,7 +105,7 @@ Upload:
 - `files/auth.lua` → `/www/portal/cgi-bin/auth` (`chmod 755`)
 - `files/redirect.cgi` → `/www/portal/cgi-bin/redirect` (`chmod 755`)
 - `files/index.html` → `/www/portal/index.html`
-- `files/img/*` → `/www/portal/img/` (logo + ảnh sản phẩm nén ~10KB/ảnh)
+- `files/img/*` → `/www/portal/img/` (logo ~3.6KB + ảnh sản phẩm nén ~5KB/ảnh, tổng ~19KB)
 
 Chạy: `/etc/init.d/wifiportal start`
 
@@ -124,12 +124,13 @@ echo "* * * * * /etc/init.d/wifiportal expire >/dev/null 2>&1" > /etc/crontabs/r
 ### 5. Đồng bộ giao diện với website đích
 1. Tải HTML trang đích (nếu DNS trả IPv6 treo, ép IPv4: `curl --resolve domain:443:<IPv4>`).
 2. Lấy: `title`, màu primary (`css/app.css`), font, URL logo, danh sách sản phẩm nổi bật (tên / giá / ảnh).
-3. **Nén ảnh prod down ~220×220 JPEG q≈62** (~8–12KB/ảnh) lưu local `/www/portal/img/p1.jpg…` để hiện tức thì kể cả khi WAN chưa có mạng. Trên Windows không có WebP decoder trong System.Drawing → dùng in-app browser: mở HTML local chứa `<img src="srcN.webp">`, `screenshot(fullPage, format:'jpeg')` rồi crop bằng System.Drawing.
+3. **Nén ảnh prod down ~160×160 JPEG q≈55** (~5KB/ảnh) lưu local `/www/portal/img/p1.jpg…` để hiện tức thì kể cả khi WAN chưa có mạng (logo ~150×150 WebP ~3.6KB); giữ tổng ảnh ≤20KB vì overlay 4MB rất chật.
 4. Sửa bảng `products` trong `splash.lua`; sửa `TARGET` trong `auth.lua` thành URL đích.
 5. Nút **KẾT NỐI WIFI** đặt **cuối trang** (sau sản phẩm), đầu trang chỉ có dòng hướng dẫn `↓ Kéo xuống dưới để bấm KẾT NỐI WIFI`.
 
 ### 6. Tương thích iOS vs Android (quan trọng)
 - **iOS**: dò `captive.apple.com/hotspot-detect.html`, kỳ vọng chữ `Success`; nhận splash 200 HTML → **tự bật CNA**.
+- **Điện thoại không auto-redirect**: `auth.lua` nhận diện UA (iPhone/iPad/iPod/Android/Mobile…) → trả trang 200 "Kết nối WiFi thành công" kèm nút bấm tay sang `vuonsamvodung.com`, không dùng 302 (vì CNA tự đóng khi có mạng, làm mất trang đích). Máy tính vẫn nhận `302 → vuonsamvodung.com`. `splash.lua` cũng đổi dòng hint theo UA.
 - **Android**: dò `connectivitycheck.gstatic.com/generate_204`, kỳ vọng **204** hoặc **302 redirect**. Vì vậy `redirect.cgi` + alias trả **302 → `/cgi-bin/splash`** là bắt buộc để Android tự mở trình duyệt portal (nếu chỉ trả 200 HTML thì đa số Android chỉ hiện thông báo "Đăng nhập vào mạng Wi-Fi").
 - Khi **WAN chưa có mạng**: `dns_mode()` trỏ các domain dò (Google/Apple/MS/Firefox) về `192.168.2.1` để thiết bị vẫn thấy cổng đăng nhập; khi WAN lên (`hotplug iface`) tự bỏ override.
 - Android có **4G/SIM** đang bật hoặc **Private DNS (DoH)** → dò qua mạng di động / cache cũ → không hiện portal: hướng dẫn tắt 4G, đặt Private DNS = Tự động, tắt/bật lại WiFi.
@@ -155,7 +156,7 @@ cat /tmp/portal_auth.txt
 | `99-wifiportal.hotplug` | `/etc/hotplug.d/iface/99-wifiportal` | cập nhật DNS khi wan up/down |
 | `firewall.user` | `/etc/firewall.user` | dựng lại chain PORTAL sau firewall restart |
 | `splash.lua` | `/www/portal/cgi-bin/splash` | trang splash (logo, hero, 3 sản phẩm, nút cuối) |
-| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + ghi mốc thời gian + xoá block hết hạn + 302 sang URL đích |
+| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + ghi mốc thời gian + xoá block hết hạn + 302 sang URL đích (máy tính) / trang 200 thành công (điện thoại) |
 | `redirect.cgi` | `/www/portal/cgi-bin/redirect` | 302 cho `generate_204` (Android) |
 | `index.html` | `/www/portal/index.html` | meta refresh → `/cgi-bin/splash` |
 | `img/logo.webp`, `img/p1..p3.jpg` | `/www/portal/img/` | logo + ảnh sản phẩm nén local |

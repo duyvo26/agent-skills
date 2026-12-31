@@ -17,6 +17,14 @@ local qmac = (os.getenv("QUERY_STRING") or ""):match("mac=([%x:]+)")
 if mac == "" and qmac then mac = qmac:lower() end
 if not mac:match("^%x%x:%x%x:%x%x:%x%x:%x%x:%x%x$") then mac = "" end
 
+local ua = os.getenv("HTTP_USER_AGENT") or ""
+local is_mobile = ua:match("iPhone") or ua:match("iPad") or ua:match("iPod")
+	or ua:match("Android") or ua:match("Mobile") or ua:match("Windows Phone")
+	or ua:match("Opera Mini") or ua:match("IEMobile")
+local hint = is_mobile
+	and "Sau khi bấm Kết nối, bạn có thể đóng cửa sổ này và sử dụng Internet."
+	or "Sau khi bấm Kết nối, trang chủ vuonsamvodung.com sẽ tự động mở."
+
 local products = {
 	{ "Trà gừng đen (ngải tím) Võ Dũng (1,7g x 15 túi)", "60,000đ", "/img/p1.jpg" },
 	{ "Trà hoa nhân sâm Võ Dũng hộp nhỏ (1,7g x 15 túi)", "70,000đ", "/img/p2.jpg" },
@@ -138,7 +146,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 		<h2>Sẵn sàng truy cập Internet?</h2>
 		<p>Nhấn nút bên dưới để kết nối WiFi miễn phí OCOP TRÀ ÔN FREE</p>
 		<a class="btn-main" href="/cgi-bin/auth?mac=]] .. mac .. [[">KẾT NỐI WIFI &rarr;</a>
-		<div class="hint">Sau khi bấm Kết nối, trang chủ vuonsamvodung.com sẽ tự động mở.</div>
+		<div class="hint">]] .. hint .. [[</div>
 	</div>
 </div>
 

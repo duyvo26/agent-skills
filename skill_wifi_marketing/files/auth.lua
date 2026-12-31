@@ -5,6 +5,10 @@ local ADMIN_MAC = "00:e0:0d:02:58:fe"
 local IPT = "/usr/sbin/iptables"
 local ip = os.getenv("REMOTE_ADDR") or ""
 local qs = os.getenv("QUERY_STRING") or ""
+local ua = os.getenv("HTTP_USER_AGENT") or ""
+local is_mobile = ua:match("iPhone") or ua:match("iPad") or ua:match("iPod")
+	or ua:match("Android") or ua:match("Mobile") or ua:match("Windows Phone")
+	or ua:match("Opera Mini") or ua:match("IEMobile")
 
 local mac = qs:match("mac=([%xX:]+)")
 if mac then mac = mac:lower() end
@@ -65,6 +69,40 @@ local aw = io.open("/tmp/portal_auth.txt", "w")
 if aw then
 	for _, l in ipairs(lines) do aw:write(l .. "\n") end
 	aw:close()
+end
+
+-- Phones: do NOT auto-redirect to target site (captive portal closes too fast)
+if is_mobile then
+	io.write("Content-Type: text/html; charset=utf-8\r\n")
+	io.write("Cache-Control: no-store, no-cache, must-revalidate\r\n")
+	io.write("Pragma: no-cache\r\n")
+	io.write("Connection: close\r\n\r\n")
+	io.write([[
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đã kết nối WiFi - OCOP TRÀ ÔN FREE</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#fffbf2;color:#1f2937;text-align:center;padding:48px 20px;margin:0}
+.ok{width:72px;height:72px;line-height:72px;border-radius:50%;background:#c81e1e;color:#fff;font-size:40px;margin:0 auto 18px}
+h1{font-size:22px;color:#3f2410;margin:0 0 10px}
+p{font-size:14px;color:#6b7280;line-height:1.5;margin:0 0 22px}
+.btn{display:inline-block;background:#c81e1e;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px}
+small{display:block;margin-top:14px;color:#9ca3af;font-size:12px}
+</style>
+</head>
+<body>
+<div class="ok">&#10003;</div>
+<h1>Kết nối WiFi thành công</h1>
+<p>Bạn có thể đóng cửa sổ này và sử dụng Internet.</p>
+<a class="btn" href="]] .. TARGET .. [[">Truy cập vuonsamvodung.com</a>
+<small>OCOP TRÀ ÔN FREE &middot; Trà Hoa Sâm Võ Dũng</small>
+</body>
+</html>
+]])
+	return
 end
 
 io.write("Status: 302 Found\r\n")
