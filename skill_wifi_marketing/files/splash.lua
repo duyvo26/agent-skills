@@ -79,31 +79,31 @@ header{background:rgba(255,253,248,.92);border-bottom:1px solid var(--line)}
 .brand strong{display:block;font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:17px;color:var(--brown);line-height:1.2}
 .brand small{display:block;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-top:2px}
 .wifibadge{margin-left:auto;background:#2d1a0d;color:#ffe3a3;border:1px solid rgba(255,214,107,.35);font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2c1608 0%,#6b2412 55%,#a51c1c 120%);color:#fff;padding:38px 0 40px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2c1608 0%,#6b2412 55%,#a51c1c 120%);color:#fff;padding:28px 0 30px}
 .hero:before{content:'';position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,107,.3),transparent 70%)}
 .hero:after{content:'';position:absolute;left:-80px;bottom:-120px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(200,30,30,.4),transparent 70%)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;align-items:center;position:relative;z-index:1}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 215px;gap:18px;align-items:center;position:relative;z-index:1}
 @media(max-width:680px){.hero-grid{grid-template-columns:1fr}.hero-visual{display:none}}
 .kicker{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(255,214,107,.5);padding:6px 12px;border-radius:999px;margin-bottom:14px;background:rgba(255,255,255,.06)}
-.hero h1{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:clamp(28px,4.4vw,40px);line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
+.hero h1{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:clamp(26px,3.7vw,38px);line-height:1.18;letter-spacing:-.5px;margin-bottom:8px}
 .hero h1 em{font-style:italic;color:var(--gold-light)}
-.hero p{font-size:14px;color:rgba(255,255,255,.88);max-width:600px;margin-bottom:14px}
-.benefits{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;position:relative;z-index:1}
-.benefits span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,214,107,.42);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px}
-.benefits span:before{content:'\2713';display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:rgba(255,214,107,.22);color:var(--gold-light);font-size:9px;font-weight:800}
-.steps{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.step{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 13px;font-size:13px;font-weight:700;color:#fff}
-.step .num{width:24px;height:24px;border-radius:50%;background:var(--gold-light);color:var(--brown);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none}
-.step .arr{display:inline-block;font-size:19px;line-height:1;animation:bob 1.2s ease-in-out infinite}
-.hero-visual{position:relative;height:250px;min-width:200px}
-.hv-ring{position:absolute;inset:14px 8px 14px auto;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,214,107,.45);background:radial-gradient(circle,rgba(255,214,107,.22),transparent 68%)}
-.hv-card{position:absolute;background:#fff;padding:6px;border-radius:18px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);overflow:hidden}
-.hv-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px}
-.hv-main{width:172px;height:172px;right:36px;top:34px;transform:rotate(3deg);z-index:2}
-.hv-badge{position:absolute;left:12px;top:12px;background:var(--gold-light);color:var(--brown);font-size:8px;font-weight:800;padding:4px 7px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
-.hv-side{width:108px;height:108px;opacity:.96}
-.hv-left{left:4px;top:104px;transform:rotate(-7deg);z-index:1}
-.hv-right{right:0;bottom:14px;width:100px;height:100px;transform:rotate(7deg);z-index:3}
+.hero p{font-size:13px;color:rgba(255,255,255,.88);max-width:600px;margin-bottom:11px}
+.benefits{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px;position:relative;z-index:1}
+.benefits span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,214,107,.42);color:#fff;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px}
+.benefits span:before{content:'\2713';display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:rgba(255,214,107,.22);color:var(--gold-light);font-size:8px;font-weight:800}
+.steps{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.step{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.step .num{width:21px;height:21px;border-radius:50%;background:var(--gold-light);color:var(--brown);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
+.step .arr{display:inline-block;font-size:17px;line-height:1;animation:bob 1.2s ease-in-out infinite}
+.hero-visual{position:relative;width:215px;height:235px}
+.hv-ring{position:absolute;right:2px;top:18px;width:194px;height:194px;border-radius:50%;border:1px solid rgba(255,214,107,.45);background:radial-gradient(circle,rgba(255,214,107,.22),transparent 68%)}
+.hv-card{position:absolute;background:#fff;padding:5px;border-radius:16px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);overflow:hidden}
+.hv-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.hv-main{width:158px;height:158px;right:28px;top:32px;transform:rotate(3deg);z-index:2}
+.hv-badge{position:absolute;left:10px;top:10px;background:var(--gold-light);color:var(--brown);font-size:8px;font-weight:800;padding:4px 7px;border-radius:999px;letter-spacing:.4px;text-transform:uppercase}
+.hv-side{width:98px;height:98px;opacity:.96}
+.hv-left{left:0;top:104px;transform:rotate(-7deg);z-index:1}
+.hv-right{right:0;bottom:12px;width:92px;height:92px;transform:rotate(7deg);z-index:3}
 section{padding:22px 0 8px}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:720px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
@@ -173,8 +173,8 @@ a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-ra
 				<span>Mát gan</span>
 			</div>
 			<div class="steps">
-				<div class="step"><span class="num">1</span> Kéo xuống cuối trang <span class="arr">&#8595;</span></div>
-				<div class="step"><span class="num">2</span> Bấm nút vàng <strong>KẾT NỐI WIFI</strong></div>
+				<div class="step"><span class="num">1</span> Kéo xuống trang <span class="arr">&#8595;</span></div>
+				<div class="step"><span class="num">2</span> Bấm <strong>KẾT NỐI WIFI</strong></div>
 			</div>
 		</div>
 		<div class="hero-visual" aria-hidden="true">
