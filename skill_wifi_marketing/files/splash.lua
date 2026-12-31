@@ -79,6 +79,7 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .brand strong{display:block;font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:17px;color:var(--brown);line-height:1.2}
 .brand small{display:block;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-top:2px}
 .wifibadge{margin-left:auto;background:#2d1a0d;color:#ffe3a3;border:1px solid rgba(255,214,107,.35);font-size:10px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:420px){.hrow{gap:8px}.logo{width:40px;height:40px}.brand strong{font-size:15px}.brand small{font-size:8px;letter-spacing:1px}.wifibadge{font-size:8px;padding:5px 7px}}
 .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2c1608 0%,#6b2412 55%,#a51c1c 120%);color:#fff;padding:28px 0 30px}
 .hero:before{content:'';position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,107,.3),transparent 70%)}
 .hero:after{content:'';position:absolute;left:-80px;bottom:-120px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(200,30,30,.4),transparent 70%)}
@@ -153,7 +154,7 @@ a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-ra
 			<strong>Trà Hoa Sâm Võ Dũng</strong>
 			<small>OCOP Trà Ôn &middot; Vườn Hoa Sâm</small>
 		</div>
-		<span class="wifibadge">WiFi: OCOP TRÀ ÔN FREE</span>
+		<span class="wifibadge">WiFi: OCOP TRÀ ÔN - WIFI FREE</span>
 	</div>
 </header>
 
@@ -201,7 +202,7 @@ a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-ra
 <div class="cta-wrap">
 	<div class="cta" id="ketnoi">
 		<h2>Bấm nút bên dưới để kết nối WiFi</h2>
-		<p>WiFi miễn phí OCOP TRÀ ÔN FREE &mdash; bấm xong là dùng Internet được ngay</p>
+		<p>WiFi miễn phí OCOP TRÀ ÔN - WIFI FREE &mdash; bấm xong là dùng Internet được ngay</p>
 		<a class="btn-main" href="/cgi-bin/auth?mac=]] .. mac .. [[">KẾT NỐI WIFI &rarr;</a>
 		<div class="hint">]] .. hint .. [[</div>
 	</div>

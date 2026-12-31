@@ -28,7 +28,7 @@ Client HTTP :80 (bất kỳ domain)
 |---|---|
 | Router | TP-Link TL-WR841N v11 · QCA9533 · 32MB RAM · flash 4MB |
 | OS | OpenWrt 18.06.2 r7676 (ar71xx/tiny) |
-| SSID | `OCOP TRÀ ÔN FREE` (mở, không mật khẩu) |
+| SSID | `OCOP TRÀ ÔN - WIFI FREE` (mở, không mật khẩu) |
 | LAN | `192.168.2.1/24`, DHCP 100–150 |
 | WAN | `eth1`, `proto dhcp`, `peerdns 1`, `defaultroute 1` |
 | Portal port | `2050` (uhttpd instance `portal`, home `/www/portal`) |
@@ -62,7 +62,7 @@ cat /tmp/dhcp.leases; cat /proc/net/arp; df -h /overlay; logread | tail -30
 ### 2. Đổi SSID tiếng Việt (an toàn mọi encoding)
 BusyBox trên router không có `base64`, dùng octal UTF-8:
 ```powershell
-$oct = ([Text.Encoding]::UTF8.GetBytes('OCOP TRÀ ÔN FREE') | % { '\{0}' -f ([Convert]::ToString($_,8)) }) -join ''
+$oct = ([Text.Encoding]::UTF8.GetBytes('OCOP TRÀ ÔN - WIFI FREE') | % { '\{0}' -f ([Convert]::ToString($_,8)) }) -join ''
 # trên router:
 # uci set wireless.default_radio0.ssid="$(printf '\117\103\...')"; uci commit wireless; wifi up
 ```

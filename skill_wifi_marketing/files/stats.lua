@@ -67,7 +67,7 @@ io.write([[
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="30">
-<title>Thống kê kết nối WiFi - OCOP TRÀ ÔN FREE</title>
+<title>Thống kê kết nối WiFi - OCOP TRÀ ÔN - WIFI FREE</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#fffbf2;color:#1f2937;margin:0;padding:20px 14px}
@@ -91,7 +91,7 @@ a{color:#c81e1e;font-weight:700;text-decoration:none;font-size:13px}
 </head>
 <body>
 <div class="wrap">
-<h1>Thống kê WiFi OCOP TRÀ ÔN FREE</h1>
+<h1>Thống kê WiFi OCOP TRÀ ÔN - WIFI FREE</h1>
 <div class="sub">Cập nhật: ]] .. os.date("%H:%M:%S - %d/%m/%Y") .. [[ &middot; Tự làm mới sau 30 giây</div>
 <div class="cards">
 	<div class="card"><div class="n">]] .. unique .. [[</div><div class="l">Thiết bị khác nhau đã kết nối (tất cả)</div></div>

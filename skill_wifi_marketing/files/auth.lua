@@ -121,7 +121,7 @@ if is_mobile then
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Đã kết nối WiFi - OCOP TRÀ ÔN FREE</title>
+<title>Đã kết nối WiFi - OCOP TRÀ ÔN - WIFI FREE</title>
 <style>
 body{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#fffbf2;color:#1f2937;text-align:center;padding:48px 20px;margin:0}
 .ok{width:72px;height:72px;line-height:72px;border-radius:50%;background:#c81e1e;color:#fff;font-size:40px;margin:0 auto 18px}
@@ -136,7 +136,7 @@ small{display:block;margin-top:14px;color:#9ca3af;font-size:12px}
 <h1>Kết nối WiFi thành công</h1>
 <p>Bạn có thể đóng cửa sổ này và sử dụng Internet.</p>
 <a class="btn" href="]] .. TARGET .. [[">Truy cập vuonsamvodung.com</a>
-<small>OCOP TRÀ ÔN FREE &middot; Trà Hoa Sâm Võ Dũng</small>
+<small>OCOP TRÀ ÔN - WIFI FREE &middot; Trà Hoa Sâm Võ Dũng</small>
 </body>
 </html>
 ]])
