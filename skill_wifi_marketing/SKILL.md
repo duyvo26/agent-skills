@@ -133,6 +133,7 @@ echo "* * * * * /etc/init.d/wifiportal expire >/dev/null 2>&1" > /etc/crontabs/r
 1. Tải HTML trang đích (nếu DNS trả IPv6 treo, ép IPv4: `curl --resolve domain:443:<IPv4>`).
 2. Lấy: `title`, màu primary (`css/app.css`), font, URL logo, danh sách sản phẩm nổi bật (tên / giá / ảnh).
 3. **Nén ảnh prod down ~160×160 JPEG q≈55** (~5KB/ảnh) lưu local `/www/portal/img/p1.jpg…` để hiện tức thì kể cả khi WAN chưa có mạng (logo ~150×150 WebP ~3.6KB); giữ tổng ảnh ≤20KB vì overlay 4MB rất chật.
+3. **Đọc firmware / chỉnh file `.bin`** → load `skill: openwrt-firmware-edit` (tách kernel+rootfs, sửa uci-defaults/wireless/shadow, repack squashfs, cập nhật header, flash `mtd`).
 4. Sửa bảng `products` trong `splash.lua`; sửa `TARGET` trong `auth.lua` thành URL đích.
 5. Nút **KẾT NỐI WIFI** đặt **cuối trang** (sau sản phẩm); chỉ dùng **thanh nổi cố định** “⬇ Kéo xuống để kết nối WiFi” (chạm vào để tự cuộn tới nút, tự ẩn khi nút vào tầm nhìn) cho người ít rành công nghệ — không lặp lại hướng dẫn 2 bước ở hero.
 

@@ -1,0 +1,15 @@
+#!/bin/sh
+uci -q set network.lan.ipaddr='192.168.2.1'
+uci -q set network.lan.netmask='255.255.255.0'
+uci -q delete network.lan.ip6assign
+uci -q set dhcp.lan.start='100'
+uci -q set dhcp.lan.limit='150'
+uci -q set dhcp.lan.leasetime='12h'
+uci -q set dhcp.lan.dhcpv6='disabled'
+uci -q set dhcp.lan.ra='disabled'
+uci -q delete dhcp.lan.ra_management
+uci -q delete network.wan6
+uci -q delete network.globals
+uci -q commit network
+uci -q commit dhcp
+exit 0
