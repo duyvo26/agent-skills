@@ -143,9 +143,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 		<div class="shead">
 			<div>
 				<h2>Sản phẩm nổi bật</h2>
-				<p>Những sản phẩm sâm Ngọc Linh và thảo dược được chọn lọc, gìn giữ trọn vẹn giá trị tự nhiên.</p>
 			</div>
-			<a href="https://vuonsamvodung.com/shop" target="_blank" rel="noopener">Xem tất cả &rarr;</a>
 		</div>
 		<div class="grid">
 ]] .. cards .. [[
