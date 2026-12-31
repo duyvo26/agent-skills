@@ -1,6 +1,6 @@
 ---
 name: wifi-marketing
-description: Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) KHÔNG cần cài gói thêm. Bao gồm: đổi SSID tiếng Việt, sửa WAN, dựng splash đồng bộ website (logo/ảnh/sản phẩm nổi bật), nút kết nối ở cuối trang, sau khi bấm tự mở URL đích, tương thích cả iPhone lẫn Android, tự khôi phục sau reboot/firewall restart. Dùng khi người dùng yêu cầu cài/triển khai lại WiFi marketing cho router OpenWrt.
+description: Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) KHÔNG cần cài gói thêm. Bao gồm: đổi SSID tiếng Việt, sửa WAN, dựng splash đồng bộ website (logo/ảnh/sản phẩm nổi bật), nút kết nối ở cuối trang, sau khi bấm tự mở URL đích, tương thích cả iPhone lẫn Android, giới hạn phiên 60 phút tự ngắt mạng khi hết hạn, tự khôi phục sau reboot/firewall restart. Dùng khi người dùng yêu cầu cài/triển khai lại WiFi marketing cho router OpenWrt.
 ---
 
 # WiFi Marketing trên OpenWrt (không cài gói bổ sung)
@@ -33,6 +33,7 @@ Client HTTP :80 (bất kỳ domain)
 | WAN | `eth1`, `proto dhcp`, `peerdns 1`, `defaultroute 1` |
 | Portal port | `2050` (uhttpd instance `portal`, home `/www/portal`) |
 | URL sau kết nối | `https://vuonsamvodung.com/` |
+| Thời hạn phiên | `3600` giây (60 phút) — hết hạn tự cắt Internet của MAC đó, bắt xem lại splash |
 | Admin MAC whitelist | `00:e0:0d:02:58:fe` (luôn vào được LuCI/SSH) |
 | Thương hiệu | Trà Hoa Sâm Võ Dũng · OCOP Trà Ôn · `#C81E1E` · Be Vietnam Pro/Lora · hotline `0907 73 73 09` |
 
@@ -108,6 +109,18 @@ Upload:
 
 Chạy: `/etc/init.d/wifiportal start`
 
+### 4b. Giới hạn phiên 60 phút (tự ngắt mạng)
+- `auth.lua` ghi `MAC <epoch>` vào `/tmp/portal_auth.txt` mỗi lần bấm nút (bấm lại = reset 60 phút).
+- Hàm `expire` trong `/etc/init.d/wifiportal` kiểm tra mỗi phút qua cron: quá `SESSION_SECONDS=3600` → xoá `ACCEPT` khỏi nat `PORTAL`, thêm `DROP` ở `filter FORWARD` cho MAC đó (ghi vào `/tmp/portal_block.txt`), nên máy đó mất Internet hoàn toàn; HTTP vẫn bị chuyển về splash để bấm xác thực lại.
+- Cài cron trên router (BusyBox crond):
+```sh
+mkdir -p /etc/crontabs
+echo "* * * * * /etc/init.d/wifiportal expire >/dev/null 2>&1" > /etc/crontabs/root
+/etc/init.d/cron enable; /etc/init.d/cron restart
+```
+- Đổi thời hạn: sửa `SESSION_SECONDS` trong `/etc/init.d/wifiportal` (vd. `1800` = 30 phút).
+- Khi MAC bấm xác thực lại, `auth.lua` tự xoá `DROP` + xoá khỏi `portal_block.txt` và reset mốc thời gian.
+
 ### 5. Đồng bộ giao diện với website đích
 1. Tải HTML trang đích (nếu DNS trả IPv6 treo, ép IPv4: `curl --resolve domain:443:<IPv4>`).
 2. Lấy: `title`, màu primary (`css/app.css`), font, URL logo, danh sách sản phẩm nổi bật (tên / giá / ảnh).
@@ -138,11 +151,11 @@ cat /tmp/portal_auth.txt
 ## Bảng file trong skill
 | File | Đích trên router | Vai trò |
 |---|---|---|
-| `wifiportal.init` | `/etc/init.d/wifiportal` | setup_rules, dns_mode, start/stop, EXTRA_COMMANDS |
+| `wifiportal.init` | `/etc/init.d/wifiportal` | setup_rules, dns_mode, expire (cắt phiên >60 phút), start/stop, EXTRA_COMMANDS |
 | `99-wifiportal.hotplug` | `/etc/hotplug.d/iface/99-wifiportal` | cập nhật DNS khi wan up/down |
 | `firewall.user` | `/etc/firewall.user` | dựng lại chain PORTAL sau firewall restart |
 | `splash.lua` | `/www/portal/cgi-bin/splash` | trang splash (logo, hero, 3 sản phẩm, nút cuối) |
-| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + 302 sang URL đích |
+| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + ghi mốc thời gian + xoá block hết hạn + 302 sang URL đích |
 | `redirect.cgi` | `/www/portal/cgi-bin/redirect` | 302 cho `generate_204` (Android) |
 | `index.html` | `/www/portal/index.html` | meta refresh → `/cgi-bin/splash` |
 | `img/logo.webp`, `img/p1..p3.jpg` | `/www/portal/img/` | logo + ảnh sản phẩm nén local |
@@ -151,4 +164,5 @@ cat /tmp/portal_auth.txt
 - Flash 4MB → tổng addition ~50–60KB; luôn giữ ≥30KB trống cho JFFS2 GC.
 - OpenWrt 18.06 / ar71xx đã EOL; nếu cần `opennds`/nhiều tính năng hơn (voucher, thời hạn, băng thông) → dùng router flash ≥8–16MB chạy OpenWrt 21.02+/23.05.
 - Portal xác thực theo MAC → danh sách `/tmp/portal_auth.txt` mất khi reboot (user bấm lại nút 1 lần); cấu hình không mất.
+- Giới hạn 60 phút tính từ lúc bấm nút; cron chạy mỗi phút nên có thể trễ tối đa ~60 giây. Hết hạn: thêm `DROP` ở FORWARD cho MAC (cắt Internet), vẫn redirect HTTP về splash để xác thực lại; `/tmp/portal_block.txt` mất khi reboot/firewall flush nhưng `setup_rules` tự dựng lại theo file.
 - Không nên dùng popup `window.open` sau kết nối (trình duyệt chặn) → luôn dùng **HTTP 302 chuyển trang**.
