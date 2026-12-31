@@ -26,20 +26,30 @@ local hint = is_mobile
 	or "Sau khi bấm Kết nối, trang chủ vuonsamvodung.com sẽ tự động mở."
 
 local products = {
-	{ "Trà gừng đen (ngải tím) Võ Dũng (1,7g x 15 túi)", "60,000đ", "/img/p1.jpg" },
-	{ "Trà hoa nhân sâm Võ Dũng hộp nhỏ (1,7g x 15 túi)", "70,000đ", "/img/p2.jpg" },
-	{ "Trà CÂY THUỐC DÒI TÍM Túi lọc - Hộp 15 gói", "40,000đ", "/img/p3.jpg" },
+	{ "Trà Gừng Đen Vườn Hoa Sâm Võ Dũng", "Đặc sản Vĩnh Long · Hộp 15 túi lọc", "60,000đ", "/img/p1.jpg",
+		{ "Mỡ máu", "Dạ dày / trào ngược", "Xương khớp", "Cục máu đông" } },
+	{ "Trà Hoa Nhân Sâm Bố Chính - Võ Dũng", "Hộp 15 túi lọc · 1,7g/túi · OCOP 3 sao", "70,000đ", "/img/p2.jpg",
+		{ "Mất ngủ / dễ ngủ", "Huyết áp", "Tiểu đường", "Kinh nguyệt", "Dẻo dai" } },
+	{ "Trà Cây Thuốc Dòi Tím", "Túi lọc · Hộp 15 gói", "40,000đ", "/img/p3.jpg",
+		{ "Ho lâu năm", "Ho lao", "Viêm họng", "Mát gan", "Thông tiếu", "Thông sữa" } },
 }
 
 local cards = ""
 for _, p in ipairs(products) do
+	local chips = ""
+	for _, s in ipairs(p[5]) do
+		chips = chips .. '<span class="chip">' .. s .. '</span>'
+	end
 	cards = cards ..
 		'<article class="card">' ..
-			'<div class="thumb"><img src="' .. p[3] .. '" alt="' .. p[1] .. '"></div>' ..
+			'<div class="thumb"><img src="' .. p[4] .. '" alt="' .. p[1] .. '"></div>' ..
 			'<div class="info">' ..
 				'<span class="tag">Sản phẩm OCOP</span>' ..
 				'<div class="pname">' .. p[1] .. '</div>' ..
-				'<div class="price">' .. p[2] .. '</div>' ..
+				'<div class="psub">' .. p[2] .. '</div>' ..
+				'<div class="suplabel">Hỗ trợ:</div>' ..
+				'<div class="chips">' .. chips .. '</div>' ..
+				'<div class="price">' .. p[3] .. '</div>' ..
 			'</div>' ..
 		'</article>'
 end
@@ -74,8 +84,12 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .hero:after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.28),transparent 70%)}
 html{scroll-behavior:smooth}
 .hero .kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(251,191,36,.5);padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-family:Lora,Georgia,serif;font-size:26px;line-height:1.3;max-width:640px;margin-bottom:10px}
-.hero p{font-size:14px;color:rgba(255,255,255,.88);max-width:620px;margin-bottom:16px}
+.hero h1{font-family:Lora,Georgia,serif;font-size:28px;line-height:1.28;max-width:680px;margin-bottom:10px}
+.hero h1 em{font-style:normal;color:var(--gold-light)}
+.hero p{font-size:14px;color:rgba(255,255,255,.88);max-width:640px;margin-bottom:14px}
+.benefits{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;position:relative;z-index:1}
+.benefits span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.13);border:1px solid rgba(251,191,36,.5);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px}
+.benefits span:before{content:'\2726';color:var(--gold-light);font-size:11px;line-height:1}
 .steps{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
 .step{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;color:#fff}
 .step .num{width:24px;height:24px;border-radius:50%;background:#fbbf24;color:#3f2410;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
@@ -104,8 +118,15 @@ section{padding:28px 0 10px}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .info{padding:12px;display:flex;flex-direction:column;flex:1}
 .tag{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a06a34}
-.pname{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:5px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pname{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:5px 0 2px}
+.psub{font-size:10px;color:var(--muted);margin:0 0 6px;line-height:1.3}
+.suplabel{font-size:10px;font-weight:700;color:#3f2410;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.chip{background:#fff1f1;border:1px solid #fecaca;color:#991b1b;font-size:10px;font-weight:700;line-height:1.2;padding:3px 6px;border-radius:999px}
 .price{font-size:15px;font-weight:800;color:var(--red);margin-top:auto}
+.note-support{font-size:10px;color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.4}
+.promo{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff7e6;border:1.5px dashed #f59e0b;border-radius:14px;padding:12px 14px;margin:14px 0 0;color:#7c2d12;font-size:15px;font-weight:800;text-align:center}
+.promo .gift{font-size:20px;line-height:1}
 footer{margin-top:26px;background:#3f2410;color:#fff;padding:22px 0;font-size:12px}
 .frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
 footer b{color:var(--gold-light)}
@@ -127,8 +148,17 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <div class="hero">
 	<div class="wrap">
 		<span class="kicker">WiFi miễn phí &middot; Trà Ôn</span>
-		<h1>Tinh hoa thảo dược Việt cho sức khỏe mỗi ngày</h1>
-		<p>Khám phá trà hoa nhân sâm, trà gừng đen và các sản phẩm OCOP Trà Ôn từ Vườn Hoa Sâm Võ Dũng.</p>
+		<h1>Thảo dược Việt <em>nâng đỡ sức khỏe</em> mỗi ngày</h1>
+		<p>Trà Hoa Nhân Sâm Bố Chính, Trà Gừng Đen &amp; Trà Cây Thuốc Dòi Tím &mdash; OCOP 3 sao Trà Ôn, Vườn Hoa Sâm Võ Dũng.</p>
+		<div class="benefits">
+			<span>Hỗ trợ mất ngủ</span>
+			<span>Dạ dày / trào ngược</span>
+			<span>Huyết áp</span>
+			<span>Xương khớp</span>
+			<span>Mỡ máu</span>
+			<span>Ho / viêm họng</span>
+			<span>Mát gan</span>
+		</div>
 		<div class="steps">
 			<div class="step"><span class="num">1</span> Kéo xuống cuối trang <span class="arr">&#8595;</span></div>
 			<div class="step"><span class="num">2</span> Bấm nút vàng <strong>KẾT NỐI WIFI</strong></div>
@@ -140,14 +170,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 <section>
 	<div class="wrap">
-		<div class="shead">
-			<div>
-				<h2>Sản phẩm nổi bật</h2>
-			</div>
-		</div>
 		<div class="grid">
 ]] .. cards .. [[
 		</div>
+		<div class="promo"><span class="gift">&#127873;</span> Khuyến mãi: Mua nhiều được tặng quà!</div>
+		<p class="note-support">Thông tin công dụng mang tính tham khảo từ sản phẩm; đây là thảo dược hỗ trợ, không thay thế thuốc chữa bệnh.</p>
 	</div>
 </section>
 
