@@ -1,0 +1,154 @@
+---
+name: wifi-marketing
+description: Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) KHÔNG cần cài gói thêm. Bao gồm: đổi SSID tiếng Việt, sửa WAN, dựng splash đồng bộ website (logo/ảnh/sản phẩm nổi bật), nút kết nối ở cuối trang, sau khi bấm tự mở URL đích, tương thích cả iPhone lẫn Android, tự khôi phục sau reboot/firewall restart. Dùng khi người dùng yêu cầu cài/triển khai lại WiFi marketing cho router OpenWrt.
+---
+
+# WiFi Marketing trên OpenWrt (không cài gói bổ sung)
+
+## Khi nào dùng skill này
+- Router chạy OpenWrt cũ, flash nhỏ (4MB / overlay vài chục KB), **không vừa** `nodogsplash` (~100KB + deps), `coova-chilli` (237KB) hay `opennds` (cần 21.02+).
+- Cần luồng: vào WiFi miễn phí → hiện trang quảng cáo (có ảnh + sản phẩm) → bấm **KẾT NỐI WIFI** → cho ra Internet + **tự mở** một URL quảng cáo (ví dụ `https://vuonsamvodung.com/`).
+
+## Nguyên lý (đã chạy thực tế)
+```
+Client HTTP :80 (bất kỳ domain)
+   └─ iptables nat PREROUTING → chain PORTAL
+        ├─ MAC đã xác thực / MAC admin → ACCEPT (ra Internet)
+        └─ chưa xác thực → REDIRECT :2050
+              └─ uhttpd portal (/www/portal) + Lua CGI
+                   ├─ /cgi-bin/splash  : HTML splash (đọc MAC từ /proc/net/arp)
+                   ├─ /cgi-bin/auth    : thêm rule ACCEPT cho MAC + 302 → URL đích
+                   └─ /cgi-bin/redirect: 302 → splash (cho Android generate_204)
+```
+- Chạy bằng `uhttpd + lua + iptables + dnsmasq` **có sẵn** → chỉ tốn ~45–55 KB overlay.
+- Xác thực theo **MAC** (lấy từ `/proc/net/arp` theo `REMOTE_ADDR`), không sợ client đổi IP DHCP.
+
+## Cấu hình mẫu đã triển khai
+| Hạng mục | Giá trị |
+|---|---|
+| Router | TP-Link TL-WR841N v11 · QCA9533 · 32MB RAM · flash 4MB |
+| OS | OpenWrt 18.06.2 r7676 (ar71xx/tiny) |
+| SSID | `OCOP TRÀ ÔN FREE` (mở, không mật khẩu) |
+| LAN | `192.168.2.1/24`, DHCP 100–150 |
+| WAN | `eth1`, `proto dhcp`, `peerdns 1`, `defaultroute 1` |
+| Portal port | `2050` (uhttpd instance `portal`, home `/www/portal`) |
+| URL sau kết nối | `https://vuonsamvodung.com/` |
+| Admin MAC whitelist | `00:e0:0d:02:58:fe` (luôn vào được LuCI/SSH) |
+| Thương hiệu | Trà Hoa Sâm Võ Dũng · OCOP Trà Ôn · `#C81E1E` · Be Vietnam Pro/Lora · hotline `0907 73 73 09` |
+
+## Quy trình triển khai
+
+### 0. Kết nối SSH từ Windows (không có sshpass)
+```powershell
+$dest='C:\Temp\Posh-SSH'; New-Item -ItemType Directory -Force $dest | Out-Null
+Invoke-WebRequest 'https://www.powershellgallery.com/api/v2/package/Posh-SSH' -OutFile "$dest\p.zip"
+Expand-Archive "$dest\p.zip" "$dest\module" -Force
+Import-Module "$dest\module\Posh-SSH.psd1" -Force
+$cred = New-Object System.Management.Automation.PSCredential('root', (ConvertTo-SecureString 'root' -AsPlainText -Force))
+$s = New-SSHSession -ComputerName '192.168.2.1' -Credential $cred -AcceptKey
+Invoke-SSHCommand -SessionId $s.SessionId -Command 'uname -a; df -h /overlay; ifconfig eth1 | head -4'
+```
+> `Set-SCPItem` dùng để upload file (giữ nguyên UTF-8); output SSH có thể bị console bỏ dấu tiếng Việt nhưng **byte trên router vẫn đúng** — kiểm tra bằng `wc -c`.
+
+### 1. Chẩn đoán trước khi làm
+```sh
+cat /etc/config/network; ip addr; ip route; cat /etc/resolv.conf
+cat /tmp/dhcp.leases; cat /proc/net/arp; df -h /overlay; logread | tail -30
+```
+- `eth1: NO-CARRIER` → dây chưa cắm đúng **cổng WAN (xanh / Internet)**; chưa có default route & DNS thì điện thoại **không dò được captive portal**.
+- Overlay < 100KB → **không** cài `nodogsplash` / `coova-chilli`, dùng portal nhẹ này.
+
+### 2. Đổi SSID tiếng Việt (an toàn mọi encoding)
+BusyBox trên router không có `base64`, dùng octal UTF-8:
+```powershell
+$oct = ([Text.Encoding]::UTF8.GetBytes('OCOP TRÀ ÔN FREE') | % { '\{0}' -f ([Convert]::ToString($_,8)) }) -join ''
+# trên router:
+# uci set wireless.default_radio0.ssid="$(printf '\117\103\...')"; uci commit wireless; wifi up
+```
+Kiểm tra: `grep ssid /etc/config/wireless | wc -c` (phải bằng số byte UTF-8 + phần cố định), `wifi status`.
+
+### 3. Sửa WAN
+```sh
+uci set network.wan.proto='dhcp'
+uci set network.wan.peerdns='1'
+uci set network.wan.defaultroute='1'
+uci commit network; ifup wan
+```
+Nếu modem cần **PPPoE**: đổi `proto='pppoe'`, thêm `username`, `password`. Nếu modem phát cùng dải `192.168.2.x` → đổi LAN router sang `192.168.10.1` để tránh trùng.
+
+### 4. Cài portal (copy `files/` lên router)
+```powershell
+# uhttpd instance
+uci set uhttpd.portal='uhttpd'
+uci set uhttpd.portal.listen_http='0.0.0.0:2050'
+uci set uhttpd.portal.home='/www/portal'
+uci set uhttpd.portal.cgi_prefix='/cgi-bin'
+uci set uhttpd.portal.index_file='index.html'
+uci set uhttpd.portal.rfc1918_filter='0'
+uci set uhttpd.portal.redirect_https='0'
+uci set uhttpd.portal.max_requests='5'
+uci set uhttpd.portal.max_connections='50'
+uci set uhttpd.portal.script_timeout='20'
+uci set uhttpd.portal.network_timeout='15'
+uci set uhttpd.portal.http_keepalive='0'
+uci set uhttpd.portal.error_page='/cgi-bin/splash'
+uci add_list uhttpd.portal.alias='/generate_204=/cgi-bin/redirect'
+uci add_list uhttpd.portal.alias='/gen_204=/cgi-bin/redirect'
+uci commit uhttpd
+```
+Upload:
+- `files/wifiportal.init` → `/etc/init.d/wifiportal` (`chmod 755`), symlink `/etc/rc.d/S99wifiportal`
+- `files/99-wifiportal.hotplug` → `/etc/hotplug.d/iface/99-wifiportal` (`chmod 755`)
+- `files/firewall.user` → `/etc/firewall.user`
+- `files/splash.lua` → `/www/portal/cgi-bin/splash` (`chmod 755`)
+- `files/auth.lua` → `/www/portal/cgi-bin/auth` (`chmod 755`)
+- `files/redirect.cgi` → `/www/portal/cgi-bin/redirect` (`chmod 755`)
+- `files/index.html` → `/www/portal/index.html`
+- `files/img/*` → `/www/portal/img/` (logo + ảnh sản phẩm nén ~10KB/ảnh)
+
+Chạy: `/etc/init.d/wifiportal start`
+
+### 5. Đồng bộ giao diện với website đích
+1. Tải HTML trang đích (nếu DNS trả IPv6 treo, ép IPv4: `curl --resolve domain:443:<IPv4>`).
+2. Lấy: `title`, màu primary (`css/app.css`), font, URL logo, danh sách sản phẩm nổi bật (tên / giá / ảnh).
+3. **Nén ảnh prod down ~220×220 JPEG q≈62** (~8–12KB/ảnh) lưu local `/www/portal/img/p1.jpg…` để hiện tức thì kể cả khi WAN chưa có mạng. Trên Windows không có WebP decoder trong System.Drawing → dùng in-app browser: mở HTML local chứa `<img src="srcN.webp">`, `screenshot(fullPage, format:'jpeg')` rồi crop bằng System.Drawing.
+4. Sửa bảng `products` trong `splash.lua`; sửa `TARGET` trong `auth.lua` thành URL đích.
+5. Nút **KẾT NỐI WIFI** đặt **cuối trang** (sau sản phẩm), đầu trang chỉ có dòng hướng dẫn `↓ Kéo xuống dưới để bấm KẾT NỐI WIFI`.
+
+### 6. Tương thích iOS vs Android (quan trọng)
+- **iOS**: dò `captive.apple.com/hotspot-detect.html`, kỳ vọng chữ `Success`; nhận splash 200 HTML → **tự bật CNA**.
+- **Android**: dò `connectivitycheck.gstatic.com/generate_204`, kỳ vọng **204** hoặc **302 redirect**. Vì vậy `redirect.cgi` + alias trả **302 → `/cgi-bin/splash`** là bắt buộc để Android tự mở trình duyệt portal (nếu chỉ trả 200 HTML thì đa số Android chỉ hiện thông báo "Đăng nhập vào mạng Wi-Fi").
+- Khi **WAN chưa có mạng**: `dns_mode()` trỏ các domain dò (Google/Apple/MS/Firefox) về `192.168.2.1` để thiết bị vẫn thấy cổng đăng nhập; khi WAN lên (`hotplug iface`) tự bỏ override.
+- Android có **4G/SIM** đang bật hoặc **Private DNS (DoH)** → dò qua mạng di động / cache cũ → không hiện portal: hướng dẫn tắt 4G, đặt Private DNS = Tự động, tắt/bật lại WiFi.
+
+### 7. Kiểm thử end-to-end
+```powershell
+# Giả lập client chưa xác thực (tạm bỏ rule admin MAC)
+# Truy cập http://connectivitycheck.gstatic.com/generate_204 → phải nhận 302 hoặc splash HTML
+# Gọi /cgi-bin/auth → phải nhận 302 Location: <URL đích> và MAC xuất hiện trong iptables PORTAL
+```
+Trên router:
+```sh
+iptables -t nat -L PORTAL -v -n
+cat /tmp/portal_auth.txt
+/etc/init.d/firewall restart   # chain PORTAL phải tự dựng lại, không lỗi
+/etc/init.d/wifiportal restart # kiểm tra Sau restart vẫn chạy
+```
+
+## Bảng file trong skill
+| File | Đích trên router | Vai trò |
+|---|---|---|
+| `wifiportal.init` | `/etc/init.d/wifiportal` | setup_rules, dns_mode, start/stop, EXTRA_COMMANDS |
+| `99-wifiportal.hotplug` | `/etc/hotplug.d/iface/99-wifiportal` | cập nhật DNS khi wan up/down |
+| `firewall.user` | `/etc/firewall.user` | dựng lại chain PORTAL sau firewall restart |
+| `splash.lua` | `/www/portal/cgi-bin/splash` | trang splash (logo, hero, 3 sản phẩm, nút cuối) |
+| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + 302 sang URL đích |
+| `redirect.cgi` | `/www/portal/cgi-bin/redirect` | 302 cho `generate_204` (Android) |
+| `index.html` | `/www/portal/index.html` | meta refresh → `/cgi-bin/splash` |
+| `img/logo.webp`, `img/p1..p3.jpg` | `/www/portal/img/` | logo + ảnh sản phẩm nén local |
+
+## Lưu ý / giới hạn
+- Flash 4MB → tổng addition ~50–60KB; luôn giữ ≥30KB trống cho JFFS2 GC.
+- OpenWrt 18.06 / ar71xx đã EOL; nếu cần `opennds`/nhiều tính năng hơn (voucher, thời hạn, băng thông) → dùng router flash ≥8–16MB chạy OpenWrt 21.02+/23.05.
+- Portal xác thực theo MAC → danh sách `/tmp/portal_auth.txt` mất khi reboot (user bấm lại nút 1 lần); cấu hình không mất.
+- Không nên dùng popup `window.open` sau kết nối (trình duyệt chặn) → luôn dùng **HTTP 302 chuyển trang**.

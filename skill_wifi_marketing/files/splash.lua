@@ -1,0 +1,153 @@
+#!/usr/bin/lua
+
+local ip = os.getenv("REMOTE_ADDR") or ""
+local mac = ""
+local f = io.open("/proc/net/arp", "r")
+if f then
+	for line in f:lines() do
+		local a, b, c, d, e, iface = line:match("^(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s+(%S+)")
+		if a == ip and c ~= "0x0" then
+			mac = d:lower()
+			break
+		end
+	end
+	f:close()
+end
+local qmac = (os.getenv("QUERY_STRING") or ""):match("mac=([%x:]+)")
+if mac == "" and qmac then mac = qmac:lower() end
+if not mac:match("^%x%x:%x%x:%x%x:%x%x:%x%x:%x%x$") then mac = "" end
+
+local products = {
+	{ "Trà gừng đen (ngải tím) Võ Dũng (1,7g x 15 túi)", "60,000đ", "/img/p1.jpg" },
+	{ "Trà hoa nhân sâm Võ Dũng hộp nhỏ (1,7g x 15 túi)", "70,000đ", "/img/p2.jpg" },
+	{ "Trà CÂY THUỐC DÒI TÍM Túi lọc - Hộp 15 gói", "40,000đ", "/img/p3.jpg" },
+}
+
+local cards = ""
+for _, p in ipairs(products) do
+	cards = cards ..
+		'<article class="card">' ..
+			'<div class="thumb"><img src="' .. p[3] .. '" alt="' .. p[1] .. '"></div>' ..
+			'<div class="info">' ..
+				'<span class="tag">Sản phẩm OCOP</span>' ..
+				'<div class="pname">' .. p[1] .. '</div>' ..
+				'<div class="price">' .. p[2] .. '</div>' ..
+			'</div>' ..
+		'</article>'
+end
+
+io.write("Content-Type: text/html; charset=utf-8\r\n")
+io.write("Cache-Control: no-store, no-cache, must-revalidate\r\n")
+io.write("Pragma: no-cache\r\n\r\n")
+
+io.write([[
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết nối WiFi - Trà Hoa Sâm Võ Dũng | OCOP Trà Ôn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c81e1e;--red-dark:#991b1b;--gold-light:#fbbf24;--brown:#3f2410;--ink:#1f2937;--muted:#6b7280;--cream:#fffbf2;--line:#ece3d3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{width:46px;height:46px;object-fit:contain;border-radius:8px;background:#3f2410;flex:none}
+.brand strong{display:block;font-family:Lora,Georgia,serif;font-size:16px;color:var(--brown);line-height:1.2}
+.brand small{display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--red)}
+.wifibadge{margin-left:auto;background:#fff1f1;color:var(--red);border:1px solid #fecaca;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#3f2410 0%,#7c2d12 60%,#c81e1e 140%);color:#fff;padding:34px 0 38px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.28),transparent 70%)}
+.hero .kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(251,191,36,.5);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-family:Lora,Georgia,serif;font-size:26px;line-height:1.3;max-width:640px;margin-bottom:10px}
+.hero p{font-size:14px;color:rgba(255,255,255,.88);max-width:620px;margin-bottom:22px}
+.scroll-hint{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:600;padding:11px 16px;border-radius:999px;position:relative;z-index:1}
+.scroll-hint .down{display:inline-block;font-size:18px;line-height:1;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.cta{background:linear-gradient(135deg,#2c1608,#7f1d1d);color:#fff;text-align:center;padding:30px 16px 36px;margin-top:26px}
+.cta h2{font-family:Lora,Georgia,serif;font-size:20px;margin-bottom:6px}
+.cta p{font-size:13px;color:rgba(255,255,255,.85);margin-bottom:18px}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#3f2410;font-size:17px;font-weight:800;padding:15px 40px;border-radius:12px;box-shadow:0 10px 28px -10px rgba(251,191,36,.8);position:relative;z-index:1;transition:transform .1s}
+.btn-main:hover{background:linear-gradient(135deg,#fcd34d,#fbbf24)}
+.btn-main:active{transform:translateY(1px)}
+.hint{margin-top:14px;font-size:12px;color:rgba(255,255,255,.75)}
+section{padding:28px 0 10px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.shead h2{font-family:Lora,Georgia,serif;font-size:20px;color:var(--brown)}
+.shead p{font-size:12px;color:var(--muted);margin-top:3px}
+.shead a{font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(63,36,16,.04)}
+.thumb{aspect-ratio:1/1;background:linear-gradient(135deg,#f6ede0,#efe2cc);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.info{padding:12px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#a06a34}
+.pname{font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;margin:5px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{font-size:15px;font-weight:800;color:var(--red);margin-top:auto}
+footer{margin-top:26px;background:#3f2410;color:#fff;padding:22px 0;font-size:12px}
+.frow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+footer b{color:var(--gold-light)}
+footer a{text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+	<div class="wrap hrow">
+		<img class="logo" src="/img/logo.webp" alt="Trà Hoa Sâm Võ Dũng">
+		<div class="brand">
+			<strong>Trà Hoa Sâm Võ Dũng</strong>
+			<small>OCOP Trà Ôn &middot; Vườn Hoa Sâm</small>
+		</div>
+		<span class="wifibadge">WiFi: OCOP TRÀ ÔN FREE</span>
+	</div>
+</header>
+
+<div class="hero">
+	<div class="wrap">
+		<span class="kicker">WiFi miễn phí &middot; Trà Ôn</span>
+		<h1>Tinh hoa thảo dược Việt cho sức khỏe mỗi ngày</h1>
+		<p>Khám phá trà hoa nhân sâm, trà gừng đen và các sản phẩm OCOP Trà Ôn từ Vườn Hoa Sâm Võ Dũng. Nhấn kết nối để truy cập Internet.</p>
+		<div class="scroll-hint"><span class="down">&#8595;</span> Kéo xuống dưới để bấm <b>KẾT NỐI WIFI</b></div>
+	</div>
+</div>
+
+<section>
+	<div class="wrap">
+		<div class="shead">
+			<div>
+				<h2>Sản phẩm nổi bật</h2>
+				<p>Những sản phẩm sâm Ngọc Linh và thảo dược được chọn lọc, gìn giữ trọn vẹn giá trị tự nhiên.</p>
+			</div>
+			<a href="https://vuonsamvodung.com/shop" target="_blank" rel="noopener">Xem tất cả &rarr;</a>
+		</div>
+		<div class="grid">
+]] .. cards .. [[
+		</div>
+	</div>
+</section>
+
+<div class="cta">
+	<div class="wrap">
+		<h2>Sẵn sàng truy cập Internet?</h2>
+		<p>Nhấn nút bên dưới để kết nối WiFi miễn phí OCOP TRÀ ÔN FREE</p>
+		<a class="btn-main" href="/cgi-bin/auth?mac=]] .. mac .. [[">KẾT NỐI WIFI &rarr;</a>
+		<div class="hint">Sau khi bấm Kết nối, trang chủ vuonsamvodung.com sẽ tự động mở.</div>
+	</div>
+</div>
+
+<footer>
+	<div class="wrap frow">
+		<div>Cần tư vấn sản phẩm? Hotline <b>0907 73 73 09</b> &middot; Cửa hàng OCOP xã Trà Ôn</div>
+		<div><a href="https://vuonsamvodung.com/" target="_blank" rel="noopener">vuonsamvodung.com</a></div>
+	</div>
+</footer>
+</body>
+</html>
+]])

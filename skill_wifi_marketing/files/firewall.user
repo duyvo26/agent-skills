@@ -1,0 +1,2 @@
+# Re-apply WiFi marketing captive portal rules after firewall reload
+/etc/init.d/wifiportal setup_rules 2>/dev/null || true

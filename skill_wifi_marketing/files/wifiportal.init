@@ -1,0 +1,65 @@
+#!/bin/sh /etc/rc.common
+# Lightweight WiFi marketing captive portal for OpenWrt 18.06 (no extra packages)
+START=99
+EXTRA_COMMANDS="setup_rules dns_mode"
+EXTRA_HELP="	setup_rules	Re-apply portal iptables rules (used by firewall.user)
+	dns_mode	Toggle offline captive-portal DNS overrides"
+PORTAL_PORT=2050
+ADMIN_MAC="00:e0:0d:02:58:fe"
+DNS_DOMAINS="connectivitycheck.gstatic.com clients3.google.com captive.apple.com www.msftconnecttest.com www.msftncsi.com detectportal.firefox.com"
+
+setup_rules() {
+	while iptables -t nat -D PREROUTING -i br-lan -p tcp --dport 80 -j PORTAL 2>/dev/null; do :; done
+	iptables -t nat -N PORTAL 2>/dev/null || true
+	iptables -t nat -F PORTAL
+	iptables -t nat -I PREROUTING 1 -i br-lan -p tcp --dport 80 -j PORTAL
+
+	# Always allow admin PC (SSH / LuCI access)
+	iptables -t nat -A PORTAL -m mac --mac-source "$ADMIN_MAC" -j ACCEPT
+
+	# Restore clients that already accepted the splash
+	if [ -f /tmp/portal_auth.txt ]; then
+		while read -r m; do
+			[ -n "$m" ] && [ "$m" != "$ADMIN_MAC" ] && \
+				iptables -t nat -A PORTAL -m mac --mac-source "$m" -j ACCEPT
+		done < /tmp/portal_auth.txt
+	fi
+
+	# Redirect all other HTTP traffic on LAN to the local splash server
+	iptables -t nat -A PORTAL -p tcp --dport 80 -j REDIRECT --to-ports "$PORTAL_PORT"
+}
+
+# When WAN is down, point OS captive-portal probe domains at the router so
+# Android / iOS / Windows immediately detect the portal and pop the login page.
+# When WAN comes up, remove the overrides so normal DNS resumes.
+dns_mode() {
+	local d has_wan=0
+	ip route | grep -q '^default ' && has_wan=1
+	for d in $DNS_DOMAINS; do
+		uci -q del_list dhcp.@dnsmasq[0].address="/$d/192.168.2.1"
+		if [ "$has_wan" = 0 ]; then
+			uci -q add_list dhcp.@dnsmasq[0].address="/$d/192.168.2.1"
+		fi
+	done
+	uci -q commit dhcp
+	/etc/init.d/dnsmasq restart >/dev/null 2>&1
+}
+
+start() {
+	mkdir -p /www/portal/cgi-bin
+	setup_rules
+	dns_mode
+	/etc/init.d/uhttpd restart >/dev/null 2>&1
+}
+
+stop() {
+	iptables -t nat -D PREROUTING -i br-lan -p tcp --dport 80 -j PORTAL 2>/dev/null || true
+	iptables -t nat -F PORTAL 2>/dev/null || true
+	iptables -t nat -X PORTAL 2>/dev/null || true
+	/etc/init.d/uhttpd restart >/dev/null 2>&1
+}
+
+restart() {
+	stop
+	start
+}
