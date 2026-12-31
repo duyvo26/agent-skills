@@ -1,6 +1,6 @@
 ---
 name: wifi-marketing
-description: Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) KHÔNG cần cài gói thêm. Bao gồm: đổi SSID tiếng Việt, sửa WAN, dựng splash đồng bộ website (logo/ảnh/sản phẩm nổi bật), nút kết nối ở cuối trang, sau khi bấm tự mở URL đích, tương thích cả iPhone lẫn Android, giới hạn phiên 60 phút tự ngắt mạng khi hết hạn, tự khôi phục sau reboot/firewall restart. Dùng khi người dùng yêu cầu cài/triển khai lại WiFi marketing cho router OpenWrt.
+description: Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) KHÔNG cần cài gói thêm. Bao gồm: đổi SSID tiếng Việt, sửa WAN, dựng splash đồng bộ website (logo/ảnh/sản phẩm nổi bật), nút kết nối ở cuối trang, sau khi bấm tự mở URL đích, tương thích cả iPhone lẫn Android (điện thoại không auto-redirect), giới hạn phiên 60 phút tự ngắt mạng khi hết hạn, thống kê số thiết bị/lượt kết nối, tự khôi phục sau reboot/firewall restart. Dùng khi người dùng yêu cầu cài/triển khai lại WiFi marketing cho router OpenWrt.
 ---
 
 # WiFi Marketing trên OpenWrt (không cài gói bổ sung)
@@ -121,6 +121,14 @@ echo "* * * * * /etc/init.d/wifiportal expire >/dev/null 2>&1" > /etc/crontabs/r
 - Đổi thời hạn: sửa `SESSION_SECONDS` trong `/etc/init.d/wifiportal` (vd. `1800` = 30 phút).
 - Khi MAC bấm xác thực lại, `auth.lua` tự xoá `DROP` + xoá khỏi `portal_block.txt` và reset mốc thời gian.
 
+### 4c. Thống kê số người đã kết nối
+- `auth.lua` ghi bền vào flash (JFFS2) mỗi lần xác thực:
+  - `/etc/wifiportal_seen.txt` — danh sách MAC duy nhất đã từng kết nối (để đếm thiết bị khác nhau).
+  - `/etc/wifiportal_stats.txt` — `total=<tổng lượt>`, `day=<YYYY-MM-DD>`, `daycount=<lượt hôm nay>`.
+- Trang thống kê (chỉ xem trong LAN `192.168.2.x`): `http://192.168.2.1:2050/cgi-bin/stats`
+  - Hiển thị: thiết bị khác nhau đã kết nối (tất cả), lượt kết nối hôm nay, tổng lượt, số đang hoạt động + MAC + thời gian còn lại, số phiên đã hết hạn chờ xác thực lại; tự làm mới 30 giây.
+- Lưu ý flash: file ghi trực tiếp lên overlay mỗi lần khách bấm kết nối; theo dõi dung lượng trống (`df -h /overlay`) vì flash chỉ 4MB.
+
 ### 5. Đồng bộ giao diện với website đích
 1. Tải HTML trang đích (nếu DNS trả IPv6 treo, ép IPv4: `curl --resolve domain:443:<IPv4>`).
 2. Lấy: `title`, màu primary (`css/app.css`), font, URL logo, danh sách sản phẩm nổi bật (tên / giá / ảnh).
@@ -156,7 +164,8 @@ cat /tmp/portal_auth.txt
 | `99-wifiportal.hotplug` | `/etc/hotplug.d/iface/99-wifiportal` | cập nhật DNS khi wan up/down |
 | `firewall.user` | `/etc/firewall.user` | dựng lại chain PORTAL sau firewall restart |
 | `splash.lua` | `/www/portal/cgi-bin/splash` | trang splash (logo, hero, 3 sản phẩm, nút cuối) |
-| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + ghi mốc thời gian + xoá block hết hạn + 302 sang URL đích (máy tính) / trang 200 thành công (điện thoại) |
+| `auth.lua` | `/www/portal/cgi-bin/auth` | whitelist MAC + ghi mốc thời gian + xoá block hết hạn + ghi thống kê + 302 sang URL đích (máy tính) / trang 200 thành công (điện thoại) |
+| `stats.lua` | `/www/portal/cgi-bin/stats` | Trang thống kê số thiết bị/lượt kết nối (chỉ LAN), tự làm mới 30s |
 | `redirect.cgi` | `/www/portal/cgi-bin/redirect` | 302 cho `generate_204` (Android) |
 | `index.html` | `/www/portal/index.html` | meta refresh → `/cgi-bin/splash` |
 | `img/logo.webp`, `img/p1..p3.jpg` | `/www/portal/img/` | logo + ảnh sản phẩm nén local |

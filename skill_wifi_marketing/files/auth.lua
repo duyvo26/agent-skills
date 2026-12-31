@@ -71,6 +71,44 @@ if aw then
 	aw:close()
 end
 
+-- Persistent connection statistics (unique MACs + total/day auth counters)
+local function count_connect(m)
+	local seen_path = "/etc/wifiportal_seen.txt"
+	local seen = {}
+	local sf = io.open(seen_path, "r")
+	if sf then
+		for line in sf:lines() do
+			local mm = line:match("^%s*(%x%x:%x%x:%x%x:%x%x:%x%x:%x%x)")
+			if mm then seen[mm:lower()] = true end
+		end
+		sf:close()
+	end
+	if not seen[m] then
+		local sfw = io.open(seen_path, "a")
+		if sfw then sfw:write(m .. "\n"); sfw:close() end
+	end
+
+	local stats_path = "/etc/wifiportal_stats.txt"
+	local total, day, daycount = 0, "", 0
+	local rf = io.open(stats_path, "r")
+	if rf then
+		local content = rf:read("*a"); rf:close()
+		total = tonumber(content:match("total=(%d+)")) or 0
+		day = content:match("day=([^\n]+)") or ""
+		daycount = tonumber(content:match("daycount=(%d+)")) or 0
+	end
+	local today = os.date("%Y-%m-%d")
+	if day ~= today then day = today; daycount = 0 end
+	total = total + 1
+	daycount = daycount + 1
+	local wf = io.open(stats_path, "w")
+	if wf then
+		wf:write("total=" .. total .. "\nday=" .. day .. "\ndaycount=" .. daycount .. "\n")
+		wf:close()
+	end
+end
+if mac ~= ADMIN_MAC then count_connect(mac) end
+
 -- Phones: do NOT auto-redirect to target site (captive portal closes too fast)
 if is_mobile then
 	io.write("Content-Type: text/html; charset=utf-8\r\n")
