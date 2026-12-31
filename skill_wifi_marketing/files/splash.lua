@@ -89,13 +89,9 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .hero h1{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:clamp(26px,3.7vw,38px);line-height:1.18;letter-spacing:-.5px;margin-bottom:8px}
 .hero h1 em{font-style:italic;color:var(--gold-light)}
 .hero p{font-size:13px;color:rgba(255,255,255,.88);max-width:600px;margin-bottom:11px}
-.benefits{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px;position:relative;z-index:1}
+.benefits{display:flex;flex-wrap:wrap;gap:7px;margin:0;position:relative;z-index:1}
 .benefits span{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fff8e8,#ffe8a8);border:1.5px solid var(--gold-light);color:#6b1d0d;font-size:13px;font-weight:800;padding:7px 11px;border-radius:999px;box-shadow:0 10px 20px -14px rgba(0,0,0,.55)}
 .benefits span:before{content:'\2713';display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:800}
-.steps{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
-.step{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
-.step .num{width:21px;height:21px;border-radius:50%;background:var(--gold-light);color:var(--brown);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
-.step .arr{display:inline-block;font-size:17px;line-height:1;animation:bob 1.2s ease-in-out infinite}
 .hero-visual{position:relative;width:215px;height:235px}
 .hv-ring{position:absolute;right:2px;top:18px;width:194px;height:194px;border-radius:50%;border:1px solid rgba(255,214,107,.45);background:radial-gradient(circle,rgba(255,214,107,.22),transparent 68%)}
 .hv-card{position:absolute;background:#fff;padding:5px;border-radius:16px;box-shadow:0 24px 40px -18px rgba(0,0,0,.55);overflow:hidden}
@@ -172,10 +168,6 @@ a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-ra
 				<span>Mỡ máu</span>
 				<span>Ho / viêm họng</span>
 				<span>Mát gan</span>
-			</div>
-			<div class="steps">
-				<div class="step"><span class="num">1</span> Kéo xuống trang <span class="arr">&#8595;</span></div>
-				<div class="step"><span class="num">2</span> Bấm <strong>KẾT NỐI WIFI</strong></div>
 			</div>
 		</div>
 		<div class="hero-visual" aria-hidden="true">
