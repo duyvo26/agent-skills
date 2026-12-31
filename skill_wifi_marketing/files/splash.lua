@@ -88,9 +88,9 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .hero h1{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:clamp(26px,3.7vw,38px);line-height:1.18;letter-spacing:-.5px;margin-bottom:8px}
 .hero h1 em{font-style:italic;color:var(--gold-light)}
 .hero p{font-size:13px;color:rgba(255,255,255,.88);max-width:600px;margin-bottom:11px}
-.benefits{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px;position:relative;z-index:1}
-.benefits span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,214,107,.42);color:#fff;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px}
-.benefits span:before{content:'\2713';display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:rgba(255,214,107,.22);color:var(--gold-light);font-size:8px;font-weight:800}
+.benefits{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px;position:relative;z-index:1}
+.benefits span{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fff8e8,#ffe8a8);border:1.5px solid var(--gold-light);color:#6b1d0d;font-size:13px;font-weight:800;padding:7px 11px;border-radius:999px;box-shadow:0 10px 20px -14px rgba(0,0,0,.55)}
+.benefits span:before{content:'\2713';display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font-size:10px;font-weight:800}
 .steps{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
 .step{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
 .step .num{width:21px;height:21px;border-radius:50%;background:var(--gold-light);color:var(--brown);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:none}
@@ -116,9 +116,9 @@ section{padding:22px 0 8px}
 .tag{font-size:9px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#a06a34}
 .pname{font-family:Georgia,'Times New Roman','Noto Serif',serif;font-size:16px;font-weight:700;color:var(--brown);line-height:1.28;margin:5px 0 3px}
 .psub{font-size:11px;color:var(--muted);margin:0 0 7px;line-height:1.35}
-.suplabel{font-size:10px;font-weight:800;color:var(--brown);margin-bottom:4px;letter-spacing:.2px}
-.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
-.chip{background:#fff1f1;border:1px solid #fbd0d0;color:#991b1b;font-size:10px;font-weight:700;line-height:1.2;padding:3px 7px;border-radius:999px}
+.suplabel{font-size:11px;font-weight:800;color:#7f1d1d;margin-bottom:5px;letter-spacing:.2px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.chip{background:#ffe8e8;border:1.5px solid #f6b4b4;color:#991b1b;font-size:12px;font-weight:800;line-height:1.25;padding:5px 8px;border-radius:999px}
 .price{font-size:18px;font-weight:800;color:var(--red);margin-top:auto}
 .promo{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#c81e1e,#7f1d1d);border:2px solid var(--gold-light);border-radius:18px;padding:13px 16px;margin:18px 0 0;color:#fff;font-size:15px;font-weight:800;text-align:center;box-shadow:0 14px 28px -20px rgba(127,29,29,.8)}
 .promo .gift{font-size:22px;line-height:1}
