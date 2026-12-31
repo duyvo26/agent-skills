@@ -72,11 +72,18 @@ header{background:#fff;border-bottom:1px solid var(--line)}
 .wifibadge{margin-left:auto;background:#fff1f1;color:var(--red);border:1px solid #fecaca;font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .hero{background:linear-gradient(135deg,#3f2410 0%,#7c2d12 60%,#c81e1e 140%);color:#fff;padding:34px 0 38px;position:relative;overflow:hidden}
 .hero:after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.28),transparent 70%)}
+html{scroll-behavior:smooth}
 .hero .kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(251,191,36,.5);padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .hero h1{font-family:Lora,Georgia,serif;font-size:26px;line-height:1.3;max-width:640px;margin-bottom:10px}
-.hero p{font-size:14px;color:rgba(255,255,255,.88);max-width:620px;margin-bottom:22px}
-.scroll-hint{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:600;padding:11px 16px;border-radius:999px;position:relative;z-index:1}
-.scroll-hint .down{display:inline-block;font-size:18px;line-height:1;animation:bob 1.4s ease-in-out infinite}
+.hero p{font-size:14px;color:rgba(255,255,255,.88);max-width:620px;margin-bottom:16px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.step{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;color:#fff}
+.step .num{width:24px;height:24px;border-radius:50%;background:#fbbf24;color:#3f2410;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+.step .arr{display:inline-block;font-size:20px;line-height:1;animation:bob 1.2s ease-in-out infinite}
+.scroll-cue{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;justify-content:center;gap:8px;background:#c81e1e;color:#fff;border:2px solid #fbbf24;border-radius:999px;padding:11px 16px;font-size:14px;font-weight:800;text-align:center;box-shadow:0 10px 28px rgba(0,0,0,.35);max-width:94vw;animation:cuePulse 1.6s ease-in-out infinite}
+.scroll-cue .arr{display:inline-block;font-size:21px;line-height:1;animation:bob 1.1s ease-in-out infinite}
+.scroll-cue.hide{display:none}
+@keyframes cuePulse{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 0 rgba(251,191,36,.65)}50%{box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 0 11px rgba(251,191,36,0)}}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
 .cta{background:linear-gradient(135deg,#2c1608,#7f1d1d);color:#fff;text-align:center;padding:30px 16px 36px;margin-top:26px}
 .cta h2{font-family:Lora,Georgia,serif;font-size:20px;margin-bottom:6px}
@@ -121,10 +128,15 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 	<div class="wrap">
 		<span class="kicker">WiFi miễn phí &middot; Trà Ôn</span>
 		<h1>Tinh hoa thảo dược Việt cho sức khỏe mỗi ngày</h1>
-		<p>Khám phá trà hoa nhân sâm, trà gừng đen và các sản phẩm OCOP Trà Ôn từ Vườn Hoa Sâm Võ Dũng. Nhấn kết nối để truy cập Internet.</p>
-		<div class="scroll-hint"><span class="down">&#8595;</span> Kéo xuống dưới để bấm <b>KẾT NỐI WIFI</b></div>
+		<p>Khám phá trà hoa nhân sâm, trà gừng đen và các sản phẩm OCOP Trà Ôn từ Vườn Hoa Sâm Võ Dũng.</p>
+		<div class="steps">
+			<div class="step"><span class="num">1</span> Kéo xuống cuối trang <span class="arr">&#8595;</span></div>
+			<div class="step"><span class="num">2</span> Bấm nút vàng <strong>KẾT NỐI WIFI</strong></div>
+		</div>
 	</div>
 </div>
+
+<a href="#ketnoi" class="scroll-cue" id="scrollCue"><span class="arr">&#8595;</span> Kéo xuống để kết nối WiFi</a>
 
 <section>
 	<div class="wrap">
@@ -141,10 +153,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 	</div>
 </section>
 
-<div class="cta">
+<div class="cta" id="ketnoi">
 	<div class="wrap">
-		<h2>Sẵn sàng truy cập Internet?</h2>
-		<p>Nhấn nút bên dưới để kết nối WiFi miễn phí OCOP TRÀ ÔN FREE</p>
+		<h2>Bấm nút bên dưới để kết nối WiFi</h2>
+		<p>WiFi miễn phí OCOP TRÀ ÔN FREE &mdash; bấm xong là dùng Internet được ngay</p>
 		<a class="btn-main" href="/cgi-bin/auth?mac=]] .. mac .. [[">KẾT NỐI WIFI &rarr;</a>
 		<div class="hint">]] .. hint .. [[</div>
 	</div>
@@ -156,6 +168,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 		<div><a href="https://vuonsamvodung.com/" target="_blank" rel="noopener">vuonsamvodung.com</a></div>
 	</div>
 </footer>
+<script>
+(function(){var c=document.getElementById('scrollCue'),t=document.getElementById('ketnoi');if(!c||!t)return;function u(){var r=t.getBoundingClientRect();if(r.top<window.innerHeight-70)c.className='scroll-cue hide';else c.className='scroll-cue'}window.addEventListener('scroll',u,{passive:true});u()})();
+</script>
 </body>
 </html>
 ]])

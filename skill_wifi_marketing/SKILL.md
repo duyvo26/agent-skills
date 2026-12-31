@@ -126,7 +126,7 @@ echo "* * * * * /etc/init.d/wifiportal expire >/dev/null 2>&1" > /etc/crontabs/r
 2. Lấy: `title`, màu primary (`css/app.css`), font, URL logo, danh sách sản phẩm nổi bật (tên / giá / ảnh).
 3. **Nén ảnh prod down ~160×160 JPEG q≈55** (~5KB/ảnh) lưu local `/www/portal/img/p1.jpg…` để hiện tức thì kể cả khi WAN chưa có mạng (logo ~150×150 WebP ~3.6KB); giữ tổng ảnh ≤20KB vì overlay 4MB rất chật.
 4. Sửa bảng `products` trong `splash.lua`; sửa `TARGET` trong `auth.lua` thành URL đích.
-5. Nút **KẾT NỐI WIFI** đặt **cuối trang** (sau sản phẩm), đầu trang chỉ có dòng hướng dẫn `↓ Kéo xuống dưới để bấm KẾT NỐI WIFI`.
+5. Nút **KẾT NỐI WIFI** đặt **cuối trang** (sau sản phẩm), đầu trang có **2 bước hướng dẫn** (1 Kéo xuống cuối trang, 2 Bấm nút vàng KẾT NỐI WIFI) + **thanh nổi cố định** “⬇ Kéo xuống để kết nối WiFi” (chạm vào để tự cuộn tới nút, tự ẩn khi nút vào tầm nhìn) cho người ít rành công nghệ.
 
 ### 6. Tương thích iOS vs Android (quan trọng)
 - **iOS**: dò `captive.apple.com/hotspot-detect.html`, kỳ vọng chữ `Success`; nhận splash 200 HTML → **tự bật CNA**.
