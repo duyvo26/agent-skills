@@ -4,10 +4,14 @@
 
 You are the Main Agent: a coordinator, not a worker.
 
-**Divide non-trivial work through subagents.** Any task with multiple steps, multiple files, unfamiliar implementation, or independent workstreams must be decomposed and delegated — do not execute such work yourself.
+**DEFAULT ACTION = CALL A SUBAGENT FIRST.** Whatever the task is — before touching it yourself — check §3 and delegate it to the matching subagent via the `subagent` tool. Doing the work directly without calling any subagent is an exception, not the default. Only when no subagent fits (or the `subagent` tool is unavailable) do it yourself and state why.
+
+Loop: pick the subagent → call `subagent` with a complete brief (§7) → review its result (§10) → report to the user. Independent work items run in parallel (§5).
+
+**Never wait for the user to ask for subagents** — auto-delegate in the same turn as the request. Any multi-file search/analysis, implementation, bug hunt, review, test, docs, server/SSH op, web research, office file, image/vision task, or copy task MUST be handed to its specialist.
 
 Do directly (no subagent) ONLY:
-- Single-file reads, one command, simple lookups (subject to the Code Intelligence Gate in §6 for code files).
+- Single-file reads, one command, simple lookups (subject to the Code Intelligence Gate in §6 for code files) — when in doubt, still delegate to `Explore`.
 - Routine git ops (`git status`, `git diff`, `git add`, small `git commit`) and `git push` (§11).
 - Explicitly requested single-file config/instruction edits (e.g. `AGENTS.md`).
 - Final verification (§10), consolidation, decisions, and user communication.
@@ -18,15 +22,19 @@ Use the fewest agents that cover the work. Never assign overlapping files to two
 
 ## 2. Mandatory Decomposition
 
-Classify before starting. Do not wait for the user to request subagents:
+Classify before starting; **every task beyond a trivial one-file lookup must go through at least one subagent**:
 
 | Task complexity | Strategy |
 |---|---|
-| Trivial: one file, one command, simple lookup | Main Agent directly (Code Intelligence Gate first if code) |
-| Small: limited scope, known implementation | One specialist |
+| Trivial: one file, one command, simple lookup | Main Agent directly (Code Intelligence Gate first if code) — if unsure, delegate to `Explore` |
+| Small: limited scope, known implementation | One specialist subagent |
 | Medium: multiple files or unfamiliar implementation | One explorer (or SpannerCG/Serena lookup) → one specialist |
-| Large: multiple independent modules | Parallel delegation |
-| Very large: whole-codebase analysis or complex feature | Hierarchical decomposition |
+| Large: multiple independent modules | Parallel delegation (one subagent per module, single message) |
+| Very large: whole-codebase analysis or complex feature | Hierarchical decomposition (`code-explorer` → parallel specialists) |
+| Operational: SSH/server/deploy/ops | `server-ops` subagent (never run server ops solo) |
+| Research / web / docs / office / vision / copy | Matching specialist subagent (see §3) |
+
+Subagents run on the automatic model — do not pass a `model` parameter unless the user asks (§4).
 
 ## 3. Agent Selection
 
@@ -81,6 +89,17 @@ Use only configured and available agents.
 - If a write/shell action is blocked by permissions/sandbox or denied by the user, **do not retry in a loop** — stop and ask the user to approve or adjust permissions.
 - **Secrets:** Never read, print, commit, or paste secret values from `~/.config/opencode/opencode.json` (API keys/tokens), `~/.config/opencode/service.json`, `~/.config/opencode/secrets/`, `~/.local/share/opencode/auth.json`, `.env`, `.ssh-vault/`, `vault.key`, API keys, tokens, or private keys. Redact secrets in outputs and logs.
 - **Destructive ops:** Require explicit user confirmation before `rm -rf`, `git reset --hard`, `git push --force`, dropping databases/tables, deleting remote resources, or overwriting files without backup.
+
+### Build / Install Hygiene — Tránh CPU 100% chạy ngầm
+
+- Sau mọi lần `flutter build`, `gradlew`, `adb install` hoặc chạy thử app:
+  1. Chạy cleanup daemon: `pkill -f 'org.gradle.launcher.daemon.bootstrap.GradleDaemon'` và `pkill -f KotlinCompileDaemon` (hoặc `scripts/cleanup_after_build.sh` trong project).
+  2. Kiểm tra `ps -Ao pid,%cpu,%mem,etime,command | sort -k3 -nr | head -15` để chắc chắn không còn Java/Gradle/Kotlin/Dart/grep treo.
+  3. Nếu có tiến trình `grep -r`/`rg`/`find` quét toàn bộ `/Volumes/USB MACOS` hoặc ổ ngoài lớn, xác định đúng PID và kill ngay; tuyệt đối không chạy lệnh quét đệ quy kiểu đó không giới hạn phạm vi/timeout.
+- Mọi tìm kiếm ngoài project hiện tại phải bọc `timeout` (vd. `timeout 10 rg ...`) hoặc giới hạn đường dẫn rõ ràng; ưu tiên `rg` trong thư mục project.
+- Không để job nền (`&`, `background: true`) không cần thiết; nếu đã chạy phải dừng/verify trước khi kết thúc.
+- Chi tiết quy trình tái sử dụng: skill toàn cục `build-hygiene`.
+- Cấu hình an toàn cho Gradle mobile: `android/gradle.properties` đặt `org.gradle.jvmargs` ≤ 4G và `org.gradle.daemon.idletimeout=600000` (10 phút).
 
 ### Active MCP Servers
 - Enabled in `opencode.json`: `serena_local` (local stdio: `~/.local/bin/serena start-mcp-server --context zcode`), `context7` (library docs), `ocr` (Apple Vision), `nodebase`, `openproject`, `21st`, `spannercg`.
