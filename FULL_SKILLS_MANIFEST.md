@@ -17,16 +17,16 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_a
 
 | STT | Phân Nhóm Kỹ Năng | Số lượng | Nguồn Gốc / Kho Mã Nguồn |
 |---|---|---|---|
-| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (40 Skills) | **40** | https://github.com/duyvo26/agent-skills.git |
+| 1 | 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (41 Skills) | **41** | https://github.com/duyvo26/agent-skills.git |
 | 2 | 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills) | **8** | https://github.com/aaPanel/btpanel-skills (Việt hoá) |
 | 3 | 3. Thiết kế Giao diện & Anti-Slop Frontend (2 Skills) | **2** | pbakaus/impeccable + Leonxlnx/taste-skill |
 | 4 | 4. Tự động hoá Trình chiếu Slide (1 Skill) | **1** | https://github.com/hugohe3/ppt-master.git |
 | 5 | 5. Phân tích Đồ thị Kiến trúc Codebase (1 Skill) | **1** | mindsdb/graphify |
-| | **TỔNG CỘNG** | **52 Skills** | *(40 đã liệt kê bên dưới; repo hiện có 48 thư mục `skill_*`)* |
+| | **TỔNG CỘNG** | **53 Skills** | *(41 đã liệt kê bên dưới; repo hiện có 49 thư mục `skill_*`)* |
 
 ---
 
-### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (40 Skills)
+### 1. Cốt lõi & Chuẩn hoá Dự án — DuyVo26 Suite (41 Skills)
 
 | STT | Tên Kỹ Năng (`name`) | Mã Kích Hoạt (`alias`) | Mô Tả Tóm Tắt |
 |---|---|---|---|
@@ -70,6 +70,7 @@ curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_a
 | 38 | `web-vr-gui` | `web-vr-gui` | Hướng dẫn code GUI VR cho web: Cardboard stereo viewport vuông bo góc, barrel pre-distortion + chromatic/vignette, căn tâm 2 mắt, camera eye-level, loading/menu/panel VR, WebView gyro native/bridge, Service Worker cache model 3D, test CDP trên máy thật. |
 | 39 | `wifi-marketing` | `skill_wifi_marketing` | Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) không cần cài gói thêm: đổi SSID tiếng Việt, sửa WAN, splash đồng bộ website (logo/ảnh/sản phẩm), nút kết nối cuối trang tự mở URL đích, tương thích iPhone + Android, tự khôi phục sau reboot/firewall restart. |
 | 40 | `openwrt-firmware-edit` | `skill_openwrt_firmware_edit` | Chỉnh sửa trực tiếp file `.bin` OpenWrt (TP-Link factory v1 / squashfs): tách kernel+rootfs, thêm uci-defaults/wireless/shadow để LAN mặc định `192.168.2.1`, WiFi bật sẵn, mật khẩu SSH, tắt IPv6; repack squashfs xz, cập nhật `rootfs_length` trong header, flash qua SSH `mtd`; kèm ảnh `.bin` mẫu v9 đã chỉnh (`files/`) và scripts. |
+| 41 | `adb-wifi-qr` | `skill_adb_wifi_qr` | Tạo QR `WIFI:T:ADB;S:studio-...;P:...;;` và kết nối ADB Wi-Fi Android 11+: show ảnh QR trực tiếp trong OpenCode (browser file preview, không mở Preview/app ngoài), watcher mDNS tự `adb pair`/`adb connect`; kèm scripts `gen_adb_qr.py`, `qr_pair_watcher.py`. |
 
 ### 2. Quản trị Máy chủ & Triển khai aaPanel / Baota (8 Skills)
 

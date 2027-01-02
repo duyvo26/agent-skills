@@ -1,6 +1,6 @@
 ---
 name: duyvo26
-description: "Bộ sưu tập 48 skill cốt lõi DuyVo26 & bộ ecosystem (aaPanel + Impeccable + TasteSkill + PPT Master + Graphify) — FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + Cloudflare Deploy + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup + Web VR GUI + WiFi Marketing OpenWrt + OpenWrt Firmware Edit. Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, wifi marketing, captive portal, openwrt, openwrt firmware edit, sua file bin, patch .bin, squashfs, tplink header, splash quảng cáo, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow, web vr gui, vr web, cardboards, stereo vr, barrel distortion, lens distortion, loading vr, vr menu, vr panel, webxr"
+description: "Bộ sưu tập 49 skill cốt lõi DuyVo26 & bộ ecosystem (aaPanel + Impeccable + TasteSkill + PPT Master + Graphify) — FastAPI + AI Engine + Frontend + Kiosk + Server Hardening + Nginx WAF + Cloudflare Deploy + ESP32/Mobile BLE + Frontend-Backend Proxy + OpenProject Project Setup + Web VR GUI + WiFi Marketing OpenWrt + OpenWrt Firmware Edit + ADB Wi-Fi QR Pairing. Actions: setup project, init skill, load skill, use skill, deploy, chuan hoa code, install all skills, chuẩn hoá dự án, standardize project, ssh vault, ssh server inventory. Keywords: code theo chuẩn, chuẩn hoá code, standards, comment, docstring, duyvo26, DuyVo26, skill collection, skill hub, project architecture, AI project, kiosk, wifi, wifi marketing, captive portal, openwrt, openwrt firmware edit, sua file bin, patch .bin, squashfs, tplink header, splash quảng cáo, server security, hardening, nginx waf, reverse proxy, aapanel, cloudflare, cloudflare workers, deploy web, static assets, wrangler, impeccable, tasteskill, install_all_skills, nodebase mcp, mcp-first, ssh knowledge base, esp32, esp32 mobile, ble gatt, corebluetooth, bluetoothgatt, iot, frontend backend proxy, vite proxy, next rewrites, CORS, same-origin /api, openproject, openproject mcp, quy trình, tiến độ, workflow, web vr gui, vr web, cardboards, stereo vr, barrel distortion, lens distortion, loading vr, vr menu, vr panel, webxr, adb wifi qr, qr pairing, wireless debugging, adb pair, adb connect, mdns"
 argument-hint: "[setup|init|help|install-all] [skill-name]"
 metadata:
   author: duyvo26
@@ -11,7 +11,7 @@ metadata:
 
 ## Mô tả
 
-Tổng hợp 48 skill cốt lõi phát triển dự án AI, hệ thống Kiosk, Tường lửa Nginx WAF, aaPanel Management và Bảo mật Máy chủ Production (FastAPI + AI Engine + Frontend + Kiosk System + Server Hardening + Nginx Proxy Manager WAF + aaPanel + WiFi Marketing OpenWrt + OpenWrt Firmware Edit) cùng các bộ skill ecosystem (aaPanel/Baota, Impeccable, TasteSkill Anti-Slop, PPT Master, Graphify).
+Tổng hợp 49 skill cốt lõi phát triển dự án AI, hệ thống Kiosk, Tường lửa Nginx WAF, aaPanel Management và Bảo mật Máy chủ Production (FastAPI + AI Engine + Frontend + Kiosk System + Server Hardening + Nginx Proxy Manager WAF + aaPanel + WiFi Marketing OpenWrt + OpenWrt Firmware Edit + ADB Wi-Fi QR Pairing) cùng các bộ skill ecosystem (aaPanel/Baota, Impeccable, TasteSkill Anti-Slop, PPT Master, Graphify).
 
 Hỗ trợ tự động thiết lập và cài đặt trọn bộ sang bất kỳ máy tính mới nào qua 1 dòng lệnh duy nhất.
 
@@ -106,6 +106,7 @@ skill: <name>
 | 42 | skill: frontend-backend-proxy | Hướng dẫn frontend React/Vite, Next.js, Vue, Nuxt, Angular, Astro kết nối backend qua proxy (dev/preview/nginx/Cloudflare); dự án mới hỏi chọn proxy link ngoài hay proxy call local; xử lý CORS, mixed content, same-origin `/api`, `VITE_API_BASE_URL`/`VITE_API_PROXY_TARGET` |
 | 45 | skill: wifi-marketing | Cấu hình WiFi marketing (captive portal quảng cáo) trên router OpenWrt đời thấp (18.06 / ar71xx/tiny, 4MB flash) không cần cài gói thêm: đổi SSID tiếng Việt, sửa WAN, splash đồng bộ website (logo/ảnh/sản phẩm), nút kết nối cuối trang tự mở URL đích, tương thích iPhone + Android (CNA / generate_204), tự khôi phục sau reboot/firewall restart |
 | 46 | skill: openwrt-firmware-edit | Chỉnh sửa thẳng file `.bin` OpenWrt (TP-Link v1 factory / squashfs) trước khi flash: tách rootfs, thêm `/etc/uci-defaults` + `/etc/config/wireless` + `/etc/shadow` để mặc định LAN `192.168.2.1`, bật WiFi sẵn SSID tiếng Việt, đặt mật khẩu SSH, tắt IPv6; repack squashfs xz, cập nhật `rootfs_length` trong header, flash qua SSH `mtd` (kèm file `.bin` mẫu v9 + scripts) |
+| 47 | skill: adb-wifi-qr | Tạo mã QR chuẩn `WIFI:T:ADB;S:studio-...;P:...;;` và kết nối ADB Wi-Fi tới máy Android (Android 11+ Wireless debugging): show ảnh QR trực tiếp trong OpenCode bằng browser file preview (không mở Preview/app ngoài), watcher mDNS tự `adb pair` + `adb connect`; kèm scripts `gen_adb_qr.py`, `qr_pair_watcher.py` |
 
 #### Nhóm WordPress & Nội dung (CMS & Content)
 | Stt | name | Khi nào dùng |
@@ -142,7 +143,7 @@ Thứ tự bắt buộc khi làm việc với server SSH, node, service, deploy 
 
 ## Hệ sinh thái Kỹ năng & Cài đặt Máy Mới
 
-Bên cạnh 48 skill cốt lõi của DuyVo26, bộ cài còn đồng bộ 12 skill ecosystem:
+Bên cạnh 49 skill cốt lõi của DuyVo26, bộ cài còn đồng bộ 12 skill ecosystem:
 - **aaPanel / Baota Suite (8 skills)**: Quản trị và triển khai ứng dụng server aaPanel.
 - **Frontend Design & Anti-Slop (2 skills)**: `impeccable` (v4.8.0) và `taste-skill` (v2 - Awwwards Art Direction).
 - **Thuyết trình Slide AI (1 skill)**: `ppt-master`.

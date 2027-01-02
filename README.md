@@ -1,6 +1,6 @@
 # DuyVo26 — AI Agent Skills Hub & Production Engineering Knowledge Base
 
-Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**45 core skills + 12 ecosystem skills**) dành cho AI Coding Agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor).
+Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**49 core skills + 12 ecosystem skills**) dành cho AI Coding Agents (Google Antigravity, Claude Code, OpenAI Codex, Cursor).
 
 ---
 
@@ -12,7 +12,7 @@ Bộ sưu tập và hệ sinh thái kỹ năng tiêu chuẩn (**45 core skills +
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 ```
 
-Tuỳ chọn chỉ cài bộ cốt lõi DuyVo26 (45 skills):
+Tuỳ chọn chỉ cài bộ cốt lõi DuyVo26 (49 skills):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash -s -- --core-only
@@ -48,7 +48,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 
 | Khối Chức Năng | Số Lượng | Mô Tả & Nhiệm Vụ |
 |---|---|---|
-| **1. Cốt lõi DuyVo26 Suite** | **45 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, v.v. |
+| **1. Cốt lõi DuyVo26 Suite** | **49 Skills** | Bộ chuẩn hoá quy trình phát triển: RAG, Chatbot, 9Router, Bảo mật, Kiosk, Nginx WAF, aaPanel, WordPress, Coding Conventions, Git, ADB Wi-Fi QR, v.v. |
 | **2. Vận hành Máy chủ aaPanel / Baota** | **8 Skills** | Tự động hoá triển khai Python, Node.js, Go, Java, Web tĩnh, Reverse Proxy, Fix 502 error, di chuyển Supervisor. |
 | **3. Thiết kế & Anti-Slop Frontend** | **2 Skills** | `impeccable` (v4.8.0) và `taste-skill` (v2): Ngăn chặn giao diện AI rập khuôn, art direction chuyên nghiệp chuẩn Awwwards. |
 | **4. Thuyết trình PPT Master** | **1 Skill** | Tự động tạo bài thuyết trình, slide PowerPoint và visual deck bằng AI. |
@@ -99,6 +99,7 @@ Hệ thống được chia thành các khối chuyên biệt, đảm bảo agent
 36. **`skill: cloudflare-workers-deploy`**: Deploy FULL-STACK lên Cloudflare Workers (static assets + Hono API + D1 + R2 + JWT cookie auth) trên free tier — migration dữ liệu từ server cũ có verify từng dòng, bẫy D1 (không BEGIN/COMMIT, 50 query/invocation), PBKDF2 vượt 10ms CPU, Tailwind v4 cascade layers làm mất padding/`mx-auto`, `_headers` không chồng quy tắc, mã lỗi 10042/10085/1102/EPERM.
 37. **`skill: frontend-backend-proxy`**: Hướng dẫn frontend React/Vite, Next.js, Vue, Nuxt, Angular, Astro kết nối backend qua proxy (dev/preview/nginx/Cloudflare); dự án mới bắt buộc hỏi lập trình viên chọn proxy link ngoài hay proxy call local; xử lý CORS, mixed content, same-origin `/api`, `VITE_API_BASE_URL`, `VITE_API_PROXY_TARGET`.
 38. **`skill: openproject-project-setup`**: Kết nối dự án với OpenProject 18+ (self-hosted) qua Web UI/API/MCP; tạo project, cấu hình status/type/workflow, progress tracking, version/milestone, thành viên/role; hướng dẫn agent tạo/cập nhật work package qua MCP.
+39. **`skill: adb-wifi-qr`**: Tạo mã QR ADB Wi-Fi (`WIFI:T:ADB;S:studio-...;P:...;;`) và kết nối máy Android 11+; show ảnh QR trực tiếp trong OpenCode bằng browser file preview (không mở Preview/app ngoài), watcher mDNS tự `adb pair` + `adb connect`.
 
 ---
 

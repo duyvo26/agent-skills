@@ -9,7 +9,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/duyvo26/agent-skills/main/install_all_skills.sh | bash
 #
 # Tuỳ chọn:
-#   bash install_all_skills.sh --core-only    # Chỉ cài bộ cốt lõi DuyVo26 (45 skills)
+#   bash install_all_skills.sh --core-only    # Chỉ cài bộ cốt lõi DuyVo26 (49 skills)
 #   bash install_all_skills.sh --full         # Cài bộ cốt lõi + ecosystem (Mặc định)
 # ==============================================================================
 
@@ -56,9 +56,9 @@ mkdir -p "$GLOBAL_SKILLS_DIR"
 mkdir -p "$AGENTS_SKILLS_DIR"
 
 # ------------------------------------------------------------------------------
-# 1. CÀI ĐẶT / ĐỒNG BỘ BỘ KỸ NĂNG CỐT LÕI DUYVO26 (45 SKILLS)
+# 1. CÀI ĐẶT / ĐỒNG BỘ BỘ KỸ NĂNG CỐT LÕI DUYVO26 (49 SKILLS)
 # ------------------------------------------------------------------------------
-echo -e "\n${CYAN}📦 [1/5] Đang đồng bộ bộ kỹ năng DuyVo26 Suite (45 skills)...${NC}"
+echo -e "\n${CYAN}📦 [1/5] Đang đồng bộ bộ kỹ năng DuyVo26 Suite (49 skills)...${NC}"
 if [ -d "$DOCS_REPO_DIR/.git" ]; then
     echo "  - Cập nhật kho duyvo26/agent-skills hiện tại..."
     cd "$DOCS_REPO_DIR" && git pull origin main --quiet || true
@@ -71,7 +71,7 @@ fi
 mkdir -p "$GLOBAL_SKILLS_DIR/duyvo26"
 cp "$DOCS_REPO_DIR/SKILL.md" "$GLOBAL_SKILLS_DIR/duyvo26/SKILL.md" 2>/dev/null || true
 
-# Tạo symlinks cho tất cả 33 skill con của duyvo26
+# Tạo symlinks cho tất cả 49 skill con của duyvo26
 for skill_path in "$DOCS_REPO_DIR"/skill_*; do
     if [ -d "$skill_path" ]; then
         skill_dirname=$(basename "$skill_path")
